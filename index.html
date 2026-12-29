@@ -1937,49 +1937,7 @@ try {
   }
 } catch (e) {}
 shuffleAllPool();
-const _shuffledSet = new WeakSet();
-function shuffleQuestionOptions(q) {
-  if (!q || _shuffledSet.has(q) || !Array.isArray(q.options) || q.options.length !== 4) return q;
-  _shuffledSet.add(q);
-  const keepOrder = q.options.some(opt =>
-    /(cả a|cả b|cả 2|cả hai|cả ba|cả 3|tất cả đều|tất cả các đáp án|đáp án trên|không có đáp án nào)/i.test(String(opt))
-  );
-  if (keepOrder) return q;
-  const items = q.options.map((text, idx) => ({ text, ok: idx === Number(q.answer) }));
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [items[i], items[j]] = [items[j], items[i]];
-  }
-  const newAns = items.findIndex(x => x.ok);
-  if (newAns !== -1) {
-    q.options = items.map(x => x.text);
-    q.answer = newAns;
-  }
-  return q;
-}
-function shuffleAllPool() {
-  if (typeof questionPool !== "undefined" && Array.isArray(questionPool)) {
-    questionPool.forEach(shuffleQuestionOptions);
-  }
-}
-try {
-  if (typeof dedupeQuestions === "function") {
-    const _origDedupe = dedupeQuestions;
-    dedupeQuestions = function(...args) {
-      const res = _origDedupe.apply(this, args);
-      if (Array.isArray(res)) res.forEach(shuffleQuestionOptions);
-      return res;
-    };
-  }
-  if (typeof updatePoolStatsUI === "function") {
-    const _origUpdateStats = updatePoolStatsUI;
-    updatePoolStatsUI = function(...args) {
-      shuffleAllPool();
-      return _origUpdateStats.apply(this, args);
-    };
-  }
-} catch (e) {}
-shuffleAllPool();
+
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("mode") === "live") startLiveMode();
