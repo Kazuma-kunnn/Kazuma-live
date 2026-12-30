@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="referrer" content="no-referrer" />
-  <title>Ai Là Thánh Phán • Dual Screen V6</title>
+  <title>Ai Là Thánh Phán • Dual Screen V7</title>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script>
+    if (typeof window.mqtt === "undefined") {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt/dist/mqtt.min.js"><\/script>');
+    }
+  </script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
@@ -837,8 +843,8 @@
 
   <!-- 1. MÀN CHỌN VAI TRÒ -->
   <section id="mode-select">
-    <h1>AI LÀ THÁNH PHÁN • 2 MÀN HÌNH V6</h1>
-    <p>Bot giọng Chị Google Online (không phụ thuộc giọng trong máy) + dự phòng Web Speech • Chống cắt rìa xem dọc • 144 câu cà khịa.</p>
+    <h1>AI LÀ THÁNH PHÁN • 2 MÀN HÌNH V7</h1>
+    <p>Kết nối Cloud siêu tốc xuyên mọi mạng 4G/Wi-Fi (không kẹt PeerJS) • Bot giọng Chị Google • Chống cắt rìa xem dọc.</p>
     <button class="mode-btn live" onclick="startLiveMode()">
       📺 MÁY CHÍNH — MÀN HÌNH LIVE (BOT ĐỌC + CHỐNG CẮT RÌA)
       <small>Gom vùng an toàn chính giữa khi xoay ngang, bot giọng Việt đọc đề rõ ràng trên Chrome.</small>
@@ -864,9 +870,14 @@
       <button id="unlock-audio-btn" class="btn btn-gold" style="padding:13px 20px;font-size:0.94rem;" onclick="unlockLiveAudio(false)">
         🔊 Bật âm thanh • Bot đọc • Toàn màn hình
       </button>
-      <button id="test-live-bot-btn" class="btn btn-sm btn-primary" onclick="testLiveBotLocal()">
-        🗣️ Nghe thử giọng Bot trên máy Live ngay
-      </button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button id="test-live-bot-btn" class="btn btn-sm btn-primary" onclick="testLiveBotLocal()">
+          🗣️ Nghe thử giọng Bot
+        </button>
+        <button class="btn btn-sm" onclick="initLivePeer()">
+          🔄 Tạo mã phòng mới
+        </button>
+      </div>
       <div id="live-bot-test-status" style="font-size:0.78rem;color:#fde68a;min-height:18px;"></div>
       <p style="font-size:0.76rem;color:var(--muted);max-width:340px;">
         Bấm nút vàng trước khi kết nối máy MC (hoặc chạm vào nút báo đỏ trên màn hình nếu quên). Dùng giọng <strong>Chị Google Online</strong> nên máy nào cũng đọc chuẩn!
@@ -1625,12 +1636,12 @@
     },
 
     reportVoicesToMC() {
-      if (!liveConn || !liveConn.open) return;
+      if (!isLiveConnected()) return;
       const viVoices = this.getVietnameseVoices().map(v => ({
         name: v.name,
         lang: v.lang
       }));
-      liveConn.send({
+      sendToMc({
         type: "TTS_VOICES",
         supported: this.supported,
         unlocked: this.audioUnlocked,
@@ -1732,8 +1743,8 @@
       if (this.currentToken === token) {
         clearTimeout(this.watchdogTimer);
         this.setSpeakingUI(false);
-        if (liveConn && liveConn.open) {
-          liveConn.send({ type: "TTS_DONE", token, ...extra });
+        if (isLiveConnected()) {
+          sendToMc({ type: "TTS_DONE", token, ...extra });
         }
       }
     },
@@ -1763,7 +1774,7 @@
       this.setSpeakingUI(false);
 
       if (notifyToken && prevToken && liveConn && liveConn.open) {
-        liveConn.send({ type: "TTS_DONE", token: prevToken, stopped: true });
+        sendToMc({ type: "TTS_DONE", token: prevToken, stopped: true });
       }
     },
 
@@ -1801,8 +1812,8 @@
           if (allowFallback && this.supported) {
             this.speakSystem(spokenText, payload, token, false);
           } else {
-            if (liveConn && liveConn.open) {
-              liveConn.send({ type: "TTS_ERROR", token, reason: "network" });
+            if (isLiveConnected()) {
+              sendToMc({ type: "TTS_ERROR", token, reason: "network" });
             }
             this.notifyDone(token, { failed: true });
           }
@@ -1823,8 +1834,8 @@
           this.setSpeakingUI(true, "🔊 Bot đang đọc câu hỏi...");
           if (!startedNotified) {
             startedNotified = true;
-            if (liveConn && liveConn.open) {
-              liveConn.send({ type: "TTS_START", token, engine: "online" });
+            if (isLiveConnected()) {
+              sendToMc({ type: "TTS_START", token, engine: "online" });
             }
           }
         };
@@ -1845,8 +1856,8 @@
                 this.audioUnlocked = false;
                 const rem = document.getElementById("live-audio-reminder");
                 if (rem) rem.classList.remove("hidden");
-                if (liveConn && liveConn.open) {
-                  liveConn.send({ type: "TTS_ERROR", token, reason: "need_tap" });
+                if (isLiveConnected()) {
+                  sendToMc({ type: "TTS_ERROR", token, reason: "need_tap" });
                 }
                 this.notifyDone(token, { needTap: true });
               } else {
@@ -1919,8 +1930,8 @@
             if (this.currentToken !== token) return;
             started = true;
             this.setSpeakingUI(true, "🔊 Bot (máy) đang đọc...");
-            if (liveConn && liveConn.open) {
-              liveConn.send({ type: "TTS_START", token, engine: "system" });
+            if (isLiveConnected()) {
+              sendToMc({ type: "TTS_START", token, engine: "system" });
             }
           };
           utter.onend = finish;
@@ -1986,11 +1997,89 @@
     }
   };
 
+  // ================= KẾT NỐI ĐA KÊNH V7 (CLOUD MQTT XUYÊN 4G + DỰ PHÒNG PEERJS) =================
+  const MQTT_TOPIC_PREFIX = "kazuma-altp/v7/";
+  const MQTT_BROKERS = [
+    { name: "Cloud 1", url: "wss://broker.emqx.io:8084/mqtt" },
+    { name: "Cloud 2", url: "wss://broker.hivemq.com:8884/mqtt" }
+  ];
+  const PEER_CONFIG = {
+    config: {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" },
+        { urls: "stun:stun2.l.google.com:19302" },
+        { urls: "stun:global.stun.twilio.com:3478" }
+      ]
+    }
+  };
+
+  function decodeMqttPayload(payload) {
+    if (typeof payload === "string") return payload;
+    if (typeof TextDecoder !== "undefined") {
+      return new TextDecoder("utf-8").decode(payload);
+    }
+    return String(payload);
+  }
+
   // ================= CHẾ ĐỘ MÁY CHÍNH (LIVE) =================
   let livePeer = null;
   let liveConn = null;
+  let liveMqtt = null;
+  let liveRoomCode = "";
+  let liveTransportMode = "none"; // mqtt | peerjs | none
+  let liveHasClient = false;
+  let liveBrokerLabel = "";
+  let liveConnectGuard = null;
   let lastLiveState = null;
   let wakeLockRef = null;
+
+  function isLiveConnected() {
+    if (liveTransportMode === "mqtt") return Boolean(liveMqtt && liveMqtt.connected && liveHasClient);
+    if (liveTransportMode === "peerjs") return Boolean(liveConn && liveConn.open);
+    return false;
+  }
+
+  function sendToMc(obj) {
+    if (!obj) return;
+    if (liveTransportMode === "mqtt" && liveMqtt && liveMqtt.connected && liveRoomCode) {
+      try {
+        liveMqtt.publish(MQTT_TOPIC_PREFIX + liveRoomCode + "/to-mc", JSON.stringify(obj), { qos: 0 });
+      } catch (e) {}
+    } else if (liveTransportMode === "peerjs" && liveConn && liveConn.open) {
+      try { liveConn.send(obj); } catch (e) {}
+    }
+  }
+
+  function handleLiveIncomingMessage(msg) {
+    if (!msg || !msg.type) return;
+    if (msg.type === "HELLO") {
+      liveHasClient = true;
+      document.getElementById("live-setup-overlay").classList.add("hidden");
+      document.getElementById("live-dot").classList.add("connected");
+      if (!TtsEngine.audioUnlocked) {
+        const rem = document.getElementById("live-audio-reminder");
+        if (rem) rem.classList.remove("hidden");
+      }
+      sendToMc({ type: "WELCOME", sessionId: msg.sessionId, server: liveBrokerLabel || "Cloud" });
+      TtsEngine.reportVoicesToMC();
+      return;
+    }
+    if (msg.type === "STATE") {
+      liveHasClient = true;
+      document.getElementById("live-setup-overlay").classList.add("hidden");
+      document.getElementById("live-dot").classList.add("connected");
+      renderLiveState(msg.payload);
+    } else if (msg.type === "SFX" && msg.enabled) {
+      playSfx(msg.sound);
+    } else if (msg.type === "TTS_SPEAK") {
+      TtsEngine.speak(msg.payload);
+    } else if (msg.type === "TTS_STOP") {
+      TtsEngine.stop(false);
+    } else if (msg.type === "PING") {
+      sendToMc({ type: "PONG", ts: msg.ts });
+    }
+  }
 
   function startLiveMode() {
     document.getElementById("mode-select").classList.add("hidden");
@@ -2058,31 +2147,150 @@
     if (statusEl) statusEl.textContent = "🔊 Đang phát thử! Nếu nghe rõ là lát live chắc chắn đọc ngon.";
   }
 
-  function initLivePeer() {
-    const code = String(Math.floor(1000 + Math.random() * 9000));
-    document.getElementById("live-room-code").textContent = code;
-    document.getElementById("live-wait-status").textContent = "Đang khởi tạo phòng PeerJS...";
+  function cleanupLiveTransports() {
+    clearTimeout(liveConnectGuard);
+    liveHasClient = false;
+    liveTransportMode = "none";
+    if (liveMqtt) {
+      try { liveMqtt.end(true); } catch (e) {}
+      liveMqtt = null;
+    }
+    if (liveConn) {
+      try { liveConn.close(); } catch (e) {}
+      liveConn = null;
+    }
+    if (livePeer) {
+      try { livePeer.destroy(); } catch (e) {}
+      livePeer = null;
+    }
+  }
 
-    livePeer = new Peer(ROOM_PREFIX + code);
+  function initLivePeer() {
+    cleanupLiveTransports();
+    liveRoomCode = String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById("live-room-code").textContent = liveRoomCode;
+    document.getElementById("live-dot").classList.remove("connected");
+
+    if (typeof window.mqtt !== "undefined") {
+      connectLiveMqttBroker(0);
+    } else {
+      initLivePeerJsFallback();
+    }
+  }
+
+  function connectLiveMqttBroker(brokerIdx) {
+    if (brokerIdx >= MQTT_BROKERS.length) {
+      initLivePeerJsFallback();
+      return;
+    }
+
+    const broker = MQTT_BROKERS[brokerIdx];
+    const code = liveRoomCode;
+    const statusEl = document.getElementById("live-wait-status");
+    statusEl.textContent = `Đang mở phòng trên ${broker.name} (hỗ trợ 4G/Wi-Fi)...`;
+
+    let settled = false;
+    const client = window.mqtt.connect(broker.url, {
+      clientId: "altp_live_" + code + "_" + Math.random().toString(16).slice(2, 8),
+      clean: true,
+      connectTimeout: 6000,
+      reconnectPeriod: 3000,
+      keepalive: 25
+    });
+    liveMqtt = client;
+
+    clearTimeout(liveConnectGuard);
+    liveConnectGuard = setTimeout(() => {
+      if (!settled && liveMqtt === client) {
+        settled = true;
+        try { client.end(true); } catch (e) {}
+        connectLiveMqttBroker(brokerIdx + 1);
+      }
+    }, 6500);
+
+    client.on("connect", () => {
+      if (liveMqtt !== client) return;
+      settled = true;
+      clearTimeout(liveConnectGuard);
+      liveTransportMode = "mqtt";
+      liveBrokerLabel = broker.name;
+
+      client.subscribe(MQTT_TOPIC_PREFIX + code + "/to-live", { qos: 0 }, (err) => {
+        if (err) {
+          statusEl.textContent = `Lỗi đăng ký kênh ${broker.name}, đang đổi kênh...`;
+          try { client.end(true); } catch (e) {}
+          connectLiveMqttBroker(brokerIdx + 1);
+          return;
+        }
+        statusEl.textContent = `✅ Sẵn sàng (${broker.name})! Nhập mã ${code} trên máy MC.`;
+      });
+    });
+
+    client.on("message", (topic, payload) => {
+      if (liveMqtt !== client) return;
+      try {
+        const msg = JSON.parse(decodeMqttPayload(payload));
+        handleLiveIncomingMessage(msg);
+      } catch (e) {}
+    });
+
+    client.on("error", () => {
+      if (!settled && liveMqtt === client) {
+        settled = true;
+        clearTimeout(liveConnectGuard);
+        try { client.end(true); } catch (e) {}
+        connectLiveMqttBroker(brokerIdx + 1);
+      }
+    });
+
+    client.on("offline", () => {
+      if (liveMqtt === client && liveHasClient) {
+        document.getElementById("live-dot").classList.remove("connected");
+      }
+    });
+
+    client.on("reconnect", () => {
+      if (liveMqtt === client && liveHasClient) {
+        document.getElementById("live-dot").classList.add("connected");
+      }
+    });
+  }
+
+  function initLivePeerJsFallback() {
+    const code = liveRoomCode;
+    const statusEl = document.getElementById("live-wait-status");
+    statusEl.textContent = "Đang khởi tạo phòng dự phòng PeerJS...";
+
+    if (typeof Peer === "undefined") {
+      statusEl.textContent = "Không tải được thư viện kết nối. Kiểm tra mạng và tải lại trang.";
+      return;
+    }
+
+    livePeer = new Peer(ROOM_PREFIX + code, PEER_CONFIG);
 
     livePeer.on("open", () => {
-      document.getElementById("live-wait-status").textContent = "Sẵn sàng! Nhập mã " + code + " trên máy MC.";
+      liveTransportMode = "peerjs";
+      liveBrokerLabel = "PeerJS";
+      statusEl.textContent = `✅ Sẵn sàng (PeerJS)! Nhập mã ${code} trên máy MC.`;
     });
 
     livePeer.on("error", (err) => {
       if (err.type === "unavailable-id") {
-        livePeer.destroy();
         initLivePeer();
       } else {
-        document.getElementById("live-wait-status").textContent = "Lỗi kết nối: " + err.type + ". Tải lại trang.";
+        statusEl.textContent = "Lỗi kết nối: " + err.type + ". Bấm Tạo mã phòng mới.";
       }
     });
 
     livePeer.on("connection", (conn) => {
-      if (liveConn) liveConn.close();
+      if (liveConn) {
+        try { liveConn.close(); } catch (e) {}
+      }
       liveConn = conn;
+      liveTransportMode = "peerjs";
 
       conn.on("open", () => {
+        liveHasClient = true;
         document.getElementById("live-setup-overlay").classList.add("hidden");
         document.getElementById("live-dot").classList.add("connected");
         if (!TtsEngine.audioUnlocked) {
@@ -2092,16 +2300,10 @@
         TtsEngine.reportVoicesToMC();
       });
 
-      conn.on("data", (msg) => {
-        if (!msg || !msg.type) return;
-        if (msg.type === "STATE") renderLiveState(msg.payload);
-        if (msg.type === "SFX" && msg.enabled) playSfx(msg.sound);
-        if (msg.type === "TTS_SPEAK") TtsEngine.speak(msg.payload);
-        if (msg.type === "TTS_STOP") TtsEngine.stop(false);
-        if (msg.type === "PING") conn.send({ type: "PONG" });
-      });
+      conn.on("data", (msg) => handleLiveIncomingMessage(msg));
 
       conn.on("close", () => {
+        liveHasClient = false;
         document.getElementById("live-dot").classList.remove("connected");
         TtsEngine.stop(false);
         BgmEngine.sync("idle", false, 0.4);
@@ -2207,8 +2409,31 @@
   // ================= CHẾ ĐỘ MÁY PHỤ (MC CONTROLLER) =================
   let mcPeer = null;
   let mcConn = null;
+  let mcMqtt = null;
+  let mcTransportMode = "none"; // mqtt | peerjs | none
+  let mcRoomCode = "";
+  let mcConnected = false;
+  let mcConnectTimer = null;
+  let mcHelloInterval = null;
   let pingInterval = null;
   let timerInterval = null;
+
+  function isMcConnected() {
+    if (mcTransportMode === "mqtt") return Boolean(mcMqtt && mcMqtt.connected && mcConnected && mcRoomCode);
+    if (mcTransportMode === "peerjs") return Boolean(mcConn && mcConn.open);
+    return false;
+  }
+
+  function sendToLive(obj) {
+    if (!obj) return;
+    if (mcTransportMode === "mqtt" && mcMqtt && mcMqtt.connected && mcRoomCode) {
+      try {
+        mcMqtt.publish(MQTT_TOPIC_PREFIX + mcRoomCode + "/to-live", JSON.stringify(obj), { qos: 0 });
+      } catch (e) {}
+    } else if (mcTransportMode === "peerjs" && mcConn && mcConn.open) {
+      try { mcConn.send(obj); } catch (e) {}
+    }
+  }
 
   let questionPool = [];
   let usedQuestionIds = new Set();
@@ -2266,7 +2491,6 @@
     renderLayoutControls();
     renderBrandAndTtsControls();
     await loadQuestionPool();
-    mcPeer = new Peer();
     goToLobby();
   }
 
@@ -2488,14 +2712,14 @@
   }
 
   function testBotOnLive() {
-    if (!mcConn || !mcConn.open) {
+    if (!isMcConnected()) {
       alert("Chưa kết nối tới máy Live.");
       return;
     }
     ttsTokenCounter++;
     const token = ttsTokenCounter;
     activeTtsToken = token;
-    mcConn.send({
+    sendToLive({
       type: "TTS_SPEAK",
       payload: {
         token,
@@ -2536,7 +2760,7 @@
 
   function speakCurrentQuestionOnLive(waitForTimerAfter = false) {
     clearTimeout(ttsFallbackTimer);
-    if (!gameState.question || !mcConn || !mcConn.open) {
+    if (!gameState.question || !isMcConnected()) {
       if (waitForTimerAfter && gameState.autoStartTimer && gameState.phase === "asking") {
         startTimer();
       }
@@ -2547,7 +2771,7 @@
     const token = ttsTokenCounter;
     activeTtsToken = token;
 
-    mcConn.send({
+    sendToLive({
       type: "TTS_SPEAK",
       payload: {
         token,
@@ -2574,7 +2798,7 @@
 
   function speakCurrentQuestionManual() {
     if (!gameState.question) return;
-    if (!mcConn || !mcConn.open) {
+    if (!isMcConnected()) {
       alert("Chưa kết nối tới máy Live.");
       return;
     }
@@ -2584,8 +2808,8 @@
   function stopTtsOnLive() {
     clearTimeout(ttsFallbackTimer);
     activeTtsToken = 0;
-    if (mcConn && mcConn.open) {
-      mcConn.send({ type: "TTS_STOP" });
+    if (isMcConnected()) {
+      sendToLive({ type: "TTS_STOP" });
     }
     setMcTtsStatus("Bot: Đã dừng", "#94a3b8");
   }
@@ -2699,61 +2923,221 @@
       `Tổng: <strong>${questionPool.length} câu</strong> (${topics} chủ đề) • Dễ: <strong>${eCount}</strong> | TB: <strong>${mCount}</strong> | Khó: <strong>${hCount}</strong>`;
   }
 
+  function cleanupMcTransports() {
+    clearTimeout(mcConnectTimer);
+    clearInterval(mcHelloInterval);
+    clearInterval(pingInterval);
+    mcConnected = false;
+    mcTransportMode = "none";
+    if (mcMqtt) {
+      try { mcMqtt.end(true); } catch (e) {}
+      mcMqtt = null;
+    }
+    if (mcConn) {
+      try { mcConn.close(); } catch (e) {}
+      mcConn = null;
+    }
+    if (mcPeer) {
+      try { mcPeer.destroy(); } catch (e) {}
+      mcPeer = null;
+    }
+  }
+
+  function handleMcIncomingMessage(msg, brokerLabel, code) {
+    if (!msg || !msg.type) return;
+    if (msg.type === "WELCOME") {
+      if (!mcConnected) {
+        mcConnected = true;
+        clearTimeout(mcConnectTimer);
+        clearInterval(mcHelloInterval);
+        setMcStatus(`● Đã kết nối máy Live (${code} • ${msg.server || brokerLabel})`, true);
+        setMcTtsStatus("Bot: Đã kết nối máy Live", "#4ade80");
+        syncToLive();
+        clearInterval(pingInterval);
+        pingInterval = setInterval(() => {
+          if (isMcConnected()) sendToLive({ type: "PING", ts: Date.now() });
+        }, 8000);
+      }
+      return;
+    }
+    if (msg.type === "TTS_VOICES") {
+      populateVoiceSelect(msg.supported, msg.voices, msg.unlocked !== false);
+    } else if (msg.type === "TTS_START") {
+      const tag = msg.engine === "system" ? "Giọng máy" : "Chị Google";
+      setMcTtsStatus(`Bot: 🔊 Đang đọc (${tag})...`, "#f5c542");
+    } else if (msg.type === "TTS_ERROR") {
+      if (msg.reason === "need_tap") {
+        setMcTtsStatus("⚠️ Chạm nút đỏ MỞ TIẾNG trên máy Live!", "#f87171");
+      } else {
+        setMcTtsStatus("⚠️ Lỗi mạng/giọng trên máy Live", "#f87171");
+      }
+    } else if (msg.type === "TTS_DONE") {
+      if (msg.token && msg.token === activeTtsToken) {
+        clearTimeout(ttsFallbackTimer);
+        if (!msg.needTap && !msg.failed) {
+          setMcTtsStatus("Bot: Sẵn sàng", "#4ade80");
+        }
+        if (gameState.phase === "asking" && gameState.autoStartTimer && gameState.ttsWaitTimer && !gameState.timerRunning) {
+          startTimer();
+        }
+      }
+    }
+  }
+
   function connectToLive() {
     const code = document.getElementById("mc-room-input").value.trim();
     if (code.length !== 4) {
       alert("Nhập đủ 4 số đang hiện trên máy Live.");
       return;
     }
-    if (!mcPeer) mcPeer = new Peer();
-    if (mcConn) mcConn.close();
+    cleanupMcTransports();
+    mcRoomCode = code;
 
-    setMcStatus("Đang kết nối tới phòng " + code + "...", false);
-    mcConn = mcPeer.connect(ROOM_PREFIX + code, { reliable: true });
+    if (typeof window.mqtt !== "undefined") {
+      connectMcMqttBroker(code, 0);
+    } else {
+      connectMcPeerJsFallback(code);
+    }
+  }
 
-    mcConn.on("open", () => {
-      setMcStatus("● Đã kết nối máy Live (" + code + ")", true);
-      setMcTtsStatus("Bot: Đã kết nối máy Live", "#4ade80");
-      syncToLive();
-      clearInterval(pingInterval);
-      pingInterval = setInterval(() => {
-        if (mcConn && mcConn.open) mcConn.send({ type: "PING" });
-      }, 5000);
+  function connectMcMqttBroker(code, brokerIdx) {
+    if (brokerIdx >= MQTT_BROKERS.length) {
+      connectMcPeerJsFallback(code);
+      return;
+    }
+
+    const broker = MQTT_BROKERS[brokerIdx];
+    const sessionId = Math.random().toString(36).slice(2, 8);
+    setMcStatus(`Đang kết nối phòng ${code} (${broker.name})...`, false);
+
+    let failedOver = false;
+    const failover = () => {
+      if (failedOver || mcConnected) return;
+      failedOver = true;
+      clearTimeout(mcConnectTimer);
+      clearInterval(mcHelloInterval);
+      if (mcMqtt === client) {
+        try { client.end(true); } catch (e) {}
+        mcMqtt = null;
+      }
+      connectMcMqttBroker(code, brokerIdx + 1);
+    };
+
+    const client = window.mqtt.connect(broker.url, {
+      clientId: "altp_mc_" + code + "_" + sessionId,
+      clean: true,
+      connectTimeout: 4500,
+      reconnectPeriod: 2500,
+      keepalive: 25
+    });
+    mcMqtt = client;
+    mcTransportMode = "mqtt";
+
+    // Nếu quá 5s mà máy Live không phản hồi WELCOME -> tự chuyển kênh tiếp theo (không bao giờ treo!)
+    mcConnectTimer = setTimeout(failover, 5000);
+
+    client.on("connect", () => {
+      if (mcMqtt !== client) return;
+      client.subscribe(MQTT_TOPIC_PREFIX + code + "/to-mc", { qos: 0 }, (err) => {
+        if (err) { failover(); return; }
+        const sendHello = () => {
+          if (mcMqtt === client && client.connected && !mcConnected) {
+            client.publish(
+              MQTT_TOPIC_PREFIX + code + "/to-live",
+              JSON.stringify({ type: "HELLO", sessionId }),
+              { qos: 0 }
+            );
+          }
+        };
+        sendHello();
+        clearInterval(mcHelloInterval);
+        mcHelloInterval = setInterval(sendHello, 1200);
+      });
     });
 
-    mcConn.on("data", (msg) => {
-      if (!msg || !msg.type) return;
-      if (msg.type === "TTS_VOICES") {
-        populateVoiceSelect(msg.supported, msg.voices, msg.unlocked !== false);
-      } else if (msg.type === "TTS_START") {
-        const tag = msg.engine === "system" ? "Giọng máy" : "Chị Google";
-        setMcTtsStatus(`Bot: 🔊 Đang đọc (${tag})...`, "#f5c542");
-      } else if (msg.type === "TTS_ERROR") {
-        if (msg.reason === "need_tap") {
-          setMcTtsStatus("⚠️ Chạm nút đỏ MỞ TIẾNG trên máy Live!", "#f87171");
-        } else {
-          setMcTtsStatus("⚠️ Lỗi mạng/giọng trên máy Live", "#f87171");
-        }
-      } else if (msg.type === "TTS_DONE") {
-        if (msg.token && msg.token === activeTtsToken) {
-          clearTimeout(ttsFallbackTimer);
-          if (!msg.needTap && !msg.failed) {
-            setMcTtsStatus("Bot: Sẵn sàng", "#4ade80");
-          }
-          if (gameState.phase === "asking" && gameState.autoStartTimer && gameState.ttsWaitTimer && !gameState.timerRunning) {
-            startTimer();
-          }
-        }
+    client.on("message", (topic, payload) => {
+      if (mcMqtt !== client) return;
+      try {
+        const msg = JSON.parse(decodeMqttPayload(payload));
+        handleMcIncomingMessage(msg, broker.name, code);
+      } catch (e) {}
+    });
+
+    client.on("error", () => {
+      if (!mcConnected && mcMqtt === client) failover();
+    });
+
+    client.on("offline", () => {
+      if (mcConnected && mcMqtt === client) {
+        setMcStatus("● Mạng chập chờn — Đang tự nối lại...", false);
       }
     });
 
-    mcConn.on("close", () => {
-      setMcStatus("● Mất kết nối — Bấm Kết nối lại", false);
-      clearInterval(pingInterval);
+    client.on("reconnect", () => {
+      if (mcConnected && mcMqtt === client) {
+        setMcStatus(`● Đã nối lại máy Live (${code} • ${broker.name})`, true);
+        syncToLive();
+      }
+    });
+  }
+
+  function connectMcPeerJsFallback(code) {
+    if (typeof Peer === "undefined") {
+      setMcStatus(`● Không tìm thấy phòng ${code} — Kiểm tra máy Live đã báo Sẵn sàng chưa`, false);
+      return;
+    }
+
+    setMcStatus(`Đang thử kết nối dự phòng PeerJS (${code})...`, false);
+    mcTransportMode = "peerjs";
+    const peer = new Peer(undefined, PEER_CONFIG);
+    mcPeer = peer;
+
+    mcConnectTimer = setTimeout(() => {
+      if (!mcConnected && mcPeer === peer) {
+        cleanupMcTransports();
+        setMcStatus(`● Không tìm thấy phòng ${code} — Kiểm tra đúng mã 4 số & máy Live đã báo Sẵn sàng chưa`, false);
+      }
+    }, 6500);
+
+    peer.on("open", () => {
+      if (mcPeer !== peer) return;
+      const conn = peer.connect(ROOM_PREFIX + code, { reliable: true });
+      mcConn = conn;
+
+      conn.on("open", () => {
+        if (mcConn !== conn) return;
+        mcConnected = true;
+        clearTimeout(mcConnectTimer);
+        setMcStatus(`● Đã kết nối máy Live (${code} • PeerJS)`, true);
+        setMcTtsStatus("Bot: Đã kết nối máy Live", "#4ade80");
+        syncToLive();
+        clearInterval(pingInterval);
+        pingInterval = setInterval(() => {
+          if (isMcConnected()) sendToLive({ type: "PING", ts: Date.now() });
+        }, 6000);
+      });
+
+      conn.on("data", (msg) => handleMcIncomingMessage(msg, "PeerJS", code));
+
+      conn.on("close", () => {
+        mcConnected = false;
+        setMcStatus("● Mất kết nối — Bấm Kết nối lại", false);
+        clearInterval(pingInterval);
+      });
+
+      conn.on("error", () => {
+        if (!mcConnected) {
+          cleanupMcTransports();
+          setMcStatus(`● Không kết nối được phòng ${code} (4G có thể chặn P2P)`, false);
+        }
+      });
     });
 
-    mcConn.on("error", () => {
-      setMcStatus("● Không tìm thấy phòng " + code, false);
+    peer.on("error", (err) => {
+      if (!mcConnected && mcPeer === peer) {
+        cleanupMcTransports();
+        setMcStatus(`● Không tìm thấy phòng ${code} (${err.type || "lỗi mạng"})`, false);
+      }
     });
   }
 
@@ -2773,8 +3157,8 @@
   }
 
   function sendSfx(sound) {
-    if (mcConn && mcConn.open) {
-      mcConn.send({ type: "SFX", sound, enabled: gameState.sfxEnabled });
+    if (isMcConnected()) {
+      sendToLive({ type: "SFX", sound, enabled: gameState.sfxEnabled });
     }
   }
 
@@ -2786,7 +3170,7 @@
     };
     document.getElementById("mc-bgm-badge").textContent = "Nhạc: " + (bgmLabelMap[bgmMode] || bgmMode);
 
-    if (!mcConn || !mcConn.open) return;
+    if (!isMcConnected()) return;
 
     const safePayload = {
       phase: gameState.phase,
@@ -2811,7 +3195,7 @@
       bgmEnabled: gameState.bgmEnabled,
       bgmVolume: gameState.bgmVolume
     };
-    mcConn.send({ type: "STATE", payload: safePayload });
+    sendToLive({ type: "STATE", payload: safePayload });
   }
 
   function getTargetLevel(qIndex) {
@@ -2883,7 +3267,7 @@
     setBanterMood("asking");
     renderMC();
 
-    const canBotRead = gameState.ttsEnabled && mcConn && mcConn.open;
+    const canBotRead = gameState.ttsEnabled && isMcConnected();
     if (canBotRead && gameState.ttsWaitTimer && gameState.autoStartTimer) {
       syncToLive();
       speakCurrentQuestionOnLive(true);
