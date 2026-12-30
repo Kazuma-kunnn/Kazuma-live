@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ai Là Thánh Phán • Dual Screen V5</title>
+  <meta name="referrer" content="no-referrer" />
+  <title>Ai Là Thánh Phán • Dual Screen V6</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
@@ -795,6 +796,26 @@
       margin-bottom: 8px;
     }
 
+    
+    #live-audio-reminder {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: linear-gradient(90deg, #b45309, #dc2626);
+      border: 2px solid #fde68a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      white-space: nowrap;
+      animation: pulse 0.95s infinite;
+    }
+
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.06); }
@@ -816,8 +837,8 @@
 
   <!-- 1. MÀN CHỌN VAI TRÒ -->
   <section id="mode-select">
-    <h1>AI LÀ THÁNH PHÁN • 2 MÀN HÌNH V5</h1>
-    <p>Tích hợp Bot tự đọc câu hỏi (tự hạ nhạc nền), chống cắt rìa xem dọc &amp; 144 câu cà khịa theo đúng/sai.</p>
+    <h1>AI LÀ THÁNH PHÁN • 2 MÀN HÌNH V6</h1>
+    <p>Bot giọng Chị Google Online (không phụ thuộc giọng trong máy) + dự phòng Web Speech • Chống cắt rìa xem dọc • 144 câu cà khịa.</p>
     <button class="mode-btn live" onclick="startLiveMode()">
       📺 MÁY CHÍNH — MÀN HÌNH LIVE (BOT ĐỌC + CHỐNG CẮT RÌA)
       <small>Gom vùng an toàn chính giữa khi xoay ngang, bot giọng Việt đọc đề rõ ràng trên Chrome.</small>
@@ -831,16 +852,24 @@
   <!-- 2. MÀN HÌNH LIVE (MÁY CHÍNH) -->
   <section id="live-view" class="hidden layout-safe">
     <div id="live-dot"></div>
+    <audio id="live-tts-audio" preload="auto" playsinline referrerpolicy="no-referrer"></audio>
+    <button id="live-audio-reminder" class="hidden" onclick="unlockLiveAudio(true)">
+      🔇 CHẠM 1 LẦN ĐỂ MỞ TIẾNG &amp; BOT ĐỌC
+    </button>
 
     <div id="live-setup-overlay">
       <div style="font-size:0.88rem;color:var(--muted);">Nhập mã phòng này trên MÁY PHỤ (MC):</div>
       <div class="room-code-box" id="live-room-code">....</div>
       <div id="live-wait-status" style="font-size:0.86rem;color:var(--blue-glow);">Đang tạo phòng kết nối...</div>
-      <button id="unlock-audio-btn" class="btn btn-gold" style="padding:13px 20px;font-size:0.94rem;" onclick="unlockLiveAudio()">
-        🔊 Bật âm thanh • Giữ sáng • Toàn màn hình
+      <button id="unlock-audio-btn" class="btn btn-gold" style="padding:13px 20px;font-size:0.94rem;" onclick="unlockLiveAudio(false)">
+        🔊 Bật âm thanh • Bot đọc • Toàn màn hình
       </button>
+      <button id="test-live-bot-btn" class="btn btn-sm btn-primary" onclick="testLiveBotLocal()">
+        🗣️ Nghe thử giọng Bot trên máy Live ngay
+      </button>
+      <div id="live-bot-test-status" style="font-size:0.78rem;color:#fde68a;min-height:18px;"></div>
       <p style="font-size:0.76rem;color:var(--muted);max-width:340px;">
-        Mặc định bật sẵn chế độ <strong>Gom giữa chống cắt rìa</strong> cho TikTok xoay ngang. Bạn có thể kéo thanh chỉnh rộng/to/nhỏ trực tiếp ngay trên máy MC!
+        Bấm nút vàng trước khi kết nối máy MC (hoặc chạm vào nút báo đỏ trên màn hình nếu quên). Dùng giọng <strong>Chị Google Online</strong> nên máy nào cũng đọc chuẩn!
       </p>
     </div>
 
@@ -918,24 +947,28 @@
         <input id="bgm-vol-slider" type="range" min="5" max="100" value="40" oninput="updateBgmVolume(this.value)" />
         <span id="bgm-vol-label" style="font-size:0.75rem;min-width:32px;">40%</span>
       </div>
-      <!-- ĐIỀU KHIỂN BOT ĐỌC CÂU HỎI (CHỈ ĐỌC ĐỀ) -->
+      <!-- ĐIỀU KHIỂN BOT ĐỌC CÂU HỎI (CHỈ ĐỌC ĐỀ • PHÁT TRÊN MÁY LIVE) -->
       <div class="audio-row" style="flex-direction:column;align-items:stretch;gap:7px;">
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
           <button class="btn btn-xs btn-green" id="btn-tts-toggle" onclick="toggleTts()">🤖 Bot đọc đề: Bật</button>
           <button class="btn btn-xs btn-primary" onclick="speakCurrentQuestionManual()">🗣️ Đọc lại</button>
+          <button class="btn btn-xs btn-gold" onclick="testBotOnLive()">🧪 Thử Bot</button>
           <button class="btn btn-xs btn-red" onclick="stopTtsOnLive()">⏹ Im</button>
-          <span id="mc-tts-status" style="font-size:0.73rem;color:#bae6fd;margin-left:auto;">Bot: Chờ kết nối</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-xs btn-primary" id="btn-tts-engine" onclick="toggleTtsEngine()">🌐 Giọng: Chị Google (Online)</button>
+          <span id="mc-tts-status" style="font-size:0.73rem;color:#bae6fd;">Bot: Chờ kết nối máy Live</span>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <button class="btn btn-xs btn-green" id="btn-tts-wait" onclick="toggleTtsWaitTimer()">⏱️ Đọc xong chạy giờ: Bật</button>
           <select id="tts-voice-select" class="mc-select" onchange="updateTtsVoice(this.value)">
-            <option value="">Giọng Việt: Tự động</option>
+            <option value="">Giọng máy: Tự động</option>
           </select>
         </div>
         <div class="slider-item">
           <label>Tốc độ Bot đọc</label>
-          <input id="tts-rate-slider" type="range" min="85" max="135" value="105" oninput="updateTtsRate(this.value)" />
-          <span id="tts-rate-label">1.05x</span>
+          <input id="tts-rate-slider" type="range" min="85" max="135" value="108" oninput="updateTtsRate(this.value)" />
+          <span id="tts-rate-label">1.08x</span>
         </div>
       </div>
     </div>
@@ -1547,15 +1580,28 @@
     }
   };
 
-  // ================= HỆ THỐNG BOT ĐỌC CÂU HỎI (WEB SPEECH API • CHỈ ĐỌC ĐỀ) =================
+  // ================= HỆ THỐNG BOT ĐỌC CÂU HỎI V6 (ONLINE CHỊ GOOGLE + DỰ PHÒNG GIỌNG MÁY) =================
+  const SILENT_WAV_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
   const TtsEngine = {
     supported: typeof window !== "undefined" && "speechSynthesis" in window,
     voices: [],
     currentToken: 0,
     speakTimer: null,
     watchdogTimer: null,
+    activeUtterance: null,
+    audioEl: null,
+    audioUnlocked: false,
+
+    getAudioEl() {
+      if (!this.audioEl) {
+        this.audioEl = document.getElementById("live-tts-audio");
+      }
+      return this.audioEl;
+    },
 
     init() {
+      this.getAudioEl();
       if (!this.supported) return;
       const load = () => {
         try {
@@ -1587,25 +1633,52 @@
       liveConn.send({
         type: "TTS_VOICES",
         supported: this.supported,
+        unlocked: this.audioUnlocked,
         voices: viVoices
       });
     },
 
-    prime() {
-      if (!this.supported) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(" ");
-        u.lang = "vi-VN";
-        u.volume = 0.01;
-        u.rate = 1.5;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+    async prime() {
+      // 1. Mở khóa phần tử <audio> bền vững cho Online TTS (Chị Google MP3)
+      const a = this.getAudioEl();
+      if (a) {
+        try {
+          a.pause();
+          a.src = SILENT_WAV_URI;
+          a.volume = 0.01;
+          await a.play();
+          a.pause();
+          a.currentTime = 0;
+          a.volume = 1.0;
+          this.audioUnlocked = true;
+        } catch (e) {
+          this.audioUnlocked = true;
+        }
+      } else {
+        this.audioUnlocked = true;
+      }
+
+      // 2. Mở khóa Web Speech API dự phòng
+      if (this.supported) {
+        try {
+          window.speechSynthesis.cancel();
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          const u = new SpeechSynthesisUtterance("à");
+          u.lang = "vi-VN";
+          u.volume = 0.01;
+          u.rate = 2.0;
+          this.activeUtterance = u;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      const rem = document.getElementById("live-audio-reminder");
+      if (rem) rem.classList.add("hidden");
+      this.reportVoicesToMC();
     },
 
     cleanQuestionText(rawQ, qNum) {
       let s = String(rawQ || "").trim();
-      // Làm sạch ký tự để bot đọc tiếng Việt tự nhiên, giữ nguyên nghĩa câu hỏi
       s = s.replace(/\.{3,}|…/g, ", chấm chấm, ");
       s = s.replace(/[—–]/g, ", ");
       s = s.replace(/["'“”‘’]/g, "");
@@ -1615,10 +1688,54 @@
       return prefix + s;
     },
 
-    setSpeakingUI(isSpeaking) {
+    splitChunks(text, maxLen = 155) {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (!clean) return [];
+      if (clean.length <= maxLen) return [clean];
+
+      const chunks = [];
+      let rem = clean;
+      while (rem.length > maxLen) {
+        let cut = -1;
+        const slice = rem.slice(0, maxLen);
+        const punct = Math.max(
+          slice.lastIndexOf(". "),
+          slice.lastIndexOf("? "),
+          slice.lastIndexOf("! "),
+          slice.lastIndexOf(", "),
+          slice.lastIndexOf("; "),
+          slice.lastIndexOf(": ")
+        );
+        if (punct >= Math.floor(maxLen * 0.45)) {
+          cut = punct + 1;
+        } else {
+          const sp = slice.lastIndexOf(" ");
+          cut = sp > 20 ? sp : maxLen;
+        }
+        chunks.push(rem.slice(0, cut).trim());
+        rem = rem.slice(cut).trim();
+      }
+      if (rem) chunks.push(rem);
+      return chunks.filter(Boolean);
+    },
+
+    setSpeakingUI(isSpeaking, label = "🔊 Bot đang đọc câu hỏi...") {
       const badge = document.getElementById("live-tts-badge");
-      if (badge) badge.classList.toggle("hidden", !isSpeaking);
+      if (badge) {
+        badge.textContent = label;
+        badge.classList.toggle("hidden", !isSpeaking);
+      }
       BgmEngine.setDucking(isSpeaking);
+    },
+
+    notifyDone(token, extra = {}) {
+      if (this.currentToken === token) {
+        clearTimeout(this.watchdogTimer);
+        this.setSpeakingUI(false);
+        if (liveConn && liveConn.open) {
+          liveConn.send({ type: "TTS_DONE", token, ...extra });
+        }
+      }
     },
 
     stop(notifyToken = false) {
@@ -1626,13 +1743,216 @@
       clearTimeout(this.watchdogTimer);
       const prevToken = this.currentToken;
       this.currentToken++;
+
+      const a = this.getAudioEl();
+      if (a) {
+        try {
+          a.onended = null;
+          a.onerror = null;
+          a.onplaying = null;
+          a.pause();
+          a.removeAttribute("src");
+          a.load();
+        } catch (e) {}
+      }
+
       if (this.supported) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
+      this.activeUtterance = null;
       this.setSpeakingUI(false);
+
       if (notifyToken && prevToken && liveConn && liveConn.open) {
         liveConn.send({ type: "TTS_DONE", token: prevToken, stopped: true });
       }
+    },
+
+    buildOnlineUrls(chunk) {
+      const q = encodeURIComponent(chunk);
+      return [
+        `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=vi&client=gtx&q=${q}`,
+        `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=${q}`
+      ];
+    },
+
+    speakOnline(spokenText, payload, token, allowFallback) {
+      const a = this.getAudioEl();
+      const chunks = this.splitChunks(spokenText, 155);
+      if (!a || !chunks.length) {
+        if (allowFallback) this.speakSystem(spokenText, payload, token, false);
+        else this.notifyDone(token, { failed: true });
+        return;
+      }
+
+      const rate = Math.max(0.75, Math.min(1.5, Number(payload.rate) || 1.08));
+      let chunkIdx = 0;
+      let startedNotified = false;
+
+      const playChunk = (urlIdx = 0) => {
+        if (this.currentToken !== token) return;
+        if (chunkIdx >= chunks.length) {
+          this.notifyDone(token, { engine: "online" });
+          return;
+        }
+
+        const urls = this.buildOnlineUrls(chunks[chunkIdx]);
+        if (urlIdx >= urls.length) {
+          // Cả 2 nguồn Online lỗi -> tự động chuyển sang giọng máy nếu được phép
+          if (allowFallback && this.supported) {
+            this.speakSystem(spokenText, payload, token, false);
+          } else {
+            if (liveConn && liveConn.open) {
+              liveConn.send({ type: "TTS_ERROR", token, reason: "network" });
+            }
+            this.notifyDone(token, { failed: true });
+          }
+          return;
+        }
+
+        a.onended = () => {
+          if (this.currentToken !== token) return;
+          chunkIdx++;
+          playChunk(0);
+        };
+        a.onerror = () => {
+          if (this.currentToken !== token) return;
+          playChunk(urlIdx + 1);
+        };
+        a.onplaying = () => {
+          if (this.currentToken !== token) return;
+          this.setSpeakingUI(true, "🔊 Bot đang đọc câu hỏi...");
+          if (!startedNotified) {
+            startedNotified = true;
+            if (liveConn && liveConn.open) {
+              liveConn.send({ type: "TTS_START", token, engine: "online" });
+            }
+          }
+        };
+
+        try {
+          a.pause();
+          a.src = urls[urlIdx];
+          a.volume = 1.0;
+          a.playbackRate = rate;
+          if ("preservesPitch" in a) a.preservesPitch = true;
+          if ("webkitPreservesPitch" in a) a.webkitPreservesPitch = true;
+
+          const p = a.play();
+          if (p && typeof p.catch === "function") {
+            p.catch((err) => {
+              if (this.currentToken !== token) return;
+              if (err && err.name === "NotAllowedError") {
+                this.audioUnlocked = false;
+                const rem = document.getElementById("live-audio-reminder");
+                if (rem) rem.classList.remove("hidden");
+                if (liveConn && liveConn.open) {
+                  liveConn.send({ type: "TTS_ERROR", token, reason: "need_tap" });
+                }
+                this.notifyDone(token, { needTap: true });
+              } else {
+                playChunk(urlIdx + 1);
+              }
+            });
+          }
+        } catch (e) {
+          playChunk(urlIdx + 1);
+        }
+      };
+
+      this.setSpeakingUI(true, "🔊 Bot đang đọc câu hỏi...");
+      const maxMs = Math.min(26000, Math.max(7000, spokenText.length * 160));
+      clearTimeout(this.watchdogTimer);
+      this.watchdogTimer = setTimeout(() => this.notifyDone(token, { timeout: true }), maxMs);
+      playChunk(0);
+    },
+
+    speakSystem(spokenText, payload, token, allowFallback) {
+      if (!this.supported) {
+        if (allowFallback) this.speakOnline(spokenText, payload, token, false);
+        else this.notifyDone(token, { unsupported: true });
+        return;
+      }
+
+      const viList = this.getVietnameseVoices();
+      if (!viList.length && allowFallback) {
+        // Máy không có giọng tiếng Việt (VD: ROM nội địa) -> tự chuyển sang Online ngay!
+        this.speakOnline(spokenText, payload, token, false);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      } catch (e) {}
+
+      this.speakTimer = setTimeout(() => {
+        if (this.currentToken !== token) return;
+        try {
+          const utter = new SpeechSynthesisUtterance(spokenText);
+          utter.lang = "vi-VN";
+          utter.rate = Math.max(0.75, Math.min(1.5, Number(payload.rate) || 1.08));
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+
+          let picked = null;
+          if (payload.voiceName) {
+            picked = viList.find(v => v.name === payload.voiceName) || this.voices.find(v => v.name === payload.voiceName);
+          }
+          if (!picked && viList.length) {
+            picked = viList.find(v => /google/i.test(v.name)) || viList[0];
+          }
+          if (picked) utter.voice = picked;
+
+          // Giữ tham chiếu toàn cục chống Chrome Android tự hủy giữa chừng
+          this.activeUtterance = utter;
+
+          let started = false;
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            this.activeUtterance = null;
+            this.notifyDone(token, { engine: "system" });
+          };
+
+          utter.onstart = () => {
+            if (this.currentToken !== token) return;
+            started = true;
+            this.setSpeakingUI(true, "🔊 Bot (máy) đang đọc...");
+            if (liveConn && liveConn.open) {
+              liveConn.send({ type: "TTS_START", token, engine: "system" });
+            }
+          };
+          utter.onend = finish;
+          utter.onerror = () => {
+            if (finished || this.currentToken !== token) return;
+            finished = true;
+            this.activeUtterance = null;
+            if (allowFallback) {
+              this.speakOnline(spokenText, payload, token, false);
+            } else {
+              this.notifyDone(token, { failed: true });
+            }
+          };
+
+          const maxMs = Math.min(24000, Math.max(6500, spokenText.length * 155));
+          clearTimeout(this.watchdogTimer);
+          this.watchdogTimer = setTimeout(() => {
+            if (!started && allowFallback && this.currentToken === token) {
+              try { window.speechSynthesis.cancel(); } catch (e) {}
+              this.speakOnline(spokenText, payload, token, false);
+            } else {
+              finish();
+            }
+          }, started ? maxMs : 2800);
+
+          this.setSpeakingUI(true, "🔊 Bot (máy) đang đọc...");
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          if (allowFallback) this.speakOnline(spokenText, payload, token, false);
+          else this.notifyDone(token, { failed: true });
+        }
+      }, 60);
     },
 
     speak(payload) {
@@ -1641,68 +1961,28 @@
       clearTimeout(this.watchdogTimer);
       this.currentToken = token;
 
-      if (!this.supported || !payload || !payload.text) {
-        this.setSpeakingUI(false);
-        if (liveConn && liveConn.open) liveConn.send({ type: "TTS_DONE", token, unsupported: !this.supported });
+      if (!payload || !payload.text) {
+        this.notifyDone(token);
         return;
       }
 
+      // Dừng âm cũ nhưng không tăng token trước khi phát mới
+      const a = this.getAudioEl();
+      if (a) {
+        try { a.onended = null; a.onerror = null; a.pause(); } catch (e) {}
+      }
+      if (this.supported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
       const spokenText = this.cleanQuestionText(payload.text, payload.qNum);
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      const engine = payload.engine || "online";
 
-      // Đợi 60ms sau cancel() để tránh lỗi kẹt tiếng trên Chrome Android
-      this.speakTimer = setTimeout(() => {
-        if (this.currentToken !== token) return;
-        try {
-          const utter = new SpeechSynthesisUtterance(spokenText);
-          utter.lang = "vi-VN";
-          utter.rate = Math.max(0.75, Math.min(1.5, Number(payload.rate) || 1.05));
-          utter.pitch = 1.0;
-          utter.volume = 1.0;
-
-          const viList = this.getVietnameseVoices();
-          let picked = null;
-          if (payload.voiceName) {
-            picked = viList.find(v => v.name === payload.voiceName) || this.voices.find(v => v.name === payload.voiceName);
-          }
-          if (!picked && viList.length) {
-            // Ưu tiên giọng Google tiếng Việt nếu có
-            picked = viList.find(v => /google/i.test(v.name)) || viList[0];
-          }
-          if (picked) utter.voice = picked;
-
-          let finished = false;
-          const finish = () => {
-            if (finished) return;
-            finished = true;
-            clearTimeout(this.watchdogTimer);
-            if (this.currentToken === token) {
-              this.setSpeakingUI(false);
-              if (liveConn && liveConn.open) {
-                liveConn.send({ type: "TTS_DONE", token });
-              }
-            }
-          };
-
-          utter.onstart = () => {
-            if (this.currentToken !== token) return;
-            this.setSpeakingUI(true);
-            if (liveConn && liveConn.open) liveConn.send({ type: "TTS_START", token });
-          };
-          utter.onend = finish;
-          utter.onerror = finish;
-
-          // Dự phòng tối đa 22s để không bao giờ kẹt ducking hay kẹt đồng hồ
-          const maxMs = Math.min(22000, Math.max(6000, spokenText.length * 145));
-          this.watchdogTimer = setTimeout(finish, maxMs);
-
-          this.setSpeakingUI(true);
-          window.speechSynthesis.speak(utter);
-        } catch (e) {
-          this.setSpeakingUI(false);
-          if (liveConn && liveConn.open) liveConn.send({ type: "TTS_DONE", token });
-        }
-      }, 65);
+      if (engine === "system") {
+        this.speakSystem(spokenText, payload, token, true);
+      } else {
+        this.speakOnline(spokenText, payload, token, true);
+      }
     }
   };
 
@@ -1733,29 +2013,49 @@
     }
   });
 
-  async function unlockLiveAudio() {
+  async function unlockLiveAudio(fromReminder = false) {
     ensureAudio();
     BgmEngine.initNodes();
     TtsEngine.init();
-    TtsEngine.prime();
+    await TtsEngine.prime();
     playSfx("lifeline");
 
-    try {
-      const el = document.documentElement;
-      if (el.requestFullscreen) await el.requestFullscreen();
-      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-    } catch (e) {}
+    if (!fromReminder) {
+      try {
+        const el = document.documentElement;
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } catch (e) {}
+    }
 
     await requestWakeLock();
 
     const btn = document.getElementById("unlock-audio-btn");
-    btn.textContent = "✅ Đã sẵn sàng • Đang chờ máy MC kết nối...";
-    btn.classList.remove("btn-gold");
-    btn.classList.add("btn-green");
+    if (btn) {
+      btn.textContent = "✅ Đã mở âm thanh & Bot • Sẵn sàng!";
+      btn.classList.remove("btn-gold");
+      btn.classList.add("btn-green");
+    }
+    const rem = document.getElementById("live-audio-reminder");
+    if (rem) rem.classList.add("hidden");
 
     if (lastLiveState) {
       BgmEngine.sync(lastLiveState.bgmMode, lastLiveState.bgmEnabled, lastLiveState.bgmVolume);
     }
+  }
+
+  async function testLiveBotLocal() {
+    const statusEl = document.getElementById("live-bot-test-status");
+    if (statusEl) statusEl.textContent = "Đang mở khóa tiếng và gọi Bot đọc thử...";
+    await unlockLiveAudio(true);
+    TtsEngine.speak({
+      token: Date.now(),
+      qNum: 0,
+      text: "Xin chào cả nhà, bot đọc câu hỏi trên máy lai đã sẵn sàng!",
+      rate: 1.08,
+      engine: "online"
+    });
+    if (statusEl) statusEl.textContent = "🔊 Đang phát thử! Nếu nghe rõ là lát live chắc chắn đọc ngon.";
   }
 
   function initLivePeer() {
@@ -1785,6 +2085,10 @@
       conn.on("open", () => {
         document.getElementById("live-setup-overlay").classList.add("hidden");
         document.getElementById("live-dot").classList.add("connected");
+        if (!TtsEngine.audioUnlocked) {
+          const rem = document.getElementById("live-audio-reminder");
+          if (rem) rem.classList.remove("hidden");
+        }
         TtsEngine.reportVoicesToMC();
       });
 
@@ -1943,8 +2247,9 @@
     bgmEnabled: true,
     bgmVolume: 0.4,
     ttsEnabled: true,
+    ttsEngine: "online", // online (Chị Google MP3) | system (Giọng máy)
     ttsWaitTimer: true,
-    ttsRate: 1.05,
+    ttsRate: 1.08,
     ttsVoiceName: "",
     showExplainOnLive: false,
     hideQuestionOnLive: false,
@@ -2068,8 +2373,9 @@
         if (d.showTitle) gameState.showTitle = d.showTitle;
         if (d.lobbySub) gameState.lobbySub = d.lobbySub;
         if (typeof d.ttsEnabled === "boolean") gameState.ttsEnabled = d.ttsEnabled;
+        if (d.ttsEngine === "online" || d.ttsEngine === "system") gameState.ttsEngine = d.ttsEngine;
         if (typeof d.ttsWaitTimer === "boolean") gameState.ttsWaitTimer = d.ttsWaitTimer;
-        if (d.ttsRate) gameState.ttsRate = Number(d.ttsRate) || 1.05;
+        if (d.ttsRate) gameState.ttsRate = Number(d.ttsRate) || 1.08;
         if (typeof d.ttsVoiceName === "string") gameState.ttsVoiceName = d.ttsVoiceName;
       }
     } catch (e) {}
@@ -2081,6 +2387,7 @@
         showTitle: gameState.showTitle,
         lobbySub: gameState.lobbySub,
         ttsEnabled: gameState.ttsEnabled,
+        ttsEngine: gameState.ttsEngine,
         ttsWaitTimer: gameState.ttsWaitTimer,
         ttsRate: gameState.ttsRate,
         ttsVoiceName: gameState.ttsVoiceName
@@ -2099,6 +2406,17 @@
       btnTts.textContent = gameState.ttsEnabled ? "🤖 Bot đọc đề: Bật" : "🔇 Bot đọc đề: Tắt";
       btnTts.classList.toggle("btn-green", gameState.ttsEnabled);
     }
+
+    const btnEng = document.getElementById("btn-tts-engine");
+    if (btnEng) {
+      const isOnline = gameState.ttsEngine !== "system";
+      btnEng.textContent = isOnline ? "🌐 Giọng: Chị Google (Online)" : "📱 Giọng: Sẵn trong máy";
+      btnEng.classList.toggle("btn-primary", isOnline);
+      btnEng.classList.toggle("btn-gold", !isOnline);
+    }
+
+    const sel = document.getElementById("tts-voice-select");
+    if (sel) sel.disabled = gameState.ttsEngine !== "system";
 
     const btnWait = document.getElementById("btn-tts-wait");
     if (btnWait) {
@@ -2137,22 +2455,58 @@
     }
   }
 
-  function populateVoiceSelect(supported, voices) {
+  function populateVoiceSelect(supported, voices, unlocked = true) {
     const sel = document.getElementById("tts-voice-select");
-    if (!sel) return;
-    if (!supported) {
-      sel.innerHTML = `<option value="">Máy Live không hỗ trợ đọc</option>`;
-      setMcTtsStatus("Bot: Máy Live không hỗ trợ", "#f87171");
+    if (sel) {
+      const list = Array.isArray(voices) ? voices : [];
+      const opts = [`<option value="">Giọng máy: Tự động (${list.length} Việt)</option>`];
+      list.forEach(v => {
+        const selected = v.name === gameState.ttsVoiceName ? " selected" : "";
+        opts.push(`<option value="${escapeHtml(v.name)}"${selected}>${escapeHtml(v.name)}</option>`);
+      });
+      sel.innerHTML = opts.join("");
+      sel.disabled = gameState.ttsEngine !== "system";
+    }
+    if (!unlocked) {
+      setMcTtsStatus("⚠️ Bấm nút mở tiếng trên máy Live!", "#f87171");
+    } else if (gameState.ttsEngine === "online") {
+      setMcTtsStatus("Bot: Sẵn sàng (Chị Google Online)", "#4ade80");
+    } else {
+      const cnt = Array.isArray(voices) ? voices.length : 0;
+      setMcTtsStatus(cnt ? `Bot: Sẵn sàng (${cnt} giọng máy)` : "Bot: Máy thiếu giọng Việt → tự dùng Online", "#4ade80");
+    }
+  }
+
+  function toggleTtsEngine() {
+    gameState.ttsEngine = gameState.ttsEngine === "online" ? "system" : "online";
+    saveBrandAndTtsSettings();
+    renderBrandAndTtsControls();
+    setMcTtsStatus(
+      gameState.ttsEngine === "online" ? "Bot: Chị Google (Online)" : "Bot: Giọng sẵn trong máy",
+      "#4ade80"
+    );
+  }
+
+  function testBotOnLive() {
+    if (!mcConn || !mcConn.open) {
+      alert("Chưa kết nối tới máy Live.");
       return;
     }
-    const list = Array.isArray(voices) ? voices : [];
-    const opts = [`<option value="">Giọng Việt: Tự động (${list.length})</option>`];
-    list.forEach(v => {
-      const selected = v.name === gameState.ttsVoiceName ? " selected" : "";
-      opts.push(`<option value="${escapeHtml(v.name)}"${selected}>${escapeHtml(v.name)}</option>`);
+    ttsTokenCounter++;
+    const token = ttsTokenCounter;
+    activeTtsToken = token;
+    mcConn.send({
+      type: "TTS_SPEAK",
+      payload: {
+        token,
+        qNum: 0,
+        text: "Alo alo, bot đọc câu hỏi trên máy lai đã sẵn sàng lên sóng!",
+        rate: gameState.ttsRate,
+        engine: gameState.ttsEngine,
+        voiceName: gameState.ttsVoiceName
+      }
     });
-    sel.innerHTML = opts.join("");
-    setMcTtsStatus(list.length ? `Bot: Sẵn sàng (${list.length} giọng Việt)` : "Bot: Sẵn sàng (mặc định)", "#4ade80");
+    setMcTtsStatus("Bot: 🔊 Đang đọc thử trên máy Live...", "#f5c542");
   }
 
   function toggleTts() {
@@ -2200,6 +2554,7 @@
         qNum: gameState.qIndex + 1,
         text: gameState.question.q,
         rate: gameState.ttsRate,
+        engine: gameState.ttsEngine,
         voiceName: gameState.ttsVoiceName
       }
     });
@@ -2369,13 +2724,22 @@
     mcConn.on("data", (msg) => {
       if (!msg || !msg.type) return;
       if (msg.type === "TTS_VOICES") {
-        populateVoiceSelect(msg.supported, msg.voices);
+        populateVoiceSelect(msg.supported, msg.voices, msg.unlocked !== false);
       } else if (msg.type === "TTS_START") {
-        setMcTtsStatus("Bot: 🔊 Đang đọc câu hỏi...", "#f5c542");
+        const tag = msg.engine === "system" ? "Giọng máy" : "Chị Google";
+        setMcTtsStatus(`Bot: 🔊 Đang đọc (${tag})...`, "#f5c542");
+      } else if (msg.type === "TTS_ERROR") {
+        if (msg.reason === "need_tap") {
+          setMcTtsStatus("⚠️ Chạm nút đỏ MỞ TIẾNG trên máy Live!", "#f87171");
+        } else {
+          setMcTtsStatus("⚠️ Lỗi mạng/giọng trên máy Live", "#f87171");
+        }
       } else if (msg.type === "TTS_DONE") {
         if (msg.token && msg.token === activeTtsToken) {
           clearTimeout(ttsFallbackTimer);
-          setMcTtsStatus("Bot: Sẵn sàng", "#4ade80");
+          if (!msg.needTap && !msg.failed) {
+            setMcTtsStatus("Bot: Sẵn sàng", "#4ade80");
+          }
           if (gameState.phase === "asking" && gameState.autoStartTimer && gameState.ttsWaitTimer && !gameState.timerRunning) {
             startTimer();
           }
