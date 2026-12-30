@@ -21098,5 +21098,3509 @@
     ],
     "answer": 0,
     "explain": "So sánh cần phương pháp và thời điểm đo nhất quán, đủ đại diện; lựa chọn cực đoan từ hai phía đều có thể gây thiên lệch."
+  },
+    {
+    "id": "1251",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Con cua đỏ dài 10 cm chạy đua với con cua xanh dài 15 cm trên đường thẳng. Đố bạn con nào về đích trước?",
+    "options": [
+      "Con cua đỏ",
+      "Con cua xanh",
+      "Hòa nhau cùng lúc",
+      "Không con nào chạy"
+    ],
+    "answer": 1,
+    "explain": "Cua sống màu xanh nâu, hễ chuyển sang màu đỏ rực là đã nằm gọn trong nồi luộc chín rồi chạy sao nổi!"
+  },
+  {
+    "id": "1252",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1932, quân đội Úc từng vác hẳn súng máy ra 'tuyên chiến' chính thức nhưng rốt cuộc lại chịu thua muối mặt trước loài vật nào?",
+    "options": [
+      "Chuột túi Kangaroo",
+      "Thỏ rừng hoang",
+      "Đà điểu Emu",
+      "Cóc mía khổng lồ"
+    ],
+    "answer": 2,
+    "explain": "Cuộc Đại chiến Đà điểu Emu có thật 100%: bầy đà điểu chạy quá nhanh, tách đàn cực khéo khiến quân đội bắn tốn hàng nghìn viên đạn mà vẫn phải rút lui!"
+  },
+  {
+    "id": "1253",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một tử tù buộc phải bước vào 1 trong 3 phòng: phòng 1 ngập lửa cháy, phòng 2 đầy sát thủ cầm súng, phòng 3 nhốt bầy sư tử đã nhịn đói suốt 3 năm. Hắn nên chọn phòng nào để sống?",
+    "options": [
+      "Phòng số 1",
+      "Phòng số 2",
+      "Phòng số 3",
+      "Không phòng nào"
+    ],
+    "answer": 2,
+    "explain": "Sư tử nào mà nhịn đói nổi suốt 3 năm trời — mở cửa phòng 3 ra chỉ còn mỗi mấy bộ xương trắng thôi!"
+  },
+  {
+    "id": "1254",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dân gian nghe giật mình nhưng cực kỳ trong sáng: 'Trên lông, dưới lông — tối lồng làm một' là bộ phận nào trên cơ thể người?",
+    "options": [
+      "Đôi mắt",
+      "Đôi môi",
+      "Bàn tay",
+      "Lỗ tai"
+    ],
+    "answer": 0,
+    "explain": "Ban ngày mở mắt thì hai hàng lông mi tách ra, tối đi ngủ nhắm mắt lại là mi trên mi dưới lồng vào nhau gọn ơ!"
+  },
+  {
+    "id": "1255",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Có hai con ma: ma xanh đập 1 phát chết, ma đỏ đập 2 phát mới chết. Muốn hạ gọn cả hai con chỉ bằng ĐÚNG 2 phát đập, phát đầu tiên bạn bắt buộc phải làm gì?",
+    "options": [
+      "Đập con ma đỏ trước",
+      "Đập con ma xanh trước",
+      "Đập cả hai cùng lúc",
+      "Đập mạnh xuống mặt đất"
+    ],
+    "answer": 1,
+    "explain": "Phát 1 đập chết ma xanh; ma đỏ đứng cạnh thấy thế sợ quá tái mét mặt biến thành ma xanh — bồi nốt phát 2 là xong phim!"
+  },
+  {
+    "id": "1256",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loại nước chấm quen thuộc nào ngày nay trong căn bếp từng được bán rộng rãi vào những năm 1830 tại Mỹ như một loại... thuốc chữa đau bụng?",
+    "options": [
+      "Nước tương đen",
+      "Mù tạt vàng",
+      "Dầu hào đặc",
+      "Tương cà chua"
+    ],
+    "answer": 3,
+    "explain": "Thời thập niên 1830, tương cà chua (ketchup) từng được bác sĩ Mỹ quảng cáo và đóng viên bán như thần dược trị rối loạn tiêu hóa!"
+  },
+  {
+    "id": "1257",
+    "level": "easy",
+    "topic": "Đố mẹo dân gian",
+    "q": "Câu đố mẹo cổ cực lắt léo: 'Bỏ ngoài nướng trong, ăn ngoài bỏ trong' đang miêu tả cách thưởng thức món ăn quen thuộc nào?",
+    "options": [
+      "Bắp ngô nướng",
+      "Khoai lang nướng",
+      "Cá lóc nướng trui",
+      "Hạt dẻ rang than"
+    ],
+    "answer": 0,
+    "explain": "Bỏ lớp bẹ vỏ bên ngoài để nướng phần bắp bên trong; nướng chín lại ăn lớp hạt bên ngoài và vứt phần lõi cùi bên trong!"
+  },
+  {
+    "id": "1258",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Gia đình của Nam có tổng cộng 4 anh chị em. Tên của 3 người lần lượt là Xuân, Hạ và Thu. Hỏi người còn lại tên là gì?",
+    "options": [
+      "Đông",
+      "Tây",
+      "Bắc",
+      "Nam"
+    ],
+    "answer": 3,
+    "explain": "Đọc lại 4 chữ đầu đề bài: 'Gia đình của NAM' — ai nhắm mắt chọn 'Đông' là dính bẫy phản xạ đẹp mắt luôn!"
+  },
+  {
+    "id": "1259",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Để tránh bị sóng đánh trôi lạc mất nhau khi nằm ngửa ngủ trên mặt nước biển, loài rái cá biển thường làm hành động siêu 'tình cảm' nào?",
+    "options": [
+      "Ngậm giữ đuôi nhau",
+      "Nắm chặt tay nhau",
+      "Gối đầu lên nhau",
+      "Khóa chân vào nhau"
+    ],
+    "answer": 1,
+    "explain": "Rái cá biển thường nắm chặt tay nhau lúc ngủ nổi trên biển và hay quấn thêm vài sợi tảo bẹ quanh người làm mỏ neo!"
+  },
+  {
+    "id": "1260",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Trên mặt bàn có sẵn 3 quả táo đỏ chín mọng. Bạn thò tay lấy đi 2 quả táo đó. Lúc này BẠN đang có bao nhiêu quả táo?",
+    "options": [
+      "1 quả",
+      "3 quả",
+      "2 quả",
+      "5 quả"
+    ],
+    "answer": 2,
+    "explain": "Cú lừa đọc lướt 3 - 2 = 1! Đề hỏi BẠN có mấy quả chứ không hỏi trên bàn còn mấy quả — bạn lấy 2 quả thì bạn có đúng 2 quả!"
+  },
+  {
+    "id": "1261",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dân gian nghe xong dễ đỏ mặt: 'Cán dài, đầu lắm lông tơ / Sáng tối nhét miệng, sùi bọt trắng phau'. Là đồ vật nào?",
+    "options": [
+      "Bàn chải đánh răng",
+      "Cọ quét bọt râu",
+      "Chổi đánh trứng",
+      "Cây tăm bông"
+    ],
+    "answer": 0,
+    "explain": "Bàn chải đánh răng mỗi sáng tối đánh với kem đánh răng sùi bọt trắng phau — suy nghĩ trong sáng lên nha cả phòng!"
+  },
+  {
+    "id": "1262",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Tại thị trấn Talkeetna ở bang Alaska (Mỹ), người dân từng bầu một con vật làm Thị trưởng danh dự suốt 20 năm (1997–2017). Đó là con gì?",
+    "options": [
+      "Một con chó",
+      "Một con dê",
+      "Một con ngỗng",
+      "Một con mèo"
+    ],
+    "answer": 3,
+    "explain": "Chú mèo vàng cụt đuôi tên Stubbs giữ chức Thị trưởng danh dự suốt 20 năm vì dân chán các ứng viên người thật, thu hút hàng nghìn khách du lịch!"
+  },
+  {
+    "id": "1263",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một đàn vịt đi thẳng hàng: có 2 con đi trước 2 con, 2 con đi sau 2 con, và 2 con đi giữa 2 con. Hỏi trong đàn có ÍT NHẤT bao nhiêu con vịt?",
+    "options": [
+      "3 con vịt",
+      "4 con vịt",
+      "6 con vịt",
+      "8 con vịt"
+    ],
+    "answer": 1,
+    "explain": "Chỉ cần đúng 4 con xếp hàng dọc 1-2-3-4: con 1,2 trước con 3,4; con 3,4 sau con 1,2; và con 2,3 nằm gọn giữa con 1 và con 4!"
+  },
+  {
+    "id": "1264",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài động vật nào dưới đây hoàn toàn KHÔNG THỂ nôn mửa được (và đó cũng là lý do bả độc tiêu diệt chúng đạt hiệu quả cực cao)?",
+    "options": [
+      "Loài lợn",
+      "Loài chó",
+      "Loài chuột",
+      "Loài mèo"
+    ],
+    "answer": 2,
+    "explain": "Chuột không có trung khu gây nôn và cơ vòng thực quản khóa cực chặt nên một khi đã nuốt phải bả là không thể nôn ra để tự cứu mình."
+  },
+  {
+    "id": "1265",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Đố vui đánh lạc hướng cực mạnh: 'Bắt em nằm sấp trên bàn / Tay anh vuốt dọc vuốt ngang nóng bừng / Xong xuôi phẳng phiu tưng bừng'. Là việc gì?",
+    "options": [
+      "Ủi áo sơ mi",
+      "Nướng bánh tráng",
+      "Cán bột mì",
+      "Đánh bóng giày"
+    ],
+    "answer": 0,
+    "explain": "Trải áo sơ mi lên bàn rồi lấy bàn ủi nóng vuốt dọc vuốt ngang cho thẳng thớm phẳng phiu!"
+  },
+  {
+    "id": "1266",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Sở thú bất ngờ xảy ra hỏa hoạn giữa trưa, lửa bùng lên dữ dội. Đố bạn sinh vật nào chạy thoát ra khỏi cổng sở thú ĐẦU TIÊN?",
+    "options": [
+      "Báo săn",
+      "Đà điểu",
+      "Khỉ đầu chó",
+      "Con người"
+    ],
+    "answer": 3,
+    "explain": "Thú rừng còn bị nhốt kín trong chuồng khóa cửa, chứ khách tham quan với nhân viên là co giò chạy đầu tiên rồi!"
+  },
+  {
+    "id": "1267",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trong lịch sử Thế vận hội Olympic cổ đại tại Hy Lạp, quy định trang phục thi đấu bắt buộc dành cho các vận động viên nam là gì?",
+    "options": [
+      "Mặc áo choàng trắng",
+      "Khỏa thân hoàn toàn",
+      "Đóng khố da cừu",
+      "Mặc giáp đồng nhẹ"
+    ],
+    "answer": 1,
+    "explain": "Vận động viên nam Olympic cổ đại thi đấu khỏa thân 100% — thậm chí chữ 'gym' (phòng tập) gốc tiếng Hy Lạp cũng mang nghĩa 'trần truồng'!"
+  },
+  {
+    "id": "1268",
+    "level": "easy",
+    "topic": "Bẫy đọc lướt",
+    "q": "Soi thật kỹ từng ký tự: trong câu 'Cơm, canh, cháo gì tôi cũng thích ăn!' có chính xác bao nhiêu chữ cái C viết HOA?",
+    "options": [
+      "5 chữ",
+      "4 chữ",
+      "1 chữ",
+      "3 chữ"
+    ],
+    "answer": 2,
+    "explain": "Ai hì hục đếm Cơm, canh, cháo, cũng, thích là dính bẫy rồi — cả câu chỉ có duy nhất 1 chữ 'C' viết hoa ở đầu chữ 'Cơm' thôi!"
+  },
+  {
+    "id": "1269",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Lời dặn nghe cực kỳ nhạy cảm nhưng lại là kiến thức điện gia dụng chuẩn 100%: 'Cắm vào rồi thì xin chớ vội vàng rút ra ngay lập tức!' — đang nói tới máy nào?",
+    "options": [
+      "Tủ lạnh",
+      "Bàn ủi",
+      "Ấm siêu tốc",
+      "Máy sấy tóc"
+    ],
+    "answer": 0,
+    "explain": "Phích cắm tủ lạnh cứ cắm vào rồi rút ra cắm lại liên tục là dễ sốc áp suất ga làm hỏng máy nén (lốc tủ) lắm nha!"
+  },
+  {
+    "id": "1270",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 2019, tác phẩm nghệ thuật gây tranh cãi nào được bán thành công với giá 120.000 USD tại triển lãm ở Mỹ, rồi ngay sau đó bị một nghệ sĩ khác bước tới... ăn luôn tại chỗ?",
+    "options": [
+      "Ổ bánh mì dát vàng",
+      "Trái táo cắn dở",
+      "Miếng phô mai mốc",
+      "Quả chuối dán băng dính"
+    ],
+    "answer": 3,
+    "explain": "Tác phẩm 'Comedian' của Maurizio Cattelan chỉ gồm đúng 1 quả chuối tươi dán băng keo bạc lên tường — và nghệ sĩ David Datuna đã bóc ra ăn thật trước ống kính!"
+  },
+  {
+    "id": "1271",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Cầu thủ đứng trước chấm phạt đền 11 mét, mắt nhìn chằm chằm thủ môn. Khi trọng tài thổi còi, thứ đầu tiên anh ta sút thẳng vào là gì?",
+    "options": [
+      "Góc cao bên trái",
+      "Quả bóng trước chân",
+      "Góc thấp bên phải",
+      "Giữa lưới khung thành"
+    ],
+    "answer": 1,
+    "explain": "Không sút vào quả bóng trước thì bóng nó tự bay vào góc cao khung thành kiểu gì được!"
+  },
+  {
+    "id": "1272",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dân gian đánh lạc hướng cực mạnh: 'Trên nhấp, dưới giật — mặt mũi căng thẳng, hễ dính phát là sướng rơn!' đang miêu tả hoạt động nào?",
+    "options": [
+      "Thả diều lớn",
+      "Kéo co dây",
+      "Đi câu cá",
+      "Đánh cầu lông"
+    ],
+    "answer": 2,
+    "explain": "Tay trên nhấp cần câu, cá dưới nước giật mồi phao chìm nghỉm — đầu óc ai vừa đi lạc tự giác kiểm điểm nhé!"
+  },
+  {
+    "id": "1273",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Nếu ăn nhiều miếng dứa tươi xong thấy đầu lưỡi hơi rát và tê nhẹ, nguyên nhân khoa học nghe hơi 'rùng rợn' đằng sau cảm giác đó là gì?",
+    "options": [
+      "Enzyme trong dứa phân giải ngược protein trên lưỡi bạn",
+      "Tinh thể đường nhọn trong dứa làm xước nhẹ bề mặt lưỡi",
+      "Tinh dầu từ vỏ dứa bám vào dao rồi dính sang ruột quả",
+      "Axit chua làm co rút tạm thời toàn bộ gai vị giác"
+    ],
+    "answer": 0,
+    "explain": "Dứa chứa enzyme bromelain chuyên làm mềm thịt bằng cách phân giải protein — nên khi bạn ăn dứa thì dứa cũng đang 'ăn lại' chính lưỡi bạn!"
+  },
+  {
+    "id": "1274",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Trong một bể kính có 10 con cá cảnh. Sau đó có 2 con bị chết đuối, 4 con bơi đi chỗ khác và 3 con bị chết già. Hỏi trong bể lúc này còn bao nhiêu con cá?",
+    "options": [
+      "1 con cá",
+      "5 con cá",
+      "7 con cá",
+      "10 con cá"
+    ],
+    "answer": 3,
+    "explain": "Cú lừa 3 tầng: cá không chết đuối, cá trong bể kính không bơi ra khỏi bể được, còn cá chết già xác vẫn nằm nguyên trong bể => vẫn đủ 10 con!"
+  },
+  {
+    "id": "1275",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài chim cánh cụt đực Adélie ở Nam Cực có màn cầu hôn cực kỳ đáng yêu (đến mức hay lén đi ăn trộm của hàng xóm) bằng cách tặng con cái món quà gì?",
+    "options": [
+      "Con cá tươi to nhất",
+      "Viên sỏi thật tròn nhẵn",
+      "Mảnh băng trong suốt",
+      "Chiếc lông vũ dài nhất"
+    ],
+    "answer": 1,
+    "explain": "Cánh cụt đực phải tìm viên sỏi mịn đẹp nhất dâng tặng bạn tình để xếp thành tổ cao ráo bảo vệ trứng khỏi băng tuyết tan chảy!"
+  },
+  {
+    "id": "1276",
+    "level": "easy",
+    "topic": "Đố mẹo dân gian",
+    "q": "Câu đố dân gian siêu ngắn gọn của các cụ ngày xưa: 'Vừa bằng hột đỗ, ăn giỗ cả làng' là con vật nào?",
+    "options": [
+      "Con kiến",
+      "Con muỗi",
+      "Con ruồi",
+      "Con gián"
+    ],
+    "answer": 2,
+    "explain": "Con ruồi đen nhỏ xíu như hột đỗ, nhưng cứ nhà nào trong làng mở cỗ giỗ là nó bay tới dự đầu tiên!"
+  },
+  {
+    "id": "1277",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Vì sao trên chóp nắp của hầu hết các loại bút bi nhựa thông dụng luôn có một lỗ tròn nhỏ đục thủng xuyên qua?",
+    "options": [
+      "Giúp thở nếu người dùng lỡ nuốt kẹt nắp vào cổ họng",
+      "Cân bằng áp suất không khí tránh mực tràn ra ngoài",
+      "Giúp mực bên trong ngòi không bị đóng cục khi trời lạnh",
+      "Tiết kiệm lượng nhựa sản xuất khi đúc hàng tỷ chiếc nắp"
+    ],
+    "answer": 0,
+    "explain": "Bẫy cực gắt vì rất nhiều người tưởng để cân bằng áp suất mực! Thực tế hãng BIC khoét lỗ này để cứu mạng: phòng trẻ nhỏ hoặc người hay ngậm nắp bút lỡ nuốt kẹt vào khí quản vẫn còn khe hở để thở!"
+  },
+  {
+    "id": "1278",
+    "level": "easy",
+    "topic": "Đố mẹo dân gian",
+    "q": "Câu đố cổ Việt Nam: 'Sông không đến, bến không vào — lơ lửng giữa trời mà lại có nước ngọt uống quanh năm'. Là thứ gì?",
+    "options": [
+      "Đám mây trên trời",
+      "Bồn nước trên mái",
+      "Giọt sương trên lá",
+      "Quả dừa trên cây"
+    ],
+    "answer": 3,
+    "explain": "Quả dừa mọc treo tít trên ngọn cây cao lơ lửng giữa trời mà bên trong luôn chứa đầy nước ngọt mát lành!"
+  },
+  {
+    "id": "1279",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trong kiệt tác hội họa nổi tiếng bậc nhất thế giới 'Nàng Mona Lisa', có một chi tiết cực kỳ kỳ lạ ngay trên khuôn mặt mà đa số người nhìn lướt không thấy: nàng hoàn toàn KHÔNG CÓ thứ gì?",
+    "options": [
+      "Đôi tai hai bên",
+      "Hàng lông mày",
+      "Vết nhăn ở cổ",
+      "Mí mắt phía trên"
+    ],
+    "answer": 1,
+    "explain": "Soi kỹ Mona Lisa xem: nàng không hề có lông mày (do mốt cạo lông mày thời Phục Hưng hoặc đã phai mất trong quá trình phục chế tranh)!"
+  },
+  {
+    "id": "1280",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Trong một cuộc thi chạy 100 mét đông người tham gia, nếu bạn vừa chạy vượt qua được người đang đứng ở vị trí CUỐI CÙNG, thì lúc này bạn đang đứng vị trí nào?",
+    "options": [
+      "Vị trí áp chót",
+      "Vị trí cuối cùng",
+      "Tình huống vô lý",
+      "Vị trí thứ hai"
+    ],
+    "answer": 2,
+    "explain": "Ai quen câu 'vượt người thứ 2' sẽ phản xạ chọn áp chót ngay — nhưng làm sao vượt được người đứng cuối cùng khi chẳng có ai chạy sau họ để mà vượt!"
+  },
+  {
+    "id": "1281",
+    "level": "medium",
+    "topic": "Nhanh Như Chớp xoắn não",
+    "q": "Một đàn chuột bị ĐIẾC đang lũ lượt kéo nhau chạy ngang qua sân nhà bạn. Đố bạn suy luận ra chính xác trong đàn có bao nhiêu con chuột?",
+    "options": [
+      "24 con",
+      "12 con",
+      "36 con",
+      "42 con"
+    ],
+    "answer": 0,
+    "explain": "Đỉnh cao nói lái Nhanh Như Chớp: Chuột bị điếc = 'Hư tai' -> nói lái 'Hư tai' ra ngay 'Hai tư' (24 con)!"
+  },
+  {
+    "id": "1282",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Khi bị kẻ săn mồi làm giật mình hoặc đe dọa tính mạng dưới đáy biển, loài hải sâm có tuyệt chiêu tự vệ cực kỳ 'kinh dị' nào để thoát thân?",
+    "options": [
+      "Tự phình to gấp mười lần",
+      "Tự lột sạch lớp da ngoài",
+      "Tự phát sáng chói như đèn",
+      "Tự phóng nội tạng ra ngoài"
+    ],
+    "answer": 3,
+    "explain": "Hải sâm bắn thẳng một phần ống tiêu hóa và nội tạng dính nhớt ra ngoài để trói chân kẻ thù ăn mồi nhử, rồi vài tuần sau nó lại mọc mới lại hoàn toàn!"
+  },
+  {
+    "id": "1283",
+    "level": "medium",
+    "topic": "Nhanh Như Chớp xoắn não",
+    "q": "Gặp cô gái đeo gùi ngô ngoài chợ, anh chàng hỏi tên. Cô gái tủm tỉm bảo: 'Đếm số bắp ngô trong gùi là ra tên em!'. Đếm xong thấy đúng 12 bắp. Hỏi cô gái tên gì?",
+    "options": [
+      "Ngọc Nga",
+      "Tố Nga",
+      "Thảo Ngô",
+      "Tú Anh"
+    ],
+    "answer": 1,
+    "explain": "12 bắp ngô = 1 'tá ngô' -> nói lái 'tá ngô' ra chuẩn tên cô gái là 'Tố Nga'!"
+  },
+  {
+    "id": "1284",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Thời Hy Lạp và La Mã cổ đại khi chưa có máy xét nghiệm máu, các bác sĩ từng chẩn đoán xem bệnh nhân có mắc bệnh tiểu đường hay không bằng cách nào nghe đầy ám ảnh?",
+    "options": [
+      "Đốt thử sợi tóc",
+      "Ngửi mồ hôi nách",
+      "Nếm thử nước tiểu",
+      "Cân mẫu móng tay"
+    ],
+    "answer": 2,
+    "explain": "Họ thực sự chấm nếm nước tiểu xem có vị ngọt như mật ong không (vì lượng đường cao thải ra ngoài) — đó cũng là nguồn gốc tên gọi 'đái tháo đường'!"
+  },
+  {
+    "id": "1285",
+    "level": "medium",
+    "topic": "Nhanh Như Chớp xoắn não",
+    "q": "Từ đúng một câu đố nói lái huyền thoại: 'Bà đó bả chết bả bay lên trời', hãy giải mã xem bà cụ qua đời lúc bao nhiêu tuổi?",
+    "options": [
+      "73 tuổi",
+      "37 tuổi",
+      "78 tuổi",
+      "83 tuổi"
+    ],
+    "answer": 0,
+    "explain": "Nói lái từng cụm cực khét: 'Bà đó' = Bò đá; 'Bả bay' = Bảy ba (73 tuổi)!"
+  },
+  {
+    "id": "1286",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trước khi thống trị ngành game thế giới, hãng game đình đám nào của Nhật Bản vào thập niên 1960 từng kinh doanh cả một hãng taxi lẫn chuỗi... khách sạn tình yêu?",
+    "options": [
+      "Sony",
+      "Sega",
+      "Capcom",
+      "Nintendo"
+    ],
+    "answer": 3,
+    "explain": "Trước khi tạo ra Mario, Nintendo từng thử đủ mọi nghề từ bán bài lá, bán cơm ăn liền, hãng taxi Daiya cho tới cả khách sạn tình yêu!"
+  },
+  {
+    "id": "1287",
+    "level": "medium",
+    "topic": "Nhanh Như Chớp xoắn não",
+    "q": "Một đàn chim đông nghịt đậu kín trên cành cây, bác thợ săn giương súng bắn một phát nổ kêu 'cái RẰM!'. Theo đúng luật đố mẹo Nhanh Như Chớp, hỏi rụng mấy con chim?",
+    "options": [
+      "0 con",
+      "15 con",
+      "1 con",
+      "10 con"
+    ],
+    "answer": 1,
+    "explain": "Cú lừa ngược với câu 10 con chim bắn 1 con! Súng nổ 'cái RẰM', mà ngày Rằm âm lịch là ngày 15 => rụng đúng 15 con!"
+  },
+  {
+    "id": "1288",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Khi sống trong môi trường không trọng lực trên trạm vũ trụ, phi hành gia gần như KHÔNG THỂ thực hiện hành động sinh lý bình thường nào giống dưới Trái Đất?",
+    "options": [
+      "Hắt xì hơi",
+      "Ho thành tiếng",
+      "Ợ hơi ra khí",
+      "Ngáp mở miệng"
+    ],
+    "answer": 2,
+    "explain": "Không có trọng lực kéo dịch thức ăn xuống đáy dạ dày nên khí và nước trộn lẫn lơ lửng; nếu cố ợ hơi trên vũ trụ sẽ thành 'ợ ướt' trào luôn cả thức ăn lên cổ!"
+  },
+  {
+    "id": "1289",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một người đàn ông đẩy chiếc xe ô tô của mình tới dừng ngay trước một khách sạn sang trọng, và ngay khoảnh khắc đó anh ta nhận ra mình đã PHÁ SẢN hoàn toàn. Chuyện gì đang xảy ra?",
+    "options": [
+      "Anh ta đang chơi cờ Tỷ phú",
+      "Xe anh đâm vỡ cửa kính sảnh",
+      "Phí gửi xe khách sạn quá đắt",
+      "Anh ta quên ví tiền ở nhà"
+    ],
+    "answer": 0,
+    "explain": "Anh ta đang chơi cờ Tỷ phú (Monopoly) và vừa đẩy quân cờ hình chiếc ô tô đi trúng ngay ô có khách sạn đắt đỏ của đối thủ!"
+  },
+  {
+    "id": "1290",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Hoàng đế lừng danh Napoleon Bonaparte từng một phen mất mặt khi bị đàn con vật nào 'tấn công' ồ ạt đến mức phải lấy roi xua rồi nhảy lên xe ngựa bỏ chạy năm 1807?",
+    "options": [
+      "Đàn lợn rừng",
+      "Đàn ngỗng trời",
+      "Đàn khỉ hoang",
+      "Đàn thỏ nhà"
+    ],
+    "answer": 3,
+    "explain": "Sự kiện có thật! Cấp dưới của Napoleon gom hàng trăm con thỏ nuôi nhốt thả ra cho ông đi săn; nào ngờ thỏ nhà không sợ người mà tưởng Napoleon mang đồ ăn tới nên lao cả đàn vào quây kín ông!"
+  },
+  {
+    "id": "1291",
+    "level": "medium",
+    "topic": "Mật mã tuổi thơ",
+    "q": "Giải mật mã tin nhắn kinh điển thời học sinh: `1' => 4 = 1505`. Dịch trọn vẹn chuỗi ký hiệu này sang tiếng Việt có nghĩa là gì?",
+    "options": [
+      "Một phút chờ đợi bằng bốn giờ mong ngóng",
+      "Một phút suy tư bằng một năm không ngủ",
+      "Một ngày đi học bằng một năm không chơi",
+      "Một lời nói dối bằng bốn lần hối hận"
+    ],
+    "answer": 1,
+    "explain": "1' (1 phút) => (suy) 4 (tư) = 15 (một năm) 0 (không) 5 (ngũ/ngủ) -> 'Một phút suy tư bằng một năm không ngủ'!"
+  },
+  {
+    "id": "1292",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Ở Thụy Sĩ có một đạo luật bảo vệ động vật cực kỳ nghiêm túc: cấm người dân chỉ nuôi ĐÚNG 1 con gì trong nhà vì sợ nó bị... cô đơn trầm cảm?",
+    "options": [
+      "Chó cảnh",
+      "Mèo nhà",
+      "Chuột lang",
+      "Rùa đất"
+    ],
+    "answer": 2,
+    "explain": "Chuột lang sống bầy đàn cực cao nên luật Thụy Sĩ cấm nuôi lẻ 1 con — thậm chí ở nước này còn có cả dịch vụ... cho thuê chuột lang làm bạn khi một trong hai con qua đời!"
+  },
+  {
+    "id": "1293",
+    "level": "medium",
+    "topic": "Nhanh Như Chớp xoắn não",
+    "q": "Câu đố tách ghép chữ cực lắt léo: 'Con gì có cái đầu của con Dê nhưng phần thân mình lại là con Ốc?'",
+    "options": [
+      "Con dốc",
+      "Con cóc",
+      "Con rốc",
+      "Con vóc"
+    ],
+    "answer": 0,
+    "explain": "Lấy chữ cái đầu của 'Dê' là chữ 'D', ghép với thân 'ốc' thành ngay 'Con Dốc'!"
+  },
+  {
+    "id": "1294",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Chiếc máy chạy bộ (Treadmill) khi mới được kỹ sư người Anh William Cubitt phát minh năm 1818 hoàn toàn KHÔNG phải để tập gym giảm cân, mà ban đầu dùng để làm gì?",
+    "options": [
+      "Giúp bác sĩ đo nhịp tim cho vận động viên",
+      "Kiểm tra độ bền đế giày của lính hành quân",
+      "Huấn luyện ngựa đua chạy đều bước trong nhà",
+      "Phạt tù nhân đạp liên tục để xay lúa mì"
+    ],
+    "answer": 3,
+    "explain": "Máy chạy bộ vốn là công cụ lao động khổ sai trong nhà tù Anh thế kỷ 19: tù nhân phải đứng đạp liên tục hàng giờ trên bánh guồng bậc thang để vận hành cối xay bột hoặc bơm nước!"
+  },
+  {
+    "id": "1295",
+    "level": "medium",
+    "topic": "Chơi chữ xoắn não",
+    "q": "Từ tiếng Việt nào chỉ có đúng 3 chữ cái: bỏ chữ cái đầu tiên thì thành từ để HỎI, còn bỏ chữ cái cuối cùng lại thành từ để TRẢ LỜI?",
+    "options": [
+      "Chữ Môi",
+      "Chữ Tai",
+      "Chữ Mũi",
+      "Chữ Mắt"
+    ],
+    "answer": 1,
+    "explain": "Chữ TAI: bỏ chữ T đầu còn 'AI?' (để hỏi), bỏ chữ I cuối còn 'TA!' (để trả lời)!"
+  },
+  {
+    "id": "1296",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Thời La Mã cổ đại, người dân từng dùng chất gì nghe cực kỳ 'sốc óc' để vừa giặt tẩy quần áo vừa làm nước súc miệng tẩy trắng răng?",
+    "options": [
+      "Máu bò tươi",
+      "Mỡ cá voi",
+      "Nước tiểu người",
+      "Bùn núi lửa"
+    ],
+    "answer": 2,
+    "explain": "Nước tiểu chứa amoniac giúp tẩy trắng cực mạnh — việc thu gom nước tiểu béo bở đến mức Hoàng đế La Mã Vespasian từng ban hành hẳn thuế đánh vào các nhà vệ sinh công cộng!"
+  },
+  {
+    "id": "1297",
+    "level": "medium",
+    "topic": "Chơi chữ xoắn não",
+    "q": "Tên một loài hoa cực kỳ quen thuộc chỉ gồm đúng 3 chữ cái: bỏ chữ cái đầu biến thành tên một QUỐC GIA, bỏ chữ cái cuối biến thành tên một LOÀI CHIM?",
+    "options": [
+      "Hoa Cúc",
+      "Hoa Lan",
+      "Hoa Sen",
+      "Hoa Mai"
+    ],
+    "answer": 0,
+    "explain": "Hoa CÚC: bỏ chữ C đầu thành nước 'ÚC', bỏ chữ C cuối thành con chim 'CÚ' — đỉnh cao chơi chữ tiếng Việt!"
+  },
+  {
+    "id": "1298",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Thế kỷ 18, người Pháp từng khinh thường khoai tây là 'đồ ăn cho lợn'. Nhà nông học Parmentier đã dùng chiêu tâm lý cực lầy nào để dân chúng tự giác phát cuồng vì khoai tây?",
+    "options": [
+      "Gói hộp nhung đỏ bán đấu giá cho giới quý tộc",
+      "Trộn giấu vào bột làm bánh mì phát miễn phí",
+      "Tuyên bố ăn vào giúp sống thọ thêm 30 năm",
+      "Cho lính canh ban ngày, thả lỏng đêm cho dân trộm"
+    ],
+    "answer": 3,
+    "explain": "Ông thuê lính trang bị vũ khí đứng canh vườn khoai tây cực nghiêm vào ban ngày, nhưng cố tình rút lính vào ban đêm — dân thấy có lính gác tưởng báu vật nên thi nhau lẻn vào trộm giống về trồng khắp nước Pháp!"
+  },
+  {
+    "id": "1299",
+    "level": "medium",
+    "topic": "Chơi chữ xoắn não",
+    "q": "Theo phép bắc cầu chơi chữ huyền thoại: 'Con gái = Thần tiên', nói ngược thành 'Tiền thân'. Từ chữ 'Tiền thân' đó suy ra con gái bằng con vật nào trong 12 con giáp?",
+    "options": [
+      "Con khỉ",
+      "Con dê",
+      "Con mèo",
+      "Con gà"
+    ],
+    "answer": 1,
+    "explain": "Tiền = đứng trước, Thân = tuổi Thân (con khỉ) -> trong 12 con giáp đứng ngay trước Thân là Mùi (con dê)!"
+  },
+  {
+    "id": "1300",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Một chú gấu nâu thật 100% tên Wojtek từng được chính thức phong quân hàm Hạ sĩ trong quân đội Ba Lan thời Thế chiến II nhờ lập chiến công gì ngoài mặt trận?",
+    "options": [
+      "Đánh hơi tìm mìn chôn dưới tuyết dày",
+      "Đứng gác cổng doanh trại suốt ban đêm",
+      "Vác thùng đạn pháo nặng tiếp tế cho lính",
+      "Kéo xe cứu thương chở thương binh về trại"
+    ],
+    "answer": 2,
+    "explain": "Hạ sĩ gấu Wojtek thực sự bê từng thùng đạn pháo nặng trịch tiếp tế cho pháo binh trong trận Monte Cassino năm 1944 mà không làm rơi thùng nào!"
+  },
+    {
+    "id": "1301",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Cuộc chiến tranh ngắn nhất trong lịch sử thế giới (giữa Đế quốc Anh và Vương quốc Zanzibar năm 1896) kéo dài trong khoảng thời gian bao lâu?",
+    "options": [
+      "Khoảng 6 giờ",
+      "Khoảng 2 ngày",
+      "Khoảng 38 phút",
+      "Khoảng 1 tuần"
+    ],
+    "answer": 2,
+    "explain": "Chỉ vỏn vẹn 38 đến 45 phút! Hạm đội Anh nã pháo sập cung điện là bên kia kéo cờ trắng xin hàng ngay, chưa kịp hết một hiệp bóng đá!"
+  },
+  {
+    "id": "1302",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dễ làm phòng chat suy nghĩ đi xa: 'Mới cho vào nước nóng thì cứng đơ thẳng đuột, ngâm một hồi lại mềm oặt cong queo, vớt ra ai cũng húp sùm sụp'. Là thứ gì?",
+    "options": [
+      "Cục đường phèn",
+      "Sợi mì Ý khô",
+      "Miếng đậu phụ",
+      "Quả trứng gà"
+    ],
+    "answer": 1,
+    "explain": "Sợi mì Ý (Spaghetti) lúc khô thì thẳng đơ cứng ngắc, thả vào nước sôi vài phút là mềm nhũn cong queo ngay!"
+  },
+  {
+    "id": "1303",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Câu đố 9 chữ siêu ngắn của Nhanh Như Chớp: 'Con gì đập thì sống, mà không đập thì chết?'",
+    "options": [
+      "Con muỗi",
+      "Con ruồi",
+      "Con gián",
+      "Con tim"
+    ],
+    "answer": 3,
+    "explain": "Con tim phải đập thình thịch mới sống được, chứ ngừng đập là... đi gặp các cụ luôn!"
+  },
+  {
+    "id": "1304",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Ở Đan Mạch có một truyền thống cực 'mặn': ai đón sinh nhật 25 tuổi mà vẫn còn độc thân thì sẽ bị bạn bè trói vào cột rồi ném thứ gì phủ kín từ đầu tới chân?",
+    "options": [
+      "Bột quế",
+      "Bột mì",
+      "Bột nghệ",
+      "Bột muối"
+    ],
+    "answer": 0,
+    "explain": "Bột quế ngập mặt luôn! Còn ai kiên cường ế tới tận năm 30 tuổi thì bạn bè nâng cấp lên thành... hạt tiêu cay xè!"
+  },
+  {
+    "id": "1305",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Đặt một con gà trống lên đúng đỉnh mái nhà hình chữ A dốc sang hai bên Đông và Tây, gió đang thổi mạnh từ Bắc sang Nam. Hỏi quả trứng con gà trống đẻ ra sẽ lăn về hướng nào?",
+    "options": [
+      "Lăn về hướng Đông",
+      "Lăn về hướng Tây",
+      "Lăn về hướng Nam",
+      "Chẳng lăn hướng nào"
+    ],
+    "answer": 3,
+    "explain": "Gió thổi hướng nào cũng chịu thôi — gà trống thì làm gì biết đẻ trứng mà đòi lăn!"
+  },
+  {
+    "id": "1306",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trên Sao Thổ và Sao Mộc, do áp suất khủng khiếp ép muội carbon lại thành tinh thể cứng, các nhà khoa học dự đoán trên trời rơi xuống những cơn mưa gì?",
+    "options": [
+      "Mưa thủy tinh",
+      "Mưa vàng lỏng",
+      "Mưa kim cương",
+      "Mưa bạc nóng"
+    ],
+    "answer": 2,
+    "explain": "Mưa kim cương thật 100%! Mỗi năm hàng nghìn tấn kim cương rơi rào rào xuống lõi Sao Thổ và Sao Mộc — tiếc là chưa có tàu nào lên hứng về bán được!"
+  },
+  {
+    "id": "1307",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Theo kiểu đố mẹo quen thuộc: trong tất cả mọi con đường trên thế gian, con đường nào dài nhất mà ai sinh ra cũng phải đi qua?",
+    "options": [
+      "Đường đời",
+      "Đường hầm",
+      "Đường sắt",
+      "Đường biên"
+    ],
+    "answer": 0,
+    "explain": "Đường đời đi từ lúc lọt lòng tới tận cuối đời, lắm ổ gà ổ voi mà không có bản đồ chỉ đường!"
+  },
+  {
+    "id": "1308",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trước khi cục tẩy cao su được phát minh tình cờ vào năm 1770, người châu Âu thường dùng thứ gì có sẵn trên bàn ăn để tẩy vết bút chì viết sai?",
+    "options": [
+      "Vỏ khoai tây sống",
+      "Miếng phô mai khô",
+      "Ruột bánh mì mềm",
+      "Lá bắp cải tươi"
+    ],
+    "answer": 2,
+    "explain": "Người ta vo tròn ruột bánh mì trắng để chà sạch nét chì cho đến khi kỹ sư Edward Nairne cầm nhầm cục cao su chà thử thấy quá xịn!"
+  },
+  {
+    "id": "1309",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một bác nông dân nuôi 17 con cừu trong chuồng. Đêm bão lớn đổ về, tất cả trừ 9 con đều chạy mất sạch. Hỏi bác nông dân còn lại bao nhiêu con cừu?",
+    "options": [
+      "8 con cừu",
+      "9 con cừu",
+      "17 con cừu",
+      "0 con cừu"
+    ],
+    "answer": 1,
+    "explain": "Ai lanh tay lấy 17 trừ 9 bằng 8 là sập bẫy rồi — 'tất cả trừ 9 con đều chạy mất' nghĩa là còn nguyên 9 con ở lại!"
+  },
+  {
+    "id": "1310",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố nghe giật mình thon thót: 'Vừa dài vừa cứng lại có gân / Chị em mê nhất lúc trời mưa / Đút tay vào giữ, bung ra sướng'. Là món đồ nào?",
+    "options": [
+      "Chiếc ô che mưa",
+      "Chiếc áo khoác gió",
+      "Chiếc khăn quàng cổ",
+      "Chiếc quạt xếp tay"
+    ],
+    "answer": 0,
+    "explain": "Chiếc ô (cây dù) có cán dài cứng, khung nan như gân, gặp mưa bung ra che phát là sướng rơn!"
+  },
+  {
+    "id": "1311",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài chim nào dưới đây sở hữu đôi mắt khổng lồ đến mức kích thước một con mắt còn TO HƠN cả bộ não của chính nó?",
+    "options": [
+      "Chim cú mèo",
+      "Chim đại bàng",
+      "Chim công xanh",
+      "Chim đà điểu"
+    ],
+    "answer": 3,
+    "explain": "Mắt đà điểu to cỡ quả bóng bi-a (~5 cm), lớn hơn cả bộ não bé xíu của nó — nên thỉnh thoảng thấy đà điểu chạy hơi... 'vô tri' cũng có lý do cả!"
+  },
+  {
+    "id": "1312",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Thứ gì rõ ràng thuộc quyền sở hữu của riêng bạn, đi theo bạn suốt cuộc đời nhưng người khác lại dùng nó nhiều hơn chính bản thân bạn?",
+    "options": [
+      "Tiền của mình",
+      "Tên của mình",
+      "Nhà của mình",
+      "Xe của mình"
+    ],
+    "answer": 1,
+    "explain": "Tên của bạn đấy! Bạn hiếm khi tự gọi tên mình, còn người khác thì ngày nào cũng réo ầm ĩ!"
+  },
+  {
+    "id": "1313",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Từ năm 1992, chính phủ Singapore đã ban hành lệnh cấm nhập khẩu và buôn bán món gì cực kỳ quen thuộc (chỉ trừ lý do y tế) vì dân hay dán bừa lên cửa tàu điện ngầm?",
+    "options": [
+      "Hạt hướng dương",
+      "Sầu riêng tươi",
+      "Kẹo cao su",
+      "Nước tăng lực"
+    ],
+    "answer": 2,
+    "explain": "Kẹo cao su! Trước năm 1992 quá nhiều người dán bã kẹo vào cảm biến cửa tàu MRT làm kẹt cửa suốt ngày nên Singapore cấm thẳng tay luôn!"
+  },
+  {
+    "id": "1314",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Hai người bạn rủ nhau ra quán chơi cờ vua, mỗi người đánh đủ 5 ván. Cuối buổi không có ván nào hòa nhưng cả hai người đều thắng đúng 3 ván. Chuyện này xảy ra thế nào?",
+    "options": [
+      "Có một ván đánh lại",
+      "Trọng tài tính nhầm điểm",
+      "Mỗi người chơi hai bàn",
+      "Họ không đấu với nhau"
+    ],
+    "answer": 3,
+    "explain": "Đề chỉ bảo hai bạn rủ nhau ra quán chơi cờ chứ có bảo họ ngồi đấu VỚI NHAU đâu — mỗi ông đánh với đối thủ khác là thắng 3 ván ngon ơ!"
+  },
+  {
+    "id": "1315",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Món đồ chơi tuổi thơ cực nổi tiếng nào ban đầu vào năm 1943 được một kỹ sư hàng hải chế tạo ra nhằm làm... lò xo chống rung cho thiết bị trên tàu chiến?",
+    "options": [
+      "Lò xo cầu vồng",
+      "Con quay gỗ",
+      "Khối rubik vuông",
+      "Bóng nảy cao su"
+    ],
+    "answer": 0,
+    "explain": "Lò xo cầu vồng Slinky! Kỹ sư Richard James vô tình làm rơi lò xo thép thấy nó tự 'bước' lạch bạch xuống cầu thang thế là đem bán làm đồ chơi luôn!"
+  },
+  {
+    "id": "1316",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Ở nơi nào mà theo thứ tự chuẩn chỉnh, 'Thứ Bảy' luôn đứng TRƯỚC 'Thứ Hai', còn 'Thứ Sáu' lại đứng TRƯỚC 'Thứ Tư'?",
+    "options": [
+      "Trên cuốn lịch âm",
+      "Trong cuốn từ điển",
+      "Ở vùng cực Bắc",
+      "Trên đường đổi ngày"
+    ],
+    "answer": 1,
+    "explain": "Trong cuốn từ điển tiếng Việt xếp theo bảng chữ cái: B (Bảy) đứng trước H (Hai), và S (Sáu) đứng trước T (Tư)!"
+  },
+  {
+    "id": "1317",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Hội thích ngủ nướng chắc chắn sẽ ghen tị với loài vật nào dưới đây, vì khi thời tiết quá khô hạn nó có thể tự bịt kín chỗ trú và ngủ một mạch tới... 3 NĂM liền?",
+    "options": [
+      "Con lười rừng",
+      "Con gấu nâu",
+      "Con ốc sên",
+      "Con cá sấu"
+    ],
+    "answer": 2,
+    "explain": "Ốc sên tiết chất nhầy đóng màng bịt kín miệng vỏ để ngủ tránh hạn hán kéo dài tới tận 3 năm rồi gặp mưa lại bò ra đi chơi bình thường!"
+  },
+  {
+    "id": "1318",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dân gian nghe hơi 'hư': 'Thân em vừa trắng lại vừa tròn / Cởi áo ngoài ra thấy thịt ngon / Đưa vào miệng nóng tan dần hết / Bỏ cái que dài lại cô đơn'. Là món gì?",
+    "options": [
+      "Que kem sữa",
+      "Xiên thịt nướng",
+      "Kẹo hồ lô",
+      "Bánh dẻo que"
+    ],
+    "answer": 0,
+    "explain": "Que kem sữa mát lạnh: xé vỏ giấy ra ăn tan dần trong miệng, cuối cùng còn trơ lại mỗi cái que gỗ!"
+  },
+  {
+    "id": "1319",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Đất nặn đồ chơi đủ màu Play-Doh mà trẻ con khắp thế giới mê mẩn ban đầu vào thập niên 1930 thực chất được sản xuất để làm gì?",
+    "options": [
+      "Keo dán đế giày da bị rách",
+      "Sáp đánh bóng gỗ phòng khách",
+      "Bột trám khe nứt trên tàu gỗ",
+      "Chất tẩy muội giấy dán tường"
+    ],
+    "answer": 3,
+    "explain": "Ban đầu nó là cục bột dẻo chùi bồ hóng than trên tường! Sau này nhà dân bỏ bếp than làm công ty suýt phá sản, họ pha thêm màu bán thành đất nặn trẻ em rồi giàu sụ!"
+  },
+  {
+    "id": "1320",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một cậu bé sút mạnh quả bóng bay cách chân mình đúng 5 mét, nhưng ngay sau đó quả bóng tự quay ngược trở về đúng chỗ cậu đứng mà không hề chạm tường, chạm cây hay có ai đá trả. Cậu bé đã sút theo hướng nào?",
+    "options": [
+      "Sút xuôi theo dốc núi",
+      "Sút ngược chiều gió to",
+      "Sút thẳng đứng lên trời",
+      "Sút xoáy sang bên trái"
+    ],
+    "answer": 2,
+    "explain": "Sút thẳng đứng lên trời cao 5 mét thì trọng lực tự kéo quả bóng rơi thẳng về ngay dưới chân cậu bé chứ cần gì tường!"
+  },
+  {
+    "id": "1321",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài bướm có cách nếm thử mùi vị thức ăn cực kỳ 'khó đỡ' khiến con người nghe xong chỉ muốn cạn lời: chúng nếm vị bằng bộ phận nào?",
+    "options": [
+      "Bằng hai râu đầu",
+      "Bằng đôi bàn chân",
+      "Bằng chóp đôi cánh",
+      "Bằng phần đuôi bụng"
+    ],
+    "answer": 1,
+    "explain": "Thụ thể vị giác của bướm nằm ngay trên bàn chân — cứ đậu lên chiếc lá là nó 'nếm' được ngay lá đó có hợp cho sâu con ăn không để đẻ trứng!"
+  },
+  {
+    "id": "1322",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Đố chơi chữ cực khét: con vật nào khi thêm đúng 1 dấu huyền vào tên thì lập tức biến thành bộ phận nổi tiếng nhất trên chính cơ thể nó?",
+    "options": [
+      "Con voi",
+      "Con trâu",
+      "Con công",
+      "Con heo"
+    ],
+    "answer": 0,
+    "explain": "VOI thêm dấu huyền thành VÒI — quá mượt không cãi vào đâu được!"
+  },
+  {
+    "id": "1323",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Thức uống giải khát nổi tiếng toàn cầu Coca-Cola khi mới ra đời năm 1886 ban đầu được dược sĩ John Pemberton pha chế để bán tại hiệu thuốc với công dụng gì?",
+    "options": [
+      "Nước uống cho lính cứu hỏa",
+      "Sốt ướp thịt nướng kiểu Mỹ",
+      "Nước súc miệng khử mùi hôi",
+      "Thuốc bổ thần kinh trị đau đầu"
+    ],
+    "answer": 3,
+    "explain": "Ban đầu Coca-Cola là loại si-rô thuốc bổ trị đau đầu và mệt mỏi bán từng ly ở hiệu thuốc tại Atlanta!"
+  },
+  {
+    "id": "1324",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Món đồ nào trong phòng ngủ mà tối nào bạn cũng phải cởi bỏ hết đồ ngoài, chui tọt vào trong lòng nó ôm ấp suốt đêm, sáng ra lại bỏ nó nằm bơ vơ một mình?",
+    "options": [
+      "Chiếc gối ôm",
+      "Chiếc chăn bông",
+      "Chiếc nệm nằm",
+      "Chiếc giường gỗ"
+    ],
+    "answer": 1,
+    "explain": "Chiếc chăn (mền) đấy! Chỉ có chăn mới chui tọt vào trong lòng nó đắp ấm suốt đêm được thôi nha!"
+  },
+  {
+    "id": "1325",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài động vật nào sở hữu chiếc lưỡi dài gần nửa mét nhưng lại có màu xanh tím đen đặc trưng để... chống cháy nắng khi suốt ngày thè ra ăn lá?",
+    "options": [
+      "Lạc đà sa mạc",
+      "Tê giác đen",
+      "Hươu cao cổ",
+      "Bò tót rừng"
+    ],
+    "answer": 2,
+    "explain": "Lưỡi hươu cao cổ dài tới 45–50 cm và chứa rất nhiều sắc tố melanin màu xanh tím đen giúp chống tia cực tím cực tốt!"
+  },
+  {
+    "id": "1326",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Hai chàng trai sinh ra trong cùng một ngày, cùng một tháng, cùng một năm và cùng cha cùng mẹ — nhưng cả hai đều khẳng định họ KHÔNG PHẢI anh em song sinh. Tại sao?",
+    "options": [
+      "Họ sinh khác múi giờ",
+      "Họ là anh em sinh ba",
+      "Họ bị nhầm giấy khai sinh",
+      "Họ là anh em họ gần"
+    ],
+    "answer": 1,
+    "explain": "Họ là 2 trong số 3 anh em SINH BA (hoặc sinh tư) nên dĩ nhiên không phải sinh đôi rồi!"
+  },
+  {
+    "id": "1327",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Chim hồng hạc nổi tiếng với bộ lông hồng rực rỡ nhưng khi mới nở thực chất lại có lông màu xám trắng. Sắc hồng 'chanh sả' của chúng thực sự đến từ đâu?",
+    "options": [
+      "Từ ánh nắng vùng nhiệt đới",
+      "Từ khoáng chất trong bùn non",
+      "Từ tuyến dầu dưới đôi cánh",
+      "Từ thức ăn tôm nhỏ và tảo"
+    ],
+    "answer": 3,
+    "explain": "Hồng hạc ăn rất nhiều tôm nhỏ và tảo chứa sắc tố tự nhiên carotenoid, dần dần nhuộm luôn bộ lông trắng xám thành màu hồng rực!"
+  },
+  {
+    "id": "1328",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Con vật quen thuộc nào trong tiếng Việt hễ bỏ đi đúng chữ cái đầu tiên thì lập tức biến thành bộ phận mọc trên cằm đàn ông?",
+    "options": [
+      "Con trâu",
+      "Con ngựa",
+      "Con cừu",
+      "Con mèo"
+    ],
+    "answer": 0,
+    "explain": "Chữ TRÂU bỏ chữ T đầu tiên đi là ra ngay chữ RÂU!"
+  },
+  {
+    "id": "1329",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Để ngăn kẻ gian thời xưa lén gọt bớt viền vàng bạc quanh các đồng tiền kim loại đem đi nấu chảy, các xưởng đúc tiền đã nghĩ ra chi tiết quen thuộc nào vẫn giữ tới nay?",
+    "options": [
+      "Đục một lỗ nhỏ ở giữa xu",
+      "In hình động vật hai mặt",
+      "Khắc rãnh răng cưa quanh viền",
+      "Pha thêm mùi hương kim loại"
+    ],
+    "answer": 2,
+    "explain": "Viền răng cưa quanh đồng xu đấy! Hễ ai lén mài gọt mép xu là mất đường răng cưa bị phát hiện ngay — nhà bác học Isaac Newton từng là người đẩy mạnh chống gian lận này!"
+  },
+  {
+    "id": "1330",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Do cấu tạo xương đốt sống cổ và cơ lưng đặc thù, loài vật quen thuộc nào dưới đây về mặt giải phẫu hoàn toàn KHÔNG THỂ ngước mặt nhìn thẳng lên bầu trời?",
+    "options": [
+      "Con lợn",
+      "Con ngựa",
+      "Con bò",
+      "Con dê"
+    ],
+    "answer": 0,
+    "explain": "Con lợn không thể ngửa đầu nhìn thẳng lên trời được — muốn ngắm sao chắc nó chỉ còn cách... nằm ngửa lăn ra đất thôi!"
+  },
+  {
+    "id": "1331",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1999, tàu vũ trụ thăm dò Sao Hỏa trị giá 125 triệu USD của NASA bị đâm nổ tan tành chỉ vì một lỗi ngớ ngẩn 'đi vào lòng đất'. Lỗi đó là gì?",
+    "options": [
+      "Quên mở nắp kính định vị",
+      "Gõ nhầm dấu phẩy trong mật khẩu",
+      "Quên bật tấm pin mặt trời",
+      "Hai nhóm dùng lệch đơn vị đo"
+    ],
+    "answer": 3,
+    "explain": "Không đùa đâu: một nhóm kỹ sư tính lực đẩy bằng hệ đơn vị Anh (pound), nhóm NASA lại nhập thẳng số đó vào phần mềm dùng hệ mét (Newton) làm tàu lao thẳng vào khí quyển Sao Hỏa tan tành!"
+  },
+  {
+    "id": "1332",
+    "level": "medium",
+    "topic": "Chơi chữ xoắn não",
+    "q": "Từ tiếng Việt nào dưới đây để nguyên là một khoảng thời gian, thêm dấu sắc thành hành động cầm chặt, còn thêm dấu huyền lại thành tư thế nghỉ ngơi?",
+    "options": [
+      "Chữ Đêm",
+      "Chữ Năm",
+      "Chữ Xuân",
+      "Chữ Thu"
+    ],
+    "answer": 1,
+    "explain": "NĂM (12 tháng) -> thêm sắc thành NẮM (cầm chặt) -> thêm huyền thành NẰM (ngủ nghỉ)!"
+  },
+  {
+    "id": "1333",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Tại Thế vận hội London 1908, vận động viên chạy marathon Dorando Pietri về tới sân đầu tiên nhưng kiệt sức ngã gục liên tục sát vạch đích nên trọng tài thương tình chạy tới dìu ông qua vạch. Kết cục bất ngờ nào xảy ra?",
+    "options": [
+      "Được trao chung vàng với người nhì",
+      "Ban tổ chức bắt chạy lại hôm sau",
+      "Bị truất quyền vì nhận trợ giúp",
+      "Vẫn giữ vàng nhưng trọng tài bị phạt"
+    ],
+    "answer": 2,
+    "explain": "Ông bị hủy thành tích ngay vì vi phạm luật không được nhận trợ giúp bên ngoài! Tuy nhiên Hoàng hậu Anh xúc động quá nên tự trao riêng cho ông một chiếc cúp vàng danh dự!"
+  },
+  {
+    "id": "1334",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một người đàn ông bước vào quán bar xin một ly nước lọc. Anh phục vụ nhìn mặt ông ta một giây rồi bất ngờ rút súng chĩa thẳng vào mặt. Ông khách giật bắn mình, đứng hình 2 giây rồi vui vẻ nói 'Cảm ơn nhé!' và đi thẳng ra về. Chuyện gì vừa xảy ra?",
+    "options": [
+      "Anh phục vụ là bạn đang tập kịch",
+      "Khẩu súng đó là súng phun nước",
+      "Ông khách đang bị nấc cụt liên tục",
+      "Họ đang đóng cảnh thử vai phim"
+    ],
+    "answer": 2,
+    "explain": "Ông khách đang bị nấc cụt không dứt nên định xin nước uống; anh phục vụ tiện tay dọa cho hết hồn là tịt nấc luôn nên ông cảm ơn rồi đi về!"
+  },
+  {
+    "id": "1335",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài vật nào ở châu Phi nổi tiếng với việc tự tiết ra thứ mồ hôi màu ĐỎ RỰC NHƯ MÁU phủ khắp thân mình để làm kem chống nắng và kháng khuẩn tự nhiên?",
+    "options": [
+      "Tê giác trắng",
+      "Linh cẩu đốm",
+      "Cá sấu sông Nile",
+      "Hà mã"
+    ],
+    "answer": 3,
+    "explain": "Thứ dịch màu đỏ hồng của hà mã thường bị tưởng là máu, nhưng thực chất đó là 'kem chống nắng kiêm thuốc kháng sinh' xịn sò tự cơ thể nó tiết ra!"
+  },
+  {
+    "id": "1336",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Kỹ sư Ralph Teetor là người phát minh ra hệ thống giữ ga tự động cho ô tô (Cruise Control) năm 1948 — chi tiết gây sốc nhất về tiểu sử của ông là gì?",
+    "options": [
+      "Ông chưa từng ngồi ô tô lần nào",
+      "Ông bị mù hoàn toàn từ năm 5 tuổi",
+      "Ông phát minh lúc mới 14 tuổi",
+      "Ông vốn là đầu bếp làm bánh ngọt"
+    ],
+    "answer": 1,
+    "explain": "Ông bị mù từ bé! Mỗi lần ngồi ghế phụ nghe luật sư của mình vừa nói chuyện vừa đạp ga lúc nhanh lúc chậm giật cục ông bực quá nên tự chế luôn hệ thống giữ tốc độ đều!"
+  },
+  {
+    "id": "1337",
+    "level": "medium",
+    "topic": "Nhanh Như Chớp xoắn não",
+    "q": "Một vụ án mạng xảy ra bên trong một ngôi nhà HÌNH TRÒN. Cảnh sát thẩm vấn 4 người có mặt: Đầu bếp bảo đang nấu ăn, Người làm vườn bảo đang tưới hoa, Quản gia bảo đang quét mạng nhện ở góc nhà, Bảo mẫu bảo đang ru bé. Ai chắc chắn nói dối?",
+    "options": [
+      "Quản gia",
+      "Đầu bếp",
+      "Người làm vườn",
+      "Bảo mẫu"
+    ],
+    "answer": 0,
+    "explain": "Ngôi nhà HÌNH TRÒN thì làm gì có góc nhà nào đâu mà ông quản gia đòi quét mạng nhện ở góc!"
+  },
+  {
+    "id": "1338",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài chim nào ở tự nhiên có tài nhại tiếng 'đỉnh nóc' đến mức từng được ghi hình bắt chước giống y đúc tiếng máy cưa gỗ, tiếng bấm máy ảnh cơ và cả tiếng còi báo động ô tô?",
+    "options": [
+      "Chim thiên cầm ở Úc",
+      "Chim vẹt xám châu Phi",
+      "Chim sáo đen mỏ vàng",
+      "Chim công xanh Ấn Độ"
+    ],
+    "answer": 0,
+    "explain": "Chim thiên cầm (Lyrebird) ở Úc có thanh quản siêu việt, bắt chước chuẩn từng nhịp tiếng cưa xích đốn gỗ trong rừng khiến ai nghe lần đầu cũng nổi da gà!"
+  },
+  {
+    "id": "1339",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Thế kỷ 17 tại Hà Lan từng nổ ra cơn sốt đầu cơ điên rồ đến mức người ta sẵn sàng đổi nguyên một căn biệt thự sang trọng ven kênh đào chỉ để sở hữu ĐÚNG MỘT thứ nhỏ xíu. Đó là thứ gì?",
+    "options": [
+      "Một hạt tiêu đen",
+      "Một con tằm giống",
+      "Một viên ngọc trai",
+      "Một củ hoa tulip"
+    ],
+    "answer": 3,
+    "explain": "Hội chứng hoa Tulip (Tulip Mania) năm 1637 là bong bóng tài chính khét tiếng đầu tiên của lịch sử — có củ tulip sọc đột biến bị thổi giá ngang cả căn nhà mặt phố Amsterdam!"
+  },
+  {
+    "id": "1340",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Ba thanh niên cao to cùng che chung ĐÚNG MỘT chiếc ô bé xíu đi dạo giữa quảng trường rộng suốt nửa tiếng, nhưng lạ thay cả ba không hề bị ướt lấy một giọt mưa nào. Tại sao?",
+    "options": [
+      "Họ đi sát dưới mái hiên dài",
+      "Trời hôm đó không hề có mưa",
+      "Chiếc ô có lớp chống thấm tốt",
+      "Họ chạy thật nhanh né giọt mưa"
+    ],
+    "answer": 1,
+    "explain": "Đề bài có câu nào bảo trời đang mưa đâu — ba ông rảnh rỗi che ô đi dạo giữa trời nắng đẹp thôi!"
+  },
+  {
+    "id": "1341",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Nghe tưởng chuyện đùa nhưng có thật 100%: dù đất nước tràn ngập sa mạc cát mênh mông, Ả Rập Xê Út vẫn phải chi hàng triệu USD nhập khẩu cát từ tận nước Úc. Lý do là gì?",
+    "options": [
+      "Cát sa mạc chứa dầu nên dễ cháy",
+      "Luật cấm khai thác cát trong nước",
+      "Cát sa mạc quá mịn tròn khó dính",
+      "Cát sa mạc quá nặng dễ sập móng"
+    ],
+    "answer": 2,
+    "explain": "Cát sa mạc bị gió bào mòn quá nhẵn tròn như hạt bi, trộn xi măng không có góc cạnh để bám dính làm bê tông xây nhà chọc trời được!"
+  },
+  {
+    "id": "1342",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1998, tập đoàn Sony từng phải vội vàng thu hồi hàng trăm nghìn chiếc máy quay Handycam mới ra mắt vì chế độ quay đêm hồng ngoại của nó vô tình tạo ra 'siêu năng lực' nhạy cảm nào?",
+    "options": [
+      "Ghi âm được từ cách 500 mét",
+      "Đọc mật khẩu xuyên màn hình",
+      "Quay xuyên qua tường thạch cao",
+      "Nhìn xuyên qua quần áo mỏng"
+    ],
+    "answer": 3,
+    "explain": "Chế độ hồng ngoại NightShot hồi năm 1998 khi bật ban ngày vô tình nhìn xuyên qua được một số loại vải mỏng tối màu, gây ồn ào nên Sony phải chỉnh khóa lại ngay!"
+  },
+  {
+    "id": "1343",
+    "level": "medium",
+    "topic": "Đố mẹo dân gian",
+    "q": "Câu đố dân gian siêu tinh tế của các cụ: 'Một đàn cò trắng phau phau / Ăn no tắm mát rủ nhau đi nằm'. Thực ra đang miêu tả thứ gì ngay trong căn bếp?",
+    "options": [
+      "Đống bát đĩa mới rửa úp kệ",
+      "Nồi cơm trắng mới nấu chín",
+      "Khay trứng gà mới mua về",
+      "Bó đũa tre mới rửa sạch"
+    ],
+    "answer": 0,
+    "explain": "Bát sứ trắng phau, đựng cơm ('ăn no'), đem đi rửa ('tắm mát') rồi úp lên chạn ('đi nằm') — quá đỉnh!"
+  },
+  {
+    "id": "1344",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Mỗi năm du khách ném khoảng 1,5 triệu Euro tiền xu xuống đài phun nước Trevi ở Rome (Ý) để cầu may. Chính quyền thành phố xử lý toàn bộ số tiền vớt lên này thế nào?",
+    "options": [
+      "Đúc chảy làm tượng cho phố cổ",
+      "Quyên góp từ thiện cho người nghèo",
+      "Trả lương cho cảnh sát du lịch",
+      "Bỏ ngân sách sửa đường lát đá"
+    ],
+    "answer": 1,
+    "explain": "Toàn bộ tiền xu được vớt hằng ngày và chuyển cho tổ chức từ thiện Caritas mở siêu thị thực phẩm miễn phí cùng chỗ ở cho người vô gia cư!"
+  },
+  {
+    "id": "1345",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trước khi thành thương hiệu đồ uống tăng lực nổi tiếng toàn cầu, công thức gốc của Red Bull (Bò Húc) ban đầu là món nước bình dân bán cho tài xế xe tải và công nhân ở nước Đông Nam Á nào?",
+    "options": [
+      "Malaysia",
+      "Philippines",
+      "Thái Lan",
+      "Indonesia"
+    ],
+    "answer": 2,
+    "explain": "Bò Húc có gốc là Krating Daeng ở Thái Lan (1976); sau đó doanh nhân Áo uống thử thấy hết mệt lệch múi giờ nên bắt tay chủ hãng Thái mang ra phủ sóng toàn cầu!"
+  },
+  {
+    "id": "1346",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Hai người phụ nữ đi ăn tối và cùng gọi loại trà đá giống hệt nhau. Người thứ nhất khát quá uống cạn sạch 5 ly liên tiếp cực nhanh; người thứ hai chỉ nhâm nhi đúng 1 ly suốt 1 tiếng. Cuối buổi người uống 1 ly bị trúng độc tử vong còn người uống 5 ly hoàn toàn khỏe mạnh. Vì sao?",
+    "options": [
+      "Chất độc nằm trong viên đá",
+      "Người kia uống thuốc giải trước",
+      "Chất độc bay hơi khi uống nhanh",
+      "Phục vụ chỉ bỏ độc vào ly cuối"
+    ],
+    "answer": 0,
+    "explain": "Chất độc được đông cứng bên trong các viên đá! Người uống nhanh 5 ly hết sạch trước khi đá kịp tan, còn người nhâm nhi 1 tiếng thì đá tan hết chất độc ra nước!"
+  },
+  {
+    "id": "1347",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Chuyện lạ có thật 100%: các phi hành gia hạ cánh xuống Mặt Trăng kể lại rằng bụi Mặt Trăng bám trên đồ bảo hộ khi mang vào khoang tàu có mùi giống hệt mùi gì?",
+    "options": [
+      "Mùi đất ẩm sau cơn mưa rào",
+      "Mùi cá biển phơi khô ngoài nắng",
+      "Mùi gỗ thông cháy trong lò sưởi",
+      "Mùi thuốc súng vừa bắn xong"
+    ],
+    "answer": 3,
+    "explain": "Tất cả các phi hành gia Apollo đều xác nhận bụi Mặt Trăng khi gặp không khí trong tàu có mùi hăng y hệt mùi thuốc súng vừa đốt cháy!"
+  },
+  {
+    "id": "1348",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Thời Thế chiến II, để giấu bí mật công nghệ radar mới giúp bắn hạ máy bay địch trong đêm tối, nước Anh từng tung một tin đồn đánh lừa quân Đức mà tới nay vô số phụ huynh vẫn tin sái cổ. Đó là tin đồn gì?",
+    "options": [
+      "Uống sữa nóng giúp cao thêm 10 cm",
+      "Ăn cà rốt giúp mắt nhìn rõ trong tối",
+      "Ăn cá biển giúp nhớ mọi con số",
+      "Nhịn ăn tối giúp mắt không bị lóa"
+    ],
+    "answer": 1,
+    "explain": "Anh cố tình quảng cáo phi công mình ăn cực nhiều cà rốt nên mắt sáng như cú vọ ban đêm để che giấu hệ thống radar mới — cú lừa mạnh đến nỗi cả thế giới tin tới tận hôm nay!"
+  },
+  {
+    "id": "1349",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Hùng đố Minh: 'Hãy đặt một cây bút chì xuống nền nhà sao cho KHÔNG MỘT AI trên thế giới có thể nhảy qua nó được'. Minh làm đúng một thao tác cực đơn giản là thắng ngay. Minh đã đặt cây bút ở đâu?",
+    "options": [
+      "Đặt chính giữa căn phòng trống",
+      "Đặt chéo ngay bậc cửa ra vào",
+      "Đặt sát khít chân bức tường",
+      "Đặt ngập dưới đáy chậu nước"
+    ],
+    "answer": 2,
+    "explain": "Đặt sát rạt ngay mép chân tường — đố lực sĩ nào dám lấy đà nhảy qua mà không đâm đầu vào tường luôn!"
+  },
+  {
+    "id": "1350",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Khi nhà vật lý thiên tài Albert Einstein qua đời năm 1955, bác sĩ khám nghiệm Thomas Harvey đã gây chấn động khi lén giữ lại thứ gì của ông suốt hàng chục năm mà không xin phép gia đình?",
+    "options": [
+      "Bộ não của Einstein",
+      "Đôi kính cận của Einstein",
+      "Cuốn sổ tay của Einstein",
+      "Chiếc đồng hồ của Einstein"
+    ],
+    "answer": 0,
+    "explain": "Bác sĩ này lén lấy luôn bộ não Einstein, cắt thành 240 lát ngâm lọ giữ trong nhà mấy chục năm chỉ để soi xem não thiên tài có gì khác người thường!"
+  },
+    {
+    "id": "1351",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Giữa muôn vàn loài vật có thật ngoài tự nhiên, đất nước Scotland lại chọn sinh vật nào làm quốc thú chính thức của mình?",
+    "options": [
+      "Sư tử vàng",
+      "Rồng lửa đỏ",
+      "Kỳ lân trắng",
+      "Phượng hoàng"
+    ],
+    "answer": 2,
+    "explain": "Scotland chọn con Kỳ lân một sừng (Unicorn) làm quốc thú vì theo truyền thuyết Celtic nó tượng trưng cho sự kiêu hãnh và không thể khuất phục!"
+  },
+  {
+    "id": "1352",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố phòng tắm dễ khiến phòng chat đỏ mặt: 'Sờ vào thì thấy cứng đơ / Một hồi xoa bóp, nước ra tràn trề / Trắng tinh sủi bọt phê tê'. Là món gì?",
+    "options": [
+      "Cục xà phòng",
+      "Miếng bọt biển",
+      "Chiếc khăn mặt",
+      "Chai sữa tắm"
+    ],
+    "answer": 0,
+    "explain": "Cục xà phòng tắm đấy! Mới cầm thì cứng ngắc, gặp nước xoa một hồi là trơn tuột sủi bọt trắng xóa!"
+  },
+  {
+    "id": "1353",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Giả sử BẠN là tài xế lái xe buýt chở 20 khách. Trạm 1 xuống 5 lên 3, trạm 2 xuống 8 lên 6, trạm 3 xuống 2 lên 4. Hỏi người tài xế lái chiếc xe đó năm nay bao nhiêu tuổi?",
+    "options": [
+      "Đúng bằng tuổi của bạn",
+      "Đúng bằng tổng số khách",
+      "Đúng bằng số người xuống",
+      "Đúng bằng số người lên"
+    ],
+    "answer": 0,
+    "explain": "Ai hì hục cộng trừ 20 - 5 + 3 là dính cú lừa đẹp mắt rồi — ngay câu đầu đã ghi 'Giả sử BẠN là tài xế' mà!"
+  },
+  {
+    "id": "1354",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Xét về mặt tiến hóa di truyền, loài thú sống trên cạn nào dưới đây là họ hàng gần gũi nhất với loài cá voi khổng lồ ngoài đại dương?",
+    "options": [
+      "Voi châu Phi",
+      "Hà mã",
+      "Tê giác trắng",
+      "Gấu Bắc Cực"
+    ],
+    "answer": 1,
+    "explain": "Cá voi và hà mã chia sẻ chung một tổ tiên sống ven nước cách đây hơn 50 triệu năm — nhìn hơi khó tin nhưng là họ hàng ruột đấy!"
+  },
+  {
+    "id": "1355",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Câu đố chơi chữ siêu ngắn: chiếc 'bàn' nào trên đời người ta chỉ dùng để đi tới đi lui, không bao giờ đặt chén bát lên đó ăn cơm?",
+    "options": [
+      "Bàn tính",
+      "Bàn cờ",
+      "Bàn ủi",
+      "Bàn chân"
+    ],
+    "answer": 3,
+    "explain": "Đôi bàn chân chứ cái bàn nào mà đi tới đi lui cả ngày được!"
+  },
+  {
+    "id": "1356",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Tên thương hiệu đồ chơi xếp hình lừng danh LEGO thực chất được ghép viết tắt từ hai chữ trong tiếng Đan Mạch mang nghĩa gì?",
+    "options": [
+      "Xếp cho cao",
+      "Chơi thật vui",
+      "Ghép thành nhà",
+      "Khối gỗ vuông"
+    ],
+    "answer": 1,
+    "explain": "LEGO viết tắt từ 'Leg godt' trong tiếng Đan Mạch, nghĩa là 'Chơi thật vui' (và trùng hợp là trong tiếng Latin nó lại có nghĩa là 'Tôi lắp ghép')!"
+  },
+  {
+    "id": "1357",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài động vật gặm nhấm nào sở hữu bộ răng cửa có màu CAM RỰC tự nhiên (không phải do ở bẩn) vì lớp men răng chứa cực nhiều sắt để đốn đổ cả cây gỗ lớn?",
+    "options": [
+      "Con hải ly",
+      "Con sóc bay",
+      "Con nhím gai",
+      "Con chuột đồng"
+    ],
+    "answer": 0,
+    "explain": "Răng hải ly chứa hợp chất sắt tạo màu cam gỉ sét cực kỳ cứng chắc giúp nó gặm đổ cây thân gỗ xây đập nước mà không sợ mẻ răng!"
+  },
+  {
+    "id": "1358",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Ông Tám đi câu cá cả buổi sáng. Vợ hỏi câu được mấy con, ông cười bảo: 'Được nửa con số 8, con số 6 mất đầu và con số 9 mất đuôi'. Rốt cuộc ông Tám câu được mấy con cá?",
+    "options": [
+      "3 con cá",
+      "4 con cá",
+      "7 con cá",
+      "0 con cá"
+    ],
+    "answer": 3,
+    "explain": "Cắt ngang số 8 thành số 0, bỏ đầu số 6 còn số 0, bỏ đuôi số 9 cũng ra số 0 — ông Tám về tay trắng mà vẫn thích đánh đố vợ!"
+  },
+  {
+    "id": "1359",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Tính theo niên đại xuất hiện trên Trái Đất hàng trăm triệu năm trước, nhóm sinh vật nào dưới đây thực tế là 'bậc tiền bối' ra đời SỚM NHẤT?",
+    "options": [
+      "Cây thân gỗ",
+      "Loài khủng long",
+      "Loài cá mập",
+      "Thực vật có hoa"
+    ],
+    "answer": 2,
+    "explain": "Cá mập đã bơi tung tăng dưới biển hơn 400 triệu năm trước — già hơn cả cây thân gỗ (~350 triệu năm) và già hơn khủng long gần gấp đôi!"
+  },
+  {
+    "id": "1360",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Quả chuối bình thường có chứa lượng siêu nhỏ chất phóng xạ tự nhiên (Kali-40). Muốn bị ngộ độc phóng xạ vì ăn chuối, một người phải ăn liền một lúc khoảng bao nhiêu quả?",
+    "options": [
+      "Khoảng 50 quả",
+      "Khoảng 1.000 quả",
+      "Khoảng 10 triệu quả",
+      "Khoảng 500 quả"
+    ],
+    "answer": 2,
+    "explain": "Phải ăn liền lúc khoảng 10 triệu quả chuối mới đủ liều gây hại — nghĩa là bạn chắc chắn nổ bụng trước khi kịp thấy phóng xạ là gì!"
+  },
+  {
+    "id": "1361",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố mẹo dễ làm đầu óc đi lạc: 'Vừa dài vừa thẳng, đầu tròn trơn tru / Chị em thích nhất lúc đêm tối mù / Bấm phát là sáng, hết lo giật mình'. Là món gì?",
+    "options": [
+      "Cây nến thơm",
+      "Chiếc đèn pin",
+      "Chiếc điện thoại",
+      "Cây gậy sáng"
+    ],
+    "answer": 1,
+    "explain": "Chiếc đèn pin cầm tay lúc mất điện ban đêm bấm nút cái là sáng rực cả lối đi!"
+  },
+  {
+    "id": "1362",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Con vật quen thuộc nào có kiểu dáng cực kỳ nghịch lý: lúc đứng bằng bốn chân thì thấp, nhưng hễ ngồi xuống đất thì đầu nó lại CAO HƠN lúc đứng?",
+    "options": [
+      "Con chó",
+      "Con trâu",
+      "Con bò",
+      "Con ngựa"
+    ],
+    "answer": 0,
+    "explain": "Con chó khi ngồi bệt hai chân sau sẽ vươn thẳng lưng và cổ lên trời nên cao hơn hẳn lúc đứng ngang bốn chân!"
+  },
+  {
+    "id": "1363",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Một con gián sau khi bị mất đầu vẫn có thể tiếp tục sống sót thêm khoảng 1 tuần lễ. Cuối cùng nó chết đi vì lý do trực tiếp nào?",
+    "options": [
+      "Mất máu quá nhiều",
+      "Không thở được nữa",
+      "Không uống được nước",
+      "Không ngủ được nữa"
+    ],
+    "answer": 2,
+    "explain": "Gián thở qua các lỗ dọc thân và máu tự đông rất nhanh; nó trụ được cả tuần rồi mới chết khát vì không còn miệng để uống nước!"
+  },
+  {
+    "id": "1364",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Có 5 quả cam trong giỏ, cần chia cho 5 người sao cho ai cũng nhận trọn vẹn 1 quả mà cuối cùng trong giỏ vẫn còn lại đúng 1 quả cam. Cách chia nào chuẩn nhất?",
+    "options": [
+      "Cắt đôi một quả cam",
+      "Đưa cả giỏ cho người cuối",
+      "Mượn thêm một quả ngoài",
+      "Bớt phần của một người"
+    ],
+    "answer": 1,
+    "explain": "Đưa 4 người đầu mỗi người 1 quả, người thứ 5 cầm luôn nguyên cái giỏ đựng quả cam cuối cùng bên trong là xong!"
+  },
+  {
+    "id": "1365",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài chim nào là loài chim DUY NHẤT trên thế giới có lỗ mũi nằm tít ở đầu chóp mỏ thay vì gần gốc mỏ, giúp nó đánh hơi giun dưới đất như chó săn?",
+    "options": [
+      "Chim Kiwi",
+      "Chim gõ kiến",
+      "Chim bói cá",
+      "Chim hải âu"
+    ],
+    "answer": 0,
+    "explain": "Chim Kiwi (biểu tượng của New Zealand) gần như mù dở ban đêm nhưng bù lại có cặp lỗ mũi ở tận đầu mỏ đánh hơi con mồi siêu đỉnh!"
+  },
+  {
+    "id": "1366",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dân gian nghe cực kỳ 'nhạy cảm': 'Hai tay ôm chặt lấy em / Kẹp vào giữa đùi, nhấp lên nhấp xuống / Vừa thở hổn hển, vừa đổ mồ hôi'. Đang làm việc gì?",
+    "options": [
+      "Giã gạo cối đá",
+      "Chèo thuyền nan",
+      "Đánh trống cơm",
+      "Bơm lốp xe đạp"
+    ],
+    "answer": 3,
+    "explain": "Bơm xe đạp bằng ống bơm tay ngày xưa đấy: hai chân kẹp đế bơm, hai tay nhấp lên nhấp xuống tới khi lốp căng đét!"
+  },
+  {
+    "id": "1367",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trên thế giới có một quốc gia thanh bình mà số lượng CỪU sinh sống ở đó đông gấp khoảng 5 lần tổng dân số con người. Đó là đất nước nào?",
+    "options": [
+      "Thụy Sĩ",
+      "New Zealand",
+      "Na Uy",
+      "Hà Lan"
+    ],
+    "answer": 1,
+    "explain": "New Zealand chỉ có khoảng 5 triệu dân nhưng đàn cừu lên tới gần 25 triệu con — ra khỏi thành phố gặp cừu còn dễ hơn gặp người!"
+  },
+  {
+    "id": "1368",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Món đồ quen thuộc nào treo trong nhà mà cứ trải qua đủ 12 tháng là bị cả nhà thi nhau lột sạch lớp giấy ngoài chỉ còn trơ lại mỗi tấm bìa cứng?",
+    "options": [
+      "Lịch bloc xé tờ",
+      "Quyển vở ô ly",
+      "Tờ báo cuối tuần",
+      "Hộp khăn giấy rút"
+    ],
+    "answer": 0,
+    "explain": "Lịch bloc xé từng tờ mỗi ngày — tới đúng đêm Giao thừa là rỗng tuếch trơ mỗi tấm bìa đỏ!"
+  },
+  {
+    "id": "1369",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Ngày nào cũng dùng mạng 'Wi-Fi', đố bạn chữ 'Wi-Fi' theo chính xác lời xác nhận của những người sáng lập ra nó là viết tắt của cụm từ nào?",
+    "options": [
+      "Wireless Fidelity",
+      "Wide Fiber Net",
+      "Không viết tắt từ nào",
+      "Wave Finder Link"
+    ],
+    "answer": 2,
+    "explain": "Cú lừa kinh điển khiến 90% dân công nghệ cũng đoán nhầm 'Wireless Fidelity'! Thực ra hãng chỉ đặt tên Wi-Fi cho kêu và vần với 'Hi-Fi' chứ không viết tắt của cụm nào cả!"
+  },
+  {
+    "id": "1370",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Ngoài bộ não trung tâm nằm ở đầu, loài bạch tuộc siêu thông minh còn sở hữu thêm 8 cụm 'não phụ' có khả năng tự ra quyết định nằm rải ở đâu?",
+    "options": [
+      "Nằm sát ba trái tim",
+      "Nằm quanh hai con mắt",
+      "Nằm dọc lớp da lưng",
+      "Nằm trên tám xúc tu"
+    ],
+    "answer": 3,
+    "explain": "Hơn hai phần ba tế bào thần kinh của bạch tuộc nằm ở 8 cái xúc tu — nên mỗi xúc tu có thể tự mò cua bắt ốc như một 'nhân viên làm việc độc lập'!"
+  },
+  {
+    "id": "1371",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một con mèo đen đứng giữa con đường nhựa đen thui, toàn bộ đèn đường đều tắt ngóm, chiếc ô tô lao tới cũng tắt hẳn đèn pha nhưng tài xế vẫn thấy rõ mồn một để phanh kịp. Vì sao?",
+    "options": [
+      "Đôi mắt mèo phát sáng",
+      "Đường có sơn phản quang",
+      "Lúc đó là ban ngày",
+      "Xe có cảm biến nhiệt"
+    ],
+    "answer": 2,
+    "explain": "Đề có nói một chữ nào là ban đêm đâu — giữa ban ngày nắng chan hòa thì cần gì đèn đường với đèn pha!"
+  },
+  {
+    "id": "1372",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Hãng hàng không American Airlines từng tiết kiệm được tới 40.000 USD mỗi năm chỉ nhờ âm thầm bỏ bớt ĐÚNG MỘT thứ nhỏ xíu ra khỏi khay salad khoang hạng nhất. Đó là thứ gì?",
+    "options": [
+      "Một quả ô liu",
+      "Một gói tiêu đen",
+      "Một chiếc tăm tre",
+      "Một lát cà chua"
+    ],
+    "answer": 0,
+    "explain": "Chỉ cắt bớt đúng 1 quả ô liu trên mỗi đĩa salad mà chẳng hành khách nào để ý, thế là cả năm hãng tiết kiệm gọn 40.000 USD!"
+  },
+  {
+    "id": "1373",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dễ làm phòng chat suy diễn sai hướng: 'Đút vào thì khô cứng đơ / Ngâm một lúc lại mềm oặt, rút ra nhỏ từng giọt nước nóng hổi'. Là món gì?",
+    "options": [
+      "Lát gừng tươi",
+      "Túi trà lọc",
+      "Thanh quế khô",
+      "Viên đường phèn"
+    ],
+    "answer": 1,
+    "explain": "Túi trà lọc nhúng vào cốc nước sôi pha trà mỗi sáng chứ còn cái gì nữa!"
+  },
+  {
+    "id": "1374",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Ngoài tự nhiên, nhiều con lười (Sloth) có bộ lông ngả màu XANH LỤC hòa lẫn vào tán rừng. Nguyên nhân thực sự tạo nên sắc xanh đặc biệt này là gì?",
+    "options": [
+      "Do ăn toàn lá xanh",
+      "Do da tiết sắc tố xanh",
+      "Do nắng chiếu tán lá",
+      "Do tảo mọc trên lông"
+    ],
+    "answer": 3,
+    "explain": "Con lười di chuyển chậm đến mức tảo xanh mọc ký sinh luôn lên bộ lông ẩm ướt của nó, vô tình biến thành bộ đồ ngụy trang quá xịn!"
+  },
+  {
+    "id": "1375",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Con vật nào trong tiếng Việt có tên chỉ gồm 2 chữ cái: hễ bỏ dấu huyền đi là lập tức biến thành tên một điểm dừng giao thông lớn đón trả khách?",
+    "options": [
+      "Con gà",
+      "Con cò",
+      "Con bò",
+      "Con sò"
+    ],
+    "answer": 0,
+    "explain": "GÀ bỏ dấu huyền thành GA (ga tàu hỏa, ga tàu điện) — gọn ghẽ không cãi đi đâu được!"
+  },
+  {
+    "id": "1376",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài sinh vật biển nào giữ kỷ lục phát ra âm thanh lớn nhất thế giới động vật (cú click siêu âm lên tới ~230 decibel, to hơn cả tiếng động cơ phản lực)?",
+    "options": [
+      "Cá mập trắng lớn",
+      "Cá heo mũi chai",
+      "Cá nhà táng",
+      "Cá kiếm đại dương"
+    ],
+    "answer": 2,
+    "explain": "Tiếng click định vị của cá nhà táng mạnh đến mức nếu thợ lặn ở quá sát có thể bị chấn thương màng nhĩ luôn!"
+  },
+  {
+    "id": "1377",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Nhà sáng chế ra thiết kế ống khoai tây chiên Pringles (Fred Baur) tự hào về phát minh của mình tới mức khi qua đời năm 2008, di nguyện độc lạ của ông là gì?",
+    "options": [
+      "Đắp bia mộ hình củ khoai",
+      "Chôn tro cốt trong hộp Pringles",
+      "Phát khoai miễn phí cả phố",
+      "Khắc công thức lên nắp hộp"
+    ],
+    "answer": 1,
+    "explain": "Con cháu đã thực hiện đúng di nguyện: ghé siêu thị mua một hộp Pringles vị nguyên bản, đổ khoai ra rồi đặt một phần tro cốt của ông vào chôn cùng!"
+  },
+  {
+    "id": "1378",
+    "level": "easy",
+    "topic": "Đố mẹo dân gian",
+    "q": "Câu đố dân gian siêu tinh tế: 'Cũng gọi là hạt, nhưng gieo xuống đất trăm năm chẳng nảy mầm, mà hễ chạm đất xong là tự biến mất tăm'. Là hạt gì?",
+    "options": [
+      "Hạt cát",
+      "Hạt bụi",
+      "Hạt tiêu",
+      "Hạt mưa"
+    ],
+    "answer": 3,
+    "explain": "Hạt mưa từ trời rơi xuống thấm thẳng vào lòng đất là biến mất luôn, gieo mấy cũng chẳng mọc thành cây mưa được!"
+  },
+  {
+    "id": "1379",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài thú nào dưới đây có khớp chân đặc biệt cho phép đứng ngủ ngon lành suốt nhiều tiếng, nhưng mỗi ngày muốn ngủ mơ sâu thì vẫn BẮT BUỘC phải nằm xuống đất?",
+    "options": [
+      "Loài ngựa",
+      "Loài chó sói",
+      "Loài gấu đen",
+      "Loài hổ trắng"
+    ],
+    "answer": 0,
+    "explain": "Ngựa khóa khớp chân để ngủ gà ngủ gật lúc đứng nhằm sẵn sàng chạy trốn thú dữ, nhưng để vào giấc ngủ REM sâu thả lỏng cơ thì vẫn phải nằm xuống khoảng 30 phút mỗi ngày!"
+  },
+  {
+    "id": "1380",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Củ cà rốt ngoài chợ ngày nay có màu cam rực rỡ, nhưng trước thế kỷ 17 ở tự nhiên và lịch sử trồng trọt cổ đại, đa số cà rốt ban đầu lại có màu gì?",
+    "options": [
+      "Màu xanh lục đậm",
+      "Màu tím và màu vàng",
+      "Màu đỏ thẫm rực",
+      "Màu nâu sẫm đất"
+    ],
+    "answer": 1,
+    "explain": "Cà rốt cổ chủ yếu có màu tím hoặc vàng; mãi tới thế kỷ 17 các nhà lai tạo Hà Lan mới nhân giống phổ biến dòng cà rốt màu cam ngọt hơn như ngày nay!"
+  },
+  {
+    "id": "1381",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Chú gà không đầu nổi tiếng nhất lịch sử nước Mỹ mang tên 'Mike' năm 1945 sau khi bị chủ chặt trượt phần đầu vẫn sống khỏe đi lại bình thường thêm bao lâu?",
+    "options": [
+      "3 ngày",
+      "2 tuần",
+      "18 tháng",
+      "5 năm"
+    ],
+    "answer": 2,
+    "explain": "Lưỡi rìu trượt khỏi động mạch cảnh và chừa lại đúng phần cuống não giữ nhịp thở; ông chủ lấy ống nhỏ giọt đút sữa với ngô nuôi chú gà Mike sống tới tận 18 tháng!"
+  },
+  {
+    "id": "1382",
+    "level": "medium",
+    "topic": "Chơi chữ xoắn não",
+    "q": "Chữ tiếng Việt nào chỉ gồm đúng 2 chữ cái nhưng biến hóa cực đỉnh: không dấu là tên loại quả, thêm dấu hỏi là động tác mở cửa, thêm dấu ngã là thứ ai giảm cân cũng sợ, thêm dấu nặng thành người thân trong nhà?",
+    "options": [
+      "Chữ Mơ",
+      "Chữ Me",
+      "Chữ Lê",
+      "Chữ Na"
+    ],
+    "answer": 0,
+    "explain": "Quả MƠ -> MỞ cửa -> chất MỠ -> bà MỢ! Đủ 4 vai chỉ với đúng 2 chữ cái!"
+  },
+  {
+    "id": "1383",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1990, bão lớn trên Thái Bình Dương làm rơi thùng container chứa khoảng 61.000 chiếc giày Nike xuống biển. Thay vì coi là rác, các nhà hải dương học đã tận dụng sự cố này để làm gì?",
+    "options": [
+      "Đo độ sâu rãnh đại dương",
+      "Lập bản đồ dòng hải lưu",
+      "Thử độ bền cao su trong muối",
+      "Đếm số lượng cá voi di cư"
+    ],
+    "answer": 1,
+    "explain": "Nhờ mỗi chiếc giày đều có mã lô hàng và trôi dạt lên khắp bờ biển từ Mỹ tới Nhật, giới khoa học lần theo tọa độ nhặt giày để vẽ chuẩn xác bản đồ dòng chảy đại dương!"
+  },
+  {
+    "id": "1384",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1989, tập đoàn nước giải khát Pepsi từng gây sốc khi bất ngờ nhận bàn giao 17 tàu ngầm cùng 3 tàu chiến cũ (để bán sắt vụn) trong thương vụ đổi hàng với quốc gia nào?",
+    "options": [
+      "Cuba",
+      "Ba Lan",
+      "Triều Tiên",
+      "Liên Xô"
+    ],
+    "answer": 3,
+    "explain": "Vì đồng rúp Liên Xô lúc đó khó quy đổi ra ngoại tệ, Liên Xô từng trả tiền mua nước ngọt Pepsi bằng rượu vodka và tới năm 1989 thì đổi luôn một dàn tàu chiến cũ cho Pepsi đem đi thanh lý phế liệu!"
+  },
+  {
+    "id": "1385",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1995 tại Mỹ, tên cướp McArthur Wheeler cướp liền 2 ngân hàng giữa ban ngày mà không thèm đeo mặt nạ, còn cười tươi nhìn camera vì tin mặt mình đang... tàng hình. Hắn đã bôi thứ gì lên mặt?",
+    "options": [
+      "Nước cốt chanh",
+      "Lòng trắng trứng",
+      "Kem đánh răng",
+      "Dầu ăn thực vật"
+    ],
+    "answer": 0,
+    "explain": "Hắn đọc thấy nước chanh làm mực tàng hình nên bôi đầy mặt rồi tưởng camera không quay thấy mình — câu chuyện thật 100% này chính là nguồn cảm hứng khai sinh nghiên cứu Hiệu ứng Dunning-Kruger!"
+  },
+  {
+    "id": "1386",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Nghe ngược đời nhưng là sự thật sinh học: loài động vật trên cạn nổi tiếng chậm chạp nào có thể nín thở lặn dưới nước tới 40 phút — LÂU HƠN CẢ CÁ HEO?",
+    "options": [
+      "Con gấu túi",
+      "Con nhím gai",
+      "Con lười",
+      "Con lửng mật"
+    ],
+    "answer": 2,
+    "explain": "Con lười có thể chủ động hạ nhịp tim xuống chỉ còn một phần ba bình thường giúp nín thở tới 40 phút dưới nước, trong khi cá heo thường phải ngoi lên thở sau khoảng 10 phút!"
+  },
+  {
+    "id": "1387",
+    "level": "medium",
+    "topic": "Chơi chữ xoắn não",
+    "q": "Chữ tiếng Việt nào chỉ có 2 chữ cái: để nguyên là thứ đi đêm ai cũng ớn, thêm sắc thành bộ phận trên mặt, thêm ngã thành con vật chạy nhanh, thêm nặng thành cây lúa non?",
+    "options": [
+      "Chữ Ca",
+      "Chữ Ma",
+      "Chữ Ba",
+      "Chữ La"
+    ],
+    "answer": 1,
+    "explain": "Con MA -> đôi MÁ -> con MÃ (ngựa) -> cây MẠ non! Quá mượt!"
+  },
+  {
+    "id": "1388",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Tại Iceland có một ứng dụng điện thoại rất nổi tiếng với tính năng chạm hai máy vào nhau để kiểm tra nhanh trước khi hai người trẻ quyết định hẹn hò. Ứng dụng này kiểm tra điều gì?",
+    "options": [
+      "Kiểm tra điểm tín dụng",
+      "Kiểm tra tình trạng hôn nhân",
+      "Kiểm tra có phải họ hàng",
+      "Kiểm tra độ hợp tính cách"
+    ],
+    "answer": 2,
+    "explain": "Vì dân số Iceland rất ít (chưa tới 400 nghìn người) và đa số có chung gốc gác lâu đời, ứng dụng gia phả ÍslendingaApp có hẳn tính năng kiểm tra xem crush có phải... anh em họ gần của mình không!"
+  },
+  {
+    "id": "1389",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một người thợ lau kính bất ngờ trượt chân rơi khỏi chiếc thang cao 15 mét xuống mặt sân bê tông cứng ngắc mà không hề xây xát dù chẳng có dây bảo hộ hay đệm đỡ. Lý do hợp lý nhất là gì?",
+    "options": [
+      "Ông đứng ở bậc thang cuối",
+      "Ông cầm sẵn chiếc ô che nắng",
+      "Ông mặc áo khoác phao dày",
+      "Ông đi giày thể thao đế êm"
+    ],
+    "answer": 0,
+    "explain": "Thang dài 15 mét nhưng bác thợ mới leo tới đúng bậc thang dưới cùng cách mặt đất có 20 phân thì trượt chân ngã xuống sao mà đau được!"
+  },
+  {
+    "id": "1390",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Món snack khoai tây chiên lát mỏng giòn rụm (Potato Chips) ra đời năm 1853 tại Mỹ xuất phát từ một màn... 'trả đũa' cay cú của đầu bếp George Crum. Vì sao ông lại làm vậy?",
+    "options": [
+      "Quán sắp cạn dầu chiên rán",
+      "Ông lỡ làm sứt lưỡi dao thái",
+      "Khách đòi món ăn không cần nĩa",
+      "Khách chê khoai quá dày và ỉu"
+    ],
+    "answer": 3,
+    "explain": "Bực vì vị khách khó tính hai lần trả đĩa khoai chê thái dày với mềm ỉu, đầu bếp cáu quá thái mỏng dính như tờ giấy rồi chiên giòn cứng ngắc rắc đậm muối cho khách khỏi xiên nĩa — ai ngờ khách ăn lại mê tít!"
+  },
+  {
+    "id": "1391",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trong bộ điều khoản sử dụng chính thức phần mềm làm game Lumberyard của Amazon từng gài một điều khoản 'bắt trend' cực lầy: hạn chế sử dụng trong hệ thống sinh tử sẽ được gỡ bỏ nếu xảy ra thảm họa nào?",
+    "options": [
+      "Người ngoài hành tinh đổ bộ",
+      "Đại dịch xác sống Zombie",
+      "Khủng long hồi sinh hàng loạt",
+      "Mặt Trăng rơi xuống biển"
+    ],
+    "answer": 1,
+    "explain": "Mục 42.10 trong điều khoản thật 100% của Amazon ghi rõ lệnh cấm sẽ không áp dụng nếu có đại dịch xác sống do vi rút lây lan làm xã hội sụp đổ — đúng là dân IT cũng thích cà khịa!"
+  },
+  {
+    "id": "1392",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài sinh vật biển nào có kiểu ăn uống 'kinh dị' bậc nhất đại dương: tự lộn trái chiếc dạ dày đẩy thẳng ra ngoài miệng để bao bọc tiêu hóa con mồi rồi mới nuốt ngược vào bụng?",
+    "options": [
+      "Con sứa hộp",
+      "Con nhím biển",
+      "Con hải quỳ",
+      "Con sao biển"
+    ],
+    "answer": 3,
+    "explain": "Sao biển cạy hé vỏ sò trai rồi thò hẳn dạ dày ra ngoài len vào khe vỏ tiêu hóa sạch thịt con mồi ngay bên trong vỏ, ăn xong mới thu dạ dày về bụng!"
+  },
+  {
+    "id": "1393",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trong hành trình rước đuốc Thế vận hội Mùa đông Sochi 2014, ngọn đuốc Olympic từng lập kỷ lục đi tới một địa điểm 'không tưởng' (nhưng bắt buộc phải tắt lửa vì an toàn). Đó là đâu?",
+    "options": [
+      "Đáy rãnh đại dương sâu nhất",
+      "Miệng núi lửa đang phun trào",
+      "Ngoài không gian vũ trụ",
+      "Lòng sông ngầm dưới Nam Cực"
+    ],
+    "answer": 2,
+    "explain": "Tháng 11/2013, hai phi hành gia Nga đã mang ngọn đuốc Olympic (tắt lửa) ra hẳn bên ngoài Trạm Vũ trụ Quốc tế ISS đi bộ ngoài không gian!"
+  },
+  {
+    "id": "1394",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Trước giờ bóng lăn trận chung kết World Cup, một ông khách mạnh miệng cá cược mình có thể đọc trúng 100% tỷ số trận đấu TRƯỚC KHI trọng tài thổi còi bắt đầu. Cuối cùng ông thắng cược ngon ơ với tỷ số nào?",
+    "options": [
+      "Tỷ số 1 - 0",
+      "Tỷ số 0 - 0",
+      "Tỷ số 2 - 1",
+      "Tỷ số 1 - 1"
+    ],
+    "answer": 1,
+    "explain": "Trước khi trọng tài thổi còi bắt đầu thì trận bóng đá nào trên thế giới tỷ số chẳng là 0 - 0!"
+  },
+  {
+    "id": "1395",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trên Trạm Vũ trụ Quốc tế, các phi hành gia hầu như chỉ ăn bánh cuộn dẻo Tortilla thay vì bánh mì lát thông thường. Lý do an toàn kỹ thuật cốt lõi đằng sau quy định này là gì?",
+    "options": [
+      "Bánh mì mau mốc gấp năm lần",
+      "Bánh mì nở phồng nổ trên tàu",
+      "Ăn bánh mì dễ gây nghẹn họng",
+      "Vụn bánh mì bay hỏng máy móc"
+    ],
+    "answer": 3,
+    "explain": "Trong môi trường không trọng lực, vụn bánh mì không rơi xuống sàn mà bay lơ lửng khắp khoang dễ chui vào mắt phi hành gia hoặc kẹt gây chập hỏng bảng mạch thiết bị!"
+  },
+  {
+    "id": "1396",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Cuốn sách 'Kỷ lục Thế giới Guinness' lừng danh toàn cầu khi mới ra đời năm 1955 tại châu Âu thực chất do lãnh đạo của một hãng chuyên sản xuất mặt hàng nào lập nên?",
+    "options": [
+      "Hãng đồng hồ bấm giờ",
+      "Hãng bia đen Guinness",
+      "Hãng báo chí thể thao",
+      "Hãng xe đạp đua đường trường"
+    ],
+    "answer": 1,
+    "explain": "Giám đốc hãng bia Guinness nghĩ ra cuốn sách này sau một cuộc tranh cãi trong quán rượu về loài chim săn bay nhanh nhất châu Âu, cốt để khách uống bia có tài liệu đối chiếu cho đỡ cãi nhau!"
+  },
+  {
+    "id": "1397",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một người đàn ông chỉ vào bức ảnh chân dung treo trên tường rồi nói: 'Anh em trai thì tôi không có một ai, nhưng bố của người trong ảnh lại chính là con trai của bố tôi'. Hỏi người trong bức ảnh là ai?",
+    "options": [
+      "Chính bản thân ông ấy",
+      "Bố ruột của ông ấy",
+      "Con trai của ông ấy",
+      "Cháu nội của ông ấy"
+    ],
+    "answer": 2,
+    "explain": "Vì ông không có anh em trai nên 'con trai của bố tôi' chính là BẢN THÂN ÔNG -> 'bố của người trong ảnh là tôi' => người trong ảnh là CON TRAI ông ấy!"
+  },
+  {
+    "id": "1398",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Khi tình cờ bắt gặp một chiếc vỏ ốc trống quá to so với thân mình ngoài bãi biển, loài cua ẩn sĩ (ốc mượn hồn) thường thực hiện hành vi siêu 'có tổ chức' nào?",
+    "options": [
+      "Đánh nhau quyết liệt giành vỏ",
+      "Gọi đàn khiêng vỏ về hang sâu",
+      "Đập bớt miệng vỏ cho vừa thân",
+      "Xếp hàng theo cỡ đổi vỏ dây chuyền"
+    ],
+    "answer": 3,
+    "explain": "Cua ẩn sĩ đứng chờ đồng loại tới rồi xếp thành một hàng dọc từ to tới nhỏ y như xếp hàng siêu thị: con to chui vào vỏ mới, con nhỡ nhảy vào vỏ con to vừa bỏ, nối đuôi đổi nhà gọn lẹ!"
+  },
+  {
+    "id": "1399",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1903, anh em nhà Wright thực hiện chuyến bay lịch sử đầu tiên của nhân loại bằng máy bay có động cơ. Tổng quãng đường bay của chuyến đầu tiên đó dài khoảng bao nhiêu?",
+    "options": [
+      "Khoảng 36 mét",
+      "Khoảng 500 mét",
+      "Khoảng 1,2 cây số",
+      "Khoảng 5 cây số"
+    ],
+    "answer": 0,
+    "explain": "Chỉ vỏn vẹn 36,5 mét trong 12 giây — thậm chí còn ngắn hơn cả sải cánh của một chiếc máy bay chở khách Boeing 747 ngày nay!"
+  },
+  {
+    "id": "1400",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trước khi trở thành biểu tượng thời trang nữ tính ngày nay, đôi giày cao gót khi mới xuất hiện vào thế kỷ 10 ở Ba Tư và thịnh hành ở châu Âu thế kỷ 17 ban đầu được thiết kế dành riêng cho ai?",
+    "options": [
+      "Các nữ vũ công ba lê",
+      "Các nghệ sĩ kịch đường phố",
+      "Các nữ hoàng có chiều cao khiêm tốn",
+      "Nam giới cưỡi ngựa và quý tộc"
+    ],
+    "answer": 3,
+    "explain": "Kỵ binh Ba Tư đi giày gót cao để khóa chặt chân vào bàn đạp yên ngựa lúc đứng bắn cung; sau đó vua Pháp Louis XIV và quý tộc nam châu Âu diện ầm ầm để khoe quyền lực và chiều cao!"
+  },
+    {
+    "id": "1401",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Theo phân loại thực vật học chuẩn xác, loại quả nào dưới đây thực chất LÀ quả mọng (berry), trong khi quả dâu tây lại KHÔNG phải?",
+    "options": [
+      "Quả chuối",
+      "Quả đào",
+      "Quả mận",
+      "Quả anh đào"
+    ],
+    "answer": 0,
+    "explain": "Nghe cực vô lý nhưng chuẩn 100%: về mặt thực vật học, chuối và dưa hấu là quả mọng, còn dâu tây (hạt nằm bên ngoài) lại không phải quả mọng!"
+  },
+  {
+    "id": "1402",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dễ làm phòng chat suy nghĩ đi xa: 'Lột áo em ra, thấy thân trắng muốt cong cong / Cắn một miếng ngọt lịm, ăn xong vứt áo xuống sàn'. Là món gì?",
+    "options": [
+      "Củ khoai luộc",
+      "Quả chuối chín",
+      "Cái bánh tét",
+      "Bắp ngô luộc"
+    ],
+    "answer": 1,
+    "explain": "Quả chuối chín vàng bóc vỏ ra ăn ngọt lịm chứ còn cái gì nữa!"
+  },
+  {
+    "id": "1403",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Thứ gì trên đời mà ngay cả sau khi bạn đã trao nó cho người khác rồi, bạn vẫn phải có trách nhiệm GIỮ lấy nó?",
+    "options": [
+      "Chiếc chìa khóa",
+      "Món quà tặng",
+      "Lời hứa hẹn",
+      "Tấm danh thiếp"
+    ],
+    "answer": 2,
+    "explain": "Lời hứa đấy! Đưa lời hứa cho người ta xong là phải giữ lời chứ không được quỵt nha!"
+  },
+  {
+    "id": "1404",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Cấu tạo cơ thể của loài tôm cực kỳ 'dị biệt' so với con người: trái tim của con tôm thực chất nằm ở bộ phận nào?",
+    "options": [
+      "Nằm ở phần đuôi",
+      "Nằm ở phần lưng",
+      "Nằm ở phần bụng",
+      "Nằm ở phần đầu"
+    ],
+    "answer": 3,
+    "explain": "Trái tim của tôm nằm gọn ngay trong phần đầu ngực (phần đầu tôm) luôn!"
+  },
+  {
+    "id": "1405",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Trong 12 con giáp quen thuộc, tên con vật nào khi viết bằng tiếng Việt có NHIỀU chữ cái nhất?",
+    "options": [
+      "Con Chuột",
+      "Con Trâu",
+      "Con Rồng",
+      "Con Ngựa"
+    ],
+    "answer": 0,
+    "explain": "CHUỘT có 5 chữ cái (C-H-U-Ộ-T), nhiều hơn Trâu, Rồng, Ngựa (đều 4 chữ cái)!"
+  },
+  {
+    "id": "1406",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Dù là hung thần đại dương to lớn và cực khỏe, trong toàn bộ cơ thể loài cá mập lại có chính xác bao nhiêu chiếc XƯƠNG cứng?",
+    "options": [
+      "Khoảng 100 chiếc",
+      "Khoảng 50 chiếc",
+      "0 chiếc nào cả",
+      "Khoảng 200 chiếc"
+    ],
+    "answer": 2,
+    "explain": "Cá mập không có lấy một khúc xương cứng nào! Toàn bộ bộ khung của nó làm bằng sụn dẻo nhẹ giúp bơi cực linh hoạt!"
+  },
+  {
+    "id": "1407",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Ông chủ đứng ở bờ sông bên này, con chó đứng ở bờ sông bên kia. Ông gọi một tiếng, con chó lập tức chạy thẳng qua sông sang với ông mà không hề ướt lông, cũng không đi qua cầu hay đi thuyền. Tại sao?",
+    "options": [
+      "Chó nhảy vọt qua",
+      "Nước sông đóng băng",
+      "Chó có áo chống nước",
+      "Sông sâu tới nửa mét"
+    ],
+    "answer": 1,
+    "explain": "Mặt sông đang đóng băng cứng ngắc vào mùa đông nên con chó cứ thế chạy băng qua ngon ơ!"
+  },
+  {
+    "id": "1408",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Do cấu tạo khớp chân và trọng tâm cơ thể đặc thù, loài vật quen thuộc nào có thể tự đi LÊN cầu thang nhưng gần như KHÔNG THỂ tự đi XUỐNG cầu thang được?",
+    "options": [
+      "Con dê",
+      "Con lợn",
+      "Con chó",
+      "Con bò"
+    ],
+    "answer": 3,
+    "explain": "Khớp gối và phân bổ trọng lượng của bò cho phép nó leo bậc thang lên, nhưng đi xuống sẽ bị chúi đầu mất thăng bằng — nên ai dắt bò lên gác là khỏi dắt xuống luôn!"
+  },
+  {
+    "id": "1409",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dễ gây hiểu lầm: 'Đầu tròn tròn, thân dài dài / Ngậm vào miệng mút hoài càng lúc càng nhỏ, càng nhỏ lại càng thấy ngọt'. Là món gì?",
+    "options": [
+      "Cây kẹo mút",
+      "Quả nho tươi",
+      "Viên kẹo dẻo",
+      "Miếng thạch rau"
+    ],
+    "answer": 0,
+    "explain": "Cây kẹo mút tuổi thơ chứ còn cái gì nữa — ai suy nghĩ lệch sóng tự giác phạt mình nha!"
+  },
+  {
+    "id": "1410",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trong các vị cơ bản, loài mèo hoàn toàn KHÔNG THỂ cảm nhận được vị nào dưới đây do thiếu gen tạo thụ thể vị giác tương ứng?",
+    "options": [
+      "Vị mặn",
+      "Vị đắng",
+      "Vị ngọt",
+      "Vị chua"
+    ],
+    "answer": 2,
+    "explain": "Mèo không hề nếm được vị ngọt! Nếu thấy mèo liếm kem hay bánh ngọt là do nó mê mùi béo của sữa và bơ bên trong thôi!"
+  },
+  {
+    "id": "1411",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Trước khi đỉnh Everest được con người phát hiện và đo đạc ra, ngọn núi nào là ngọn núi CAO NHẤT thế giới?",
+    "options": [
+      "Đỉnh K2",
+      "Đỉnh Everest",
+      "Đỉnh Phú Sĩ",
+      "Đỉnh Kilimanjaro"
+    ],
+    "answer": 1,
+    "explain": "Con người chưa phát hiện ra thì đỉnh Everest vẫn sừng sững nằm đó và vẫn là ngọn núi cao nhất thế giới thôi!"
+  },
+  {
+    "id": "1412",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "So sánh tổng số lượng CÂY XANH đang mọc trên Trái Đất với tổng số NGÔI SAO trong toàn bộ Dải Ngân Hà của chúng ta, bên nào nhiều hơn?",
+    "options": [
+      "Cây xanh nhiều hơn",
+      "Ngôi sao nhiều hơn",
+      "Gần bằng nhau",
+      "Không thể ước tính"
+    ],
+    "answer": 0,
+    "explain": "Cú sốc thiên văn: Trái Đất có khoảng 3.000 tỷ cây xanh, trong khi toàn bộ Dải Ngân Hà chỉ có khoảng 100 đến 400 tỷ ngôi sao — cây xanh nhiều gấp chục lần!"
+  },
+  {
+    "id": "1413",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Thứ 'tiền' nào nghe tên tưởng giàu sang phú quý nhưng hễ ai mắc phải là lập tức thấy cả thế giới quay cuồng chóng mặt?",
+    "options": [
+      "Tiền đạo",
+      "Tiền sử",
+      "Tiền đình",
+      "Tiền bối"
+    ],
+    "answer": 2,
+    "explain": "Rối loạn tiền đình đấy — tiền này ai cũng muốn né chứ chẳng ai muốn nhận!"
+  },
+  {
+    "id": "1414",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trung bình mỗi ngày, một người trưởng thành khỏe mạnh tự tiết ra và nuốt vào bụng khoảng bao nhiêu nước bọt của chính mình?",
+    "options": [
+      "Khoảng 100 ml",
+      "Khoảng 1 đến 1,5 lít",
+      "Khoảng 5 lít",
+      "Khoảng 300 ml"
+    ],
+    "answer": 1,
+    "explain": "Khoảng 1 đến 1,5 lít mỗi ngày — tính cả một đời người là đủ đổ đầy hẳn 2 bể bơi cỡ vừa luôn!"
+  },
+  {
+    "id": "1415",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một người thợ may có tấm vải dài 16 mét. Mỗi ngày anh ta cắt ra đúng 2 mét. Hỏi sau mấy ngày anh ta cắt xong hết tấm vải đó?",
+    "options": [
+      "8 ngày",
+      "9 ngày",
+      "6 ngày",
+      "7 ngày"
+    ],
+    "answer": 3,
+    "explain": "Bẫy phản xạ 16 chia 2 bằng 8! Sang ngày thứ 7 còn 4 mét, anh ta cắt đúng 1 nhát là chia thành 2 miếng 2 mét xong luôn, không cần ngày thứ 8!"
+  },
+  {
+    "id": "1416",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Để vừa nghỉ ngơi vừa không bị chết đuối và canh chừng kẻ thù, loài cá heo có kiểu ngủ cực kỳ bá đạo nào?",
+    "options": [
+      "Ngủ mở một bên mắt",
+      "Ngủ lơ lửng dưới đáy",
+      "Ngủ hoàn toàn không thở",
+      "Không bao giờ đi ngủ"
+    ],
+    "answer": 0,
+    "explain": "Cá heo ngủ từng nửa bán cầu não một: nửa não trái ngủ thì mắt phải nhắm, nửa não phải thức và mắt trái mở để canh chừng rồi đổi bên!"
+  },
+  {
+    "id": "1417",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố nghe hơi nhạy cảm nhưng ai đi làm về muộn cũng phải làm: 'Đút thẳng vào khe nhỏ, xoay nhẹ vài vòng nghe tiếng tách một cái là mở toang ra'. Là việc gì?",
+    "options": [
+      "Bơm lốp xe máy",
+      "Cắm sạc điện thoại",
+      "Mở ổ khóa cửa",
+      "Vặn nắp chai nước"
+    ],
+    "answer": 2,
+    "explain": "Cắm chìa khóa vào ổ khóa xoay mở cửa vào nhà chứ còn gì nữa!"
+  },
+  {
+    "id": "1418",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Tại Nhật Bản, có một món ăn phương Tây cực kỳ nổi tiếng vào đêm Giáng Sinh (24/12) đến mức hàng triệu gia đình phải đặt trước cả tháng mới mua nổi. Đó là món gì?",
+    "options": [
+      "Gà rán KFC",
+      "Bánh Pizza Ý",
+      "Bò bít tết",
+      "Bánh mì kẹp thịt"
+    ],
+    "answer": 0,
+    "explain": "Nhờ chiến dịch quảng cáo cực khét năm 1974 của KFC Nhật Bản, ăn gà rán KFC đêm Noel đã biến thành truyền thống quốc dân tại đất nước này!"
+  },
+  {
+    "id": "1419",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Loại 'cá' nào trên đời không bao giờ biết bơi dưới nước nhưng lại có sức mạnh khiến rất nhiều người... mất sạch cả nhà cửa lẫn xe cộ?",
+    "options": [
+      "Cá gỗ",
+      "Cá độ",
+      "Cá tính",
+      "Cá nhân"
+    ],
+    "answer": 1,
+    "explain": "Cá độ (cá cược) chứ còn loại cá nào nữa — tránh xa kẻo ra đê ở nha!"
+  },
+  {
+    "id": "1420",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "So sánh tốc độ mọc của móng tay ở bàn tay THUẬN (thường là tay phải) với bàn tay KHÔNG THUẬN, điều nào sau đây là sự thật sinh học?",
+    "options": [
+      "Tay không thuận nhanh hơn",
+      "Hai tay mọc bằng nhau",
+      "Ngón út mọc nhanh nhất",
+      "Tay thuận mọc nhanh hơn"
+    ],
+    "answer": 3,
+    "explain": "Bàn tay thuận hoạt động và gõ chạm nhiều hơn nên máu lưu thông nuôi gốc móng tốt hơn, khiến móng tay ở tay thuận mọc nhanh hơn rõ rệt!"
+  },
+  {
+    "id": "1421",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một ngôi nhà MỘT TẦNG được sơn toàn bộ màu hồng: tường hồng, sàn hồng, bàn ghế hồng, giường tủ hồng. Đố bạn cầu thang trong ngôi nhà đó màu gì?",
+    "options": [
+      "Màu hồng nhạt",
+      "Màu trắng tinh",
+      "Không có cầu thang",
+      "Màu gỗ tự nhiên"
+    ],
+    "answer": 2,
+    "explain": "Nhà MỘT TẦNG thì xây cầu thang đi lên đâu hả trời!"
+  },
+  {
+    "id": "1422",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài vật nào ở Bắc Mỹ có siêu năng lực 'bất tử' mùa đông: tự đóng băng cứng ngắc như cục đá (tim ngừng đập hoàn toàn) rồi tới mùa xuân ấm lên lại rã đông nhảy nhót bình thường?",
+    "options": [
+      "Ếch gỗ",
+      "Rắn chuông",
+      "Sóc đất",
+      "Rùa nước"
+    ],
+    "answer": 0,
+    "explain": "Ếch gỗ (Wood Frog) bơm đường glucose vào tế bào làm chất chống đông, cho phép tới 60% nước cơ thể đóng băng suốt mùa đông rồi hồi sinh vào mùa xuân!"
+  },
+  {
+    "id": "1423",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Thứ gì trên đời chỉ có một chiều đi LÊN mãi mãi mà không bao giờ chịu đi XUỐNG?",
+    "options": [
+      "Giá xăng dầu",
+      "Tuổi tác con người",
+      "Thang máy tòa nhà",
+      "Nhiệt độ ngoài trời"
+    ],
+    "answer": 1,
+    "explain": "Tuổi tác đấy — cứ qua mỗi năm lại tăng thêm 1 tuổi, có muốn trẻ lại cũng không được!"
+  },
+  {
+    "id": "1424",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Hãng điện thoại 'cục gạch' huyền thoại Nokia khi mới thành lập từ tận năm 1865 tại Phần Lan ban đầu kinh doanh mặt hàng nào?",
+    "options": [
+      "Xưởng đóng tàu gỗ",
+      "Xưởng dệt len cừu",
+      "Xưởng sản xuất giấy",
+      "Xưởng rèn thép nguội"
+    ],
+    "answer": 2,
+    "explain": "Nokia khởi đầu là một nhà máy bột giấy bên bờ sông Nokianvirta, sau đó bán thêm ủng cao su, dây cáp rồi mãi hơn trăm năm sau mới làm điện thoại!"
+  },
+  {
+    "id": "1425",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố mẹo ngắn gọn dễ gây hiểu nhầm: 'Càng cọ xát mạnh càng nóng rực, càng nóng lại càng bùng lửa dữ dội, sướng nhất lúc trời lạnh'. Là thứ gì?",
+    "options": [
+      "Cục than tổ ong",
+      "Que diêm gỗ",
+      "Tấm chăn điện",
+      "Chiếc bật lửa"
+    ],
+    "answer": 1,
+    "explain": "Que diêm quẹt ma sát vào vỏ hộp là bùng lửa lên ngay!"
+  },
+  {
+    "id": "1426",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Nghe như đùa nhưng là sự thật di truyền học: con người chúng ta có chung khoảng bao nhiêu phần trăm cấu trúc gen (ADN) với... một quả chuối?",
+    "options": [
+      "Khoảng 1 đến 2%",
+      "Khoảng 10 đến 15%",
+      "Khoảng 50 đến 60%",
+      "Hoàn toàn 0%"
+    ],
+    "answer": 2,
+    "explain": "Con người và chuối chia sẻ tới khoảng 50–60% các gen cơ bản duy trì sự sống tế bào — nên trêu nhau 'giống quả chuối' cũng có cơ sở khoa học phết!"
+  },
+  {
+    "id": "1427",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Thứ gì luôn luôn đang trên đường đến gần bạn nhưng vĩnh viễn không bao giờ thực sự tới nơi?",
+    "options": [
+      "Ngày mai",
+      "Cơn gió",
+      "Mùa đông",
+      "Bưu kiện"
+    ],
+    "answer": 0,
+    "explain": "Ngày mai đấy! Vì hễ bước sang tới nó rồi thì nó lập tức biến thành 'hôm nay' mất tiêu!"
+  },
+  {
+    "id": "1428",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Khi vừa mới chào đời, con non của loài thú lớn nào dưới đây chỉ bé xíu bằng đúng một hạt đậu phộng (dài khoảng 2 cm) và phải tự bò vào túi mẹ?",
+    "options": [
+      "Gấu trúc lớn",
+      "Hà mã con",
+      "Hươu cao cổ",
+      "Chuột túi Kangaroo"
+    ],
+    "answer": 3,
+    "explain": "Kangaroo sơ sinh chỉ dài khoảng 2 cm, nặng chưa tới 1 gam và phải tự mò mẫm leo lên bụng chui vào túi mẹ bú sữa suốt nhiều tháng!"
+  },
+  {
+    "id": "1429",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Căn bệnh phổ biến nhất dịp cuối tháng mà không cần uống lấy một viên thuốc nào, chỉ cần nghe tiếng 'ting ting' báo lương về là tự khắc khỏi ngay lập tức?",
+    "options": [
+      "Viêm màng túi",
+      "Đau nửa đầu",
+      "Rối loạn ngủ",
+      "Tụt huyết áp"
+    ],
+    "answer": 0,
+    "explain": "Bệnh viêm màng túi kinh niên — thuốc đặc trị duy nhất là tiền lương về tài khoản!"
+  },
+  {
+    "id": "1430",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Châu Nam Cực lạnh giá là lục địa DUY NHẤT trên Trái Đất hoàn toàn không hề có sự tồn tại ngoài tự nhiên của nhóm sinh vật nào dưới đây?",
+    "options": [
+      "Loài chim biển",
+      "Loài thú biển",
+      "Loài cá nước sâu",
+      "Loài bò sát"
+    ],
+    "answer": 3,
+    "explain": "Bò sát (rắn, thằn lằn, cá sấu...) là động vật máu lạnh không thể tự giữ ấm nên hoàn toàn vắng bóng ở Nam Cực!"
+  },
+  {
+    "id": "1431",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Kỳ chạy Marathon tại Thế vận hội St. Louis 1904 (Mỹ) được mệnh danh là cuộc đua 'tấu hài' nhất lịch sử: người về đích đầu tiên là Fred Lorz lập tức bị tước huy chương vì bị phát hiện lén làm gì giữa đường?",
+    "options": [
+      "Đổi người chạy hộ",
+      "Đi nhờ xe ô tô",
+      "Cắt ngang đường tắt",
+      "Đi xe đạp nửa chặng"
+    ],
+    "answer": 1,
+    "explain": "Chạy được 14 km thì bị chuột rút, ông này leo luôn lên ô tô của quản lý ngồi mát suốt 18 km, tới gần sân vận động xe hỏng mới nhảy xuống chạy nốt qua vạch đích cười tươi như thật!"
+  },
+  {
+    "id": "1432",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Để dễ dàng bắt quả tang các đối thủ sao chép lậu bản đồ của mình, nhiều công ty in bản đồ thế kỷ 20 thường cố tình gài vào một 'cái bẫy bản quyền' cực tinh vi. Đó là gì?",
+    "options": [
+      "Vẽ sai tỷ lệ xích",
+      "Đảo ngược hướng Bắc",
+      "Vẽ thêm thị trấn giả",
+      "Đổi tên các con sông"
+    ],
+    "answer": 2,
+    "explain": "Họ bịa ra hẳn một thị trấn nhỏ hoặc con đường không hề tồn tại ('thị trấn giấy') — nếu bản đồ đối thủ cũng có đúng cái tên bịa đó là dính án sao chép không chối được!"
+  },
+  {
+    "id": "1433",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một người đàn ông sống một mình trên bờ biển. Đêm nọ trước khi đi ngủ ông tắt hết đèn. Sáng hôm sau đọc báo thấy tin một vụ tai nạn thảm khốc vừa xảy ra ngay đêm qua, ông bật khóc vì biết chính mình là thủ phạm. Ông làm nghề gì?",
+    "options": [
+      "Người gác hải đăng",
+      "Người lái tàu thủy",
+      "Người trực trạm khí tượng",
+      "Người gác đường ray"
+    ],
+    "answer": 0,
+    "explain": "Ông là người gác ngọn hải đăng! Trước khi đi ngủ ông tắt đèn hải đăng đi khiến tàu thuyền ngoài khơi mất phương hướng đâm thẳng vào đá ngầm!"
+  },
+  {
+    "id": "1434",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trên hầu hết mọi bàn phím máy tính thông dụng, vì sao duy nhất hai phím chữ F và chữ J luôn có một gờ nhựa nhỏ nổi lên sờ thấy rõ bằng đầu ngón tay?",
+    "options": [
+      "Chống trượt ngón tay",
+      "Làm mốc gõ mười ngón",
+      "Phân biệt phím hay dùng",
+      "Dấu hiệu bàn phím chuẩn"
+    ],
+    "answer": 1,
+    "explain": "Hai gờ nổi trên phím F và J là điểm tựa cố định để đặt hai ngón trỏ trái - phải, giúp người gõ 10 ngón định vị toàn bộ bàn phím mà không cần cúi xuống nhìn!"
+  },
+  {
+    "id": "1435",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1977, kính thiên văn vô tuyến ở Mỹ bất ngờ thu được một tín hiệu cực mạnh kéo dài 72 giây từ ngoài vũ trụ sâu khiến nhà thiên văn Jerry Ehman sốc nặng, khoanh đỏ tờ giấy in và viết đúng một chữ lên lề. Chữ đó là gì?",
+    "options": [
+      "Hello!",
+      "Help!",
+      "Alien!",
+      "Wow!"
+    ],
+    "answer": 3,
+    "explain": "Tín hiệu nổi tiếng mang tên 'Tín hiệu Wow!' (Wow! signal) — đến tận ngày nay nguồn gốc chính xác của nó vẫn là một trong những bí ẩn thú vị nhất vũ trụ!"
+  },
+  {
+    "id": "1436",
+    "level": "medium",
+    "topic": "Chơi chữ xoắn não",
+    "q": "Chữ tiếng Việt nào chỉ gồm đúng 2 chữ cái: để nguyên là cây cổ thụ đầu làng, thêm sắc thành thứ rất cứng, thêm huyền thành bước lấy sức chạy, thêm ngã thành chuyện quá khứ rồi?",
+    "options": [
+      "Chữ Đa",
+      "Chữ Ba",
+      "Chữ Na",
+      "Chữ Ta"
+    ],
+    "answer": 0,
+    "explain": "Cây ĐA -> hòn ĐÁ -> lấy ĐÀ -> chuyện ĐÃ qua! Quá chuẩn chỉnh!"
+  },
+  {
+    "id": "1437",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Tại quốc gia châu Âu nào mà theo luật pháp, việc tù nhân cố gắng VƯỢT NGỤC (nếu không phá hoại tài sản hay làm bị thương ai) hoàn toàn KHÔNG bị tăng thêm án phạt vì họ coi khát vọng tự do là bản năng con người?",
+    "options": [
+      "Nước Pháp",
+      "Nước Anh",
+      "Nước Đức",
+      "Nước Ý"
+    ],
+    "answer": 2,
+    "explain": "Luật hình sự Đức từ cuối thế kỷ 19 quy định bản thân hành vi trốn tù không bị coi là tội mới (chỉ bị bắt về thụ án nốt phần cũ, tất nhiên nếu đập phá hay đánh cai ngục thì vẫn bị xử thêm tội đó)!"
+  },
+  {
+    "id": "1438",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Tại ngôi nhà bảo tàng của đại văn hào Ernest Hemingway ở bang Florida (Mỹ), hàng chục chú mèo là hậu duệ của mèo cưng ông từng nuôi đều nổi tiếng với đặc điểm ngoại hình dị biệt nào?",
+    "options": [
+      "Đều không có đuôi",
+      "Đều có sáu ngón chân",
+      "Đều có hai màu mắt",
+      "Đều có đôi tai cụp"
+    ],
+    "answer": 1,
+    "explain": "Chú mèo đầu tiên tên Snow White do một thuyền trưởng tặng Hemingway mang gen đột biến 6 ngón chân, và di truyền lại cho hàng chục thế hệ con cháu sống tại bảo tàng đến tận hôm nay!"
+  },
+  {
+    "id": "1439",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một người đàn ông bước vào tiệm đồ kim khí hỏi mua hàng. Chủ quán báo giá: '1 cái giá 5 nghìn, 12 cái giá 10 nghìn, 144 cái giá 15 nghìn'. Hỏi ông khách đang mua món đồ gì?",
+    "options": [
+      "Đinh ốc vít",
+      "Chìa khóa dự phòng",
+      "Bóng đèn nhỏ",
+      "Biển số nhà"
+    ],
+    "answer": 3,
+    "explain": "Ông mua chữ số bằng kim loại để gắn số nhà (5 nghìn mỗi chữ số): số '1' có 1 chữ số = 5k, số '12' có 2 chữ số = 10k, số '144' có 3 chữ số = 15k!"
+  },
+  {
+    "id": "1440",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1998, hãng Pixar từng suýt mất sạch toàn bộ dữ liệu phim 'Toy Story 2' vì một nhân viên lỡ gõ nhầm lệnh xóa sạch máy chủ, còn bản sao lưu công ty lại bị lỗi. Cuối cùng bộ phim tỷ đô được cứu sống nhờ ai?",
+    "options": [
+      "Một nhân viên nghỉ sinh ở nhà",
+      "Một tin tặc mũ trắng trả lại",
+      "Một hãng đĩa gửi lại bản nháp",
+      "Một thực tập sinh lưu vào USB"
+    ],
+    "answer": 0,
+    "explain": "Nữ giám đốc kỹ thuật Galyn Susman lúc đó đang nghỉ sinh con ở nhà nên có một máy trạm đồng bộ bản sao làm việc từ xa — cả hãng lập tức phóng xe tới nhà chị bưng nguyên cái máy về cứu phim!"
+  },
+  {
+    "id": "1441",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài chim nào thông minh và 'thù dai' đến mức nếu bạn từng chọc phá nó, nó không chỉ nhớ mặt bạn nhiều năm mà còn biết... mách lại cho cả đàn và thế hệ con cháu cùng ghét bạn?",
+    "options": [
+      "Chim bồ câu",
+      "Chim quạ",
+      "Chim hải âu",
+      "Chim sẻ nhà"
+    ],
+    "answer": 1,
+    "explain": "Thí nghiệm tại ĐH Washington chứng minh quạ nhớ mặt người đeo mặt nạ từng bắt nó suốt nhiều năm, và còn báo động dạy cả con non chưa từng gặp mặt cùng lao xuống tấn công chiếc mặt nạ đó!"
+  },
+  {
+    "id": "1442",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Sau vài tháng sinh sống trên Trạm Vũ trụ Quốc tế (ISS), hầu hết các phi hành gia đều bất ngờ CAO THÊM khoảng 3 đến 5 cm so với lúc ở Trái Đất. Nguyên nhân trực tiếp là gì?",
+    "options": [
+      "Xương chân mọc dài thêm",
+      "Khớp gối tự giãn rộng ra",
+      "Đĩa đệm cột sống giãn ra",
+      "Chế độ ăn giàu canxi đặc biệt"
+    ],
+    "answer": 2,
+    "explain": "Không còn trọng lực Trái Đất đè nén xuống mỗi ngày nên các đĩa đệm giữa các đốt sống được thả lỏng giãn nở ra — nhưng vừa về lại Trái Đất vài tuần là họ lại lùn về đúng chiều cao cũ!"
+  },
+  {
+    "id": "1443",
+    "level": "medium",
+    "topic": "Chơi chữ xoắn não",
+    "q": "Đố chơi chữ song ngữ siêu lầy: trong 26 chữ cái của bảng chữ cái tiếng Anh, chữ cái nào được mệnh danh là chứa... nhiều nước nhất thế giới?",
+    "options": [
+      "Chữ W",
+      "Chữ O",
+      "Chữ C",
+      "Chữ S"
+    ],
+    "answer": 2,
+    "explain": "Chữ C trong tiếng Anh phát âm giống hệt từ 'Sea' (biển cả) — chứa cả đại dương nước luôn!"
+  },
+  {
+    "id": "1444",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Vào năm 1895, toàn bộ bang Ohio (Mỹ) rộng lớn mới chỉ có vỏn vẹn ĐÚNG 2 chiếc ô tô lưu hành trên đường, nhưng một sự cố cực kỳ 'tấu hài' vẫn xảy ra giữa hai chiếc xe này. Đó là chuyện gì?",
+    "options": [
+      "Đâm thẳng vào nhau",
+      "Hết xăng cùng một chỗ",
+      "Bị cảnh sát phạt cùng lúc",
+      "Cùng rơi xuống một cái hố"
+    ],
+    "answer": 0,
+    "explain": "Cả bang rộng mênh mông có mỗi 2 cái ô tô mà hai ông tài xế vẫn căn chuẩn đến mức đâm thẳng vào nhau — đúng là định mệnh không lối thoát!"
+  },
+  {
+    "id": "1445",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Món kẹo bông gòn (Cotton Candy) ngọt lịm dễ gây sâu răng mà trẻ con khắp thế giới mê mẩn lại được đồng phát minh vào năm 1897 bởi một người làm nghề cực kỳ 'tréo ngoe'. Ông làm nghề gì?",
+    "options": [
+      "Thợ dệt vải",
+      "Bác sĩ nhi khoa",
+      "Thợ làm bánh",
+      "Nha sĩ"
+    ],
+    "answer": 3,
+    "explain": "Nha sĩ William Morrison là người đồng sáng chế máy quay kẹo bông gòn — đúng chuẩn chiến lược kinh doanh tự tạo nguồn khách hàng cho phòng khám răng của mình!"
+  },
+  {
+    "id": "1446",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Trong một căn phòng trống khóa trái cửa từ bên trong, người ta thấy một người đàn ông treo cổ giữa trần nhà, dưới chân hoàn toàn không có bàn ghế gì ngoài một vũng nước lớn. Hắn đã đứng lên thứ gì?",
+    "options": [
+      "Một tảng nước đá",
+      "Một chiếc thang gấp",
+      "Một đống sách cũ",
+      "Một thùng nước đầy"
+    ],
+    "answer": 0,
+    "explain": "Hắn đứng lên một tảng nước đá lớn — sau khi đá tan chảy hết thì chỉ còn trơ lại mỗi vũng nước dưới sàn!"
+  },
+  {
+    "id": "1447",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Hệ thống ký hiệu ra dấu bằng tay của trọng tài trong môn Bóng chày chuyên nghiệp (sau lan sang nhiều môn thể thao khác) ra đời cuối thế kỷ 19 nhằm hỗ trợ cho một cầu thủ nổi tiếng có đặc điểm nào?",
+    "options": [
+      "Cầu thủ bị cận nặng",
+      "Cầu thủ bị điếc hoàn toàn",
+      "Cầu thủ không biết tiếng Anh",
+      "Cầu thủ bị mất giọng nói"
+    ],
+    "answer": 1,
+    "explain": "Cầu thủ William 'Dummy' Hoy bị điếc hoàn toàn từ nhỏ; để ông nhìn thấy phán quyết của trọng tài từ xa, trọng tài bắt đầu giơ tay ra hiệu và biến thành chuẩn mực toàn cầu luôn!"
+  },
+  {
+    "id": "1448",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Kỹ sư của hãng Kodak đã phát minh ra chiếc máy ảnh kỹ thuật số đầu tiên trên thế giới từ tận năm 1975, nhưng ban lãnh đạo Kodak lại cất nó vào kho không chịu bán ra thị trường vì lý do nào?",
+    "options": [
+      "Sợ mất mảng bán phim cuộn",
+      "Chưa có máy tính xem ảnh",
+      "Giá sản xuất quá đắt đỏ",
+      "Không đăng ký được bản quyền"
+    ],
+    "answer": 0,
+    "explain": "Kodak lúc đó đang độc quyền hái ra tiền từ việc bán phim cuộn và giấy rửa ảnh nên sợ máy ảnh không dùng phim sẽ 'tự giết' mảng kinh doanh béo bở của mình — để rồi sau này bị chính thời đại số bỏ lại!"
+  },
+  {
+    "id": "1449",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1799, khi mẫu vật con thú mỏ vịt đầu tiên từ Úc được gửi về Anh, các nhà khoa học hàng đầu nước Anh ban đầu không tin nó có thật nên đã làm hành động cực hài nào?",
+    "options": [
+      "Đem ngâm nước xem có bơi",
+      "Gửi trả lại ngay sang Úc",
+      "Lấy kéo rạch tìm vết khâu",
+      "Chụp X-quang tìm xương giả"
+    ],
+    "answer": 2,
+    "explain": "Nhìn con vật vừa có mỏ vịt, chân màng vịt, lại có thân lông hải ly đẻ trứng, các giáo sư Anh tưởng bị lừa nên lấy kéo rạch ngay chỗ nối mỏ để tìm... đường chỉ khâu giả!"
+  },
+  {
+    "id": "1450",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trong Thế chiến II, tàu chiến Hà Lan HNLMS Abraham Crijnssen đã thoát khỏi sự truy lùng gắt gao của máy bay và tàu chiến Nhật suốt 8 ngày bằng màn ngụy trang 'đi vào lòng đất' nào?",
+    "options": [
+      "Sơn toàn bộ thân tàu màu xanh biển",
+      "Phủ kín cành cây giả làm hòn đảo",
+      "Treo cờ giả làm tàu đánh cá gỗ",
+      "Chạy ngược chiều bám sát tàu địch"
+    ],
+    "answer": 1,
+    "explain": "Thủy thủ đoàn cắt cành cây rừng phủ kín toàn bộ thân tàu, ban ngày neo im thin thít giả làm một hòn đảo nhiệt đới giữa biển, ban đêm mới lén chạy tiếp và thoát sang Úc an toàn 100%!"
+  },
+    {
+    "id": "1451",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Giữa bật lửa (hộp quẹt) và que diêm ma sát dùng quẹt lên vỏ hộp, món đồ nào thực tế được con người phát minh ra TRƯỚC?",
+    "options": [
+      "Chiếc bật lửa",
+      "Que diêm ma sát",
+      "Ra đời cùng năm",
+      "Chưa rõ thứ tự"
+    ],
+    "answer": 0,
+    "explain": "Nghe ngược đời nhưng chuẩn 100%: chiếc bật lửa đầu tiên ra đời năm 1823 tại Đức, sớm hơn que diêm ma sát (1826) hẳn 3 năm!"
+  },
+  {
+    "id": "1452",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dễ làm phòng chat suy nghĩ đi xa: 'Thân dài ngoằng, đầu tròn bông mềm / Đút vào lỗ nhỏ ngoáy tới ngoáy lui / Càng ngoáy càng phê, rút ra vàng khè'. Là thứ gì?",
+    "options": [
+      "Cây tăm bông",
+      "Cây cọ vẽ tranh",
+      "Cây chổi quét bụi",
+      "Cây bút lông mềm"
+    ],
+    "answer": 0,
+    "explain": "Cây tăm bông ngoáy tai chứ còn cái gì nữa — đầu óc trong sáng lên nha cả nhà!"
+  },
+  {
+    "id": "1453",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Thứ gì trên đời mà bạn càng hào phóng chia sẻ cho nhiều người biết thì bạn lại càng... mất sạch không còn giữ được nữa?",
+    "options": [
+      "Niềm vui",
+      "Bí mật",
+      "Kinh nghiệm",
+      "Nụ cười"
+    ],
+    "answer": 1,
+    "explain": "Bí mật đấy! Kể cho cả xóm biết xong là hết thành bí mật luôn!"
+  },
+  {
+    "id": "1454",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trong tất cả các loài động vật có vú sống trên cạn, loài vật khổng lồ nào dưới đây là loài DUY NHẤT hoàn toàn không thể bật nhảy rời cả 4 chân khỏi mặt đất?",
+    "options": [
+      "Con tê giác",
+      "Con hà mã",
+      "Con voi",
+      "Con gấu trắng"
+    ],
+    "answer": 2,
+    "explain": "Con voi quá nặng và cấu tạo xương chân thẳng đứng như cột chống nên không thể bật nhảy cả 4 chân lên không trung được!"
+  },
+  {
+    "id": "1455",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Loại 'quả' nào không bao giờ mọc trên cây, không bán ngoài chợ nhưng hễ ai làm chuyện xấu là lúc nào cũng nơm nớp sợ nhận phải?",
+    "options": [
+      "Quả cảm",
+      "Quả quyết",
+      "Quả tang",
+      "Quả báo"
+    ],
+    "answer": 3,
+    "explain": "Quả báo nhãn tiền đấy — sống tử tế cho đỡ phải ăn quả này nha!"
+  },
+  {
+    "id": "1456",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Để chống chọi với những cơn bão cát mù mịt giữa sa mạc, ngoài hàng lông mi siêu dày, đôi mắt của loài lạc đà còn có tới mấy lớp mí mắt?",
+    "options": [
+      "3 lớp mí mắt",
+      "2 lớp mí mắt",
+      "4 lớp mí mắt",
+      "1 lớp mí mắt"
+    ],
+    "answer": 0,
+    "explain": "Lạc đà có tới 3 mí mắt mỗi bên, trong đó lớp mí thứ ba mỏng trong suốt gạt ngang như cần gạt nước ô tô giúp nó vừa chắn cát vừa nhìn thấy đường!"
+  },
+  {
+    "id": "1457",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Thứ gì mà con người chúng ta có thể dễ dàng 'BẮT' được nó ngoài đường, nhưng lại vĩnh viễn không thể cầm lên NÉM đi được?",
+    "options": [
+      "Con bướm",
+      "Cơn cảm lạnh",
+      "Quả bóng bay",
+      "Hạt mưa rơi"
+    ],
+    "answer": 1,
+    "explain": "Bắt (nhiễm) bệnh cảm lạnh thì dễ ợt, chứ đố ai cầm nó lên ném đi được!"
+  },
+  {
+    "id": "1458",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Chiếc lưỡi của loài cá voi xanh khổng lồ nặng tương đương với trọng lượng của cả một con vật nào dưới đây?",
+    "options": [
+      "Một con bò mộng",
+      "Một con gấu nâu",
+      "Một con voi trưởng thành",
+      "Một con ngựa đua"
+    ],
+    "answer": 2,
+    "explain": "Riêng chiếc lưỡi của cá voi xanh đã nặng tới khoảng 2,7 đến 4 tấn — ngang ngửa nguyên một con voi trưởng thành luôn!"
+  },
+  {
+    "id": "1459",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố mẹo dễ gây hiểu nhầm: 'Hai chân dang rộng ra hai bên / Kẹp vào ở giữa, bấm nhẹ một phát là đứt làm đôi'. Là đồ vật nào trong nhà?",
+    "options": [
+      "Cái kìm cắt",
+      "Cái bấm móng",
+      "Cái kẹp giấy",
+      "Cái kéo cắt"
+    ],
+    "answer": 3,
+    "explain": "Cái kéo mở hai lưỡi ra kẹp giấy vào giữa cắt phát đứt đôi ngọt lịm!"
+  },
+  {
+    "id": "1460",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Do chiếc đuôi quá to cứng làm điểm tựa và cấu tạo đôi chân sau đặc thù, loài chuột túi Kangaroo hoàn toàn KHÔNG THỂ thực hiện hành động nào?",
+    "options": [
+      "Đi lùi về sau",
+      "Bơi dưới nước",
+      "Ngồi bệt xuống đất",
+      "Quay đầu ra sau"
+    ],
+    "answer": 0,
+    "explain": "Kangaroo không thể đi lùi được — đó cũng là lý do nước Úc chọn nó in lên quốc huy với ý nghĩa đất nước chỉ luôn tiến về phía trước!"
+  },
+  {
+    "id": "1461",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Thứ quen thuộc nào trong lớp học có tính chất cực kỳ ngược đời: lúc sạch sẽ thì nó màu ĐEN, còn lúc bẩn lem luốc thì nó lại chuyển sang màu TRẮNG?",
+    "options": [
+      "Cục phấn viết",
+      "Tấm bảng đen",
+      "Chiếc khăn lau",
+      "Quyển vở viết"
+    ],
+    "answer": 1,
+    "explain": "Tấm bảng đen đấy! Lau sạch bóng thì đen kịt, viết đầy phấn lên thì trắng xóa!"
+  },
+  {
+    "id": "1462",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Để dễ dàng quan sát kẻ săn mồi từ mọi phía mà không cần xoay đầu, loài dê và loài cừu sở hữu con ngươi (đồng tử) mắt có hình dạng kỳ lạ nào?",
+    "options": [
+      "Hình tam giác đều",
+      "Hình dấu cộng nhỏ",
+      "Hình chữ nhật ngang",
+      "Hình ngôi sao năm cánh"
+    ],
+    "answer": 2,
+    "explain": "Đồng tử mắt dê có hình chữ nhật nằm ngang cực dị, giúp nó có góc nhìn bao quát gần 360 độ ngay cả khi đang cúi đầu gặm cỏ!"
+  },
+  {
+    "id": "1463",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một chú chó chạy thẳng vào sâu trong một khu rừng rậm hình tròn. Đố bạn chú chó đó có thể chạy được tối đa bao xa vào trong rừng?",
+    "options": [
+      "Tới đúng giữa rừng",
+      "Tới hết bìa rừng kia",
+      "Tới khi gặp con suối",
+      "Tới khi hết sức chạy"
+    ],
+    "answer": 0,
+    "explain": "Chỉ chạy được tới đúng giữa rừng thôi — vì bước qua điểm chính giữa là chú chó bắt đầu chạy RA khỏi rừng rồi!"
+  },
+  {
+    "id": "1464",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Danh hiệu 'thánh ngủ nướng' của thế giới động vật thuộc về loài thú nào, khi nó dành tới 18 đến 22 tiếng mỗi ngày chỉ để ôm cành cây ngủ?",
+    "options": [
+      "Gấu trúc lớn",
+      "Gấu túi Koala",
+      "Mèo rừng hoang",
+      "Sóc bay nhỏ"
+    ],
+    "answer": 1,
+    "explain": "Lá khuynh diệp quá ít dinh dưỡng và khó tiêu nên Koala phải ngủ gần cả ngày để tiết kiệm năng lượng!"
+  },
+  {
+    "id": "1465",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Loại 'nước' nào trên đời không dùng để uống, không dùng để tắm rửa nhưng lại được người ta suy nghĩ nát óc chỉ để... ĐI?",
+    "options": [
+      "Nước ngọt",
+      "Nước mắm",
+      "Nước cờ",
+      "Nước mắt"
+    ],
+    "answer": 2,
+    "explain": "Nước cờ trong cờ vua, cờ tướng đấy — đi nhầm một nước là toang cả ván!"
+  },
+  {
+    "id": "1466",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Nhiều người hay đùa 'trí nhớ cá vàng 3 giây', nhưng thực tế khoa học đã chứng minh cá vàng có thể ghi nhớ thông tin và thói quen trong bao lâu?",
+    "options": [
+      "Đúng 3 giây",
+      "Khoảng 1 phút",
+      "Khoảng 1 ngày",
+      "Nhiều tháng liền"
+    ],
+    "answer": 3,
+    "explain": "Oan cho cá vàng quá! Thực nghiệm cho thấy cá vàng nhớ được cách tìm đường trong mê cung và giờ cho ăn suốt nhiều tháng liền!"
+  },
+  {
+    "id": "1467",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố dễ gây hiểu lầm: 'Mình tròn trĩnh, có lỗ ngay chính giữa / Cầm lên ngón tay xỏ qua ngoáy vài vòng rồi đưa vào miệng cắn ngọt lịm'. Là món gì?",
+    "options": [
+      "Bánh vòng Donut",
+      "Bánh bao nhân thịt",
+      "Bánh mì kẹp bơ",
+      "Bánh rán vừng tròn"
+    ],
+    "answer": 0,
+    "explain": "Bánh Donut có lỗ tròn ở giữa chứ còn cái gì nữa!"
+  },
+  {
+    "id": "1468",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Thứ gì trên đời có miệng nhưng không bao giờ nói, có đầu nhưng không bao giờ nghĩ, có giường (lòng) nhưng không bao giờ ngủ và luôn chảy không ngừng?",
+    "options": [
+      "Con đường",
+      "Con sông",
+      "Ngọn núi",
+      "Cơn gió"
+    ],
+    "answer": 1,
+    "explain": "Con sông có cửa sông (miệng), đầu nguồn, lòng sông và dòng chảy ngày đêm!"
+  },
+  {
+    "id": "1469",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Để vừa bền dai không rách khi lỡ bỏ quên trong máy giặt vừa khó làm giả, tờ tiền giấy Đô la Mỹ (USD) thực chất KHÔNG làm từ gỗ mà được dệt từ chất liệu nào?",
+    "options": [
+      "Nhựa tổng hợp",
+      "Sợi tơ tằm",
+      "Sợi bông và lanh",
+      "Sợi tre nghiền"
+    ],
+    "answer": 2,
+    "explain": "Tiền USD được làm từ 75% sợi bông (cotton) và 25% vải lanh (linen) — nên về bản chất nó là một mảnh vải bền chắc!"
+  },
+  {
+    "id": "1470",
+    "level": "easy",
+    "topic": "Nhanh Như Chớp",
+    "q": "Thứ gì có tính cách cực kỳ trái khoáy: bạn càng cho nó ĂN thì nó càng lớn mạnh khỏe khoắn, nhưng hễ cho nó UỐNG NƯỚC là nó lập tức tắt thở chết ngay?",
+    "options": [
+      "Ngọn lửa",
+      "Cây xương rồng",
+      "Con cá khô",
+      "Cục nam châm"
+    ],
+    "answer": 0,
+    "explain": "Ngọn lửa càng thêm củi càng bùng to, còn tạt nước vào là tắt ngóm ngay lập tức!"
+  },
+  {
+    "id": "1471",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài cá cảnh cực kỳ nổi tiếng nào có khả năng tự chuyển đổi giới tính từ đực sang cái khi con cái đầu đàn trong bầy qua đời?",
+    "options": [
+      "Cá vàng ba đuôi",
+      "Cá hề đại dương",
+      "Cá bảy màu nhỏ",
+      "Cá rồng ngân long"
+    ],
+    "answer": 1,
+    "explain": "Cá hề (loài cá trong phim Đi tìm Nemo) khi mới sinh đều là cá đực; khi con cái lớn nhất chết đi, con đực mạnh nhất sẽ tự chuyển thành con cái để duy trì đàn!"
+  },
+  {
+    "id": "1472",
+    "level": "easy",
+    "topic": "Chơi chữ lầy lội",
+    "q": "Loại 'hoa' nào không mọc trên cành cây, không có rễ, không có mùi thơm nhưng cứ đúng đêm Giao thừa là hàng triệu người ngửa cổ lên trời ngắm?",
+    "options": [
+      "Hoa đăng",
+      "Hoa tiêu",
+      "Pháo hoa",
+      "Hoa tay"
+    ],
+    "answer": 2,
+    "explain": "Pháo hoa rực rỡ trên bầu trời đêm Giao thừa đấy!"
+  },
+  {
+    "id": "1473",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài chuột Kangaroo sống ở vùng sa mạc Bắc Mỹ có khả năng sinh tồn cực dị: nó có thể sống khỏe mạnh suốt cả cuộc đời mà KHÔNG CẦN làm việc gì?",
+    "options": [
+      "Không cần ngủ",
+      "Không cần thở",
+      "Không cần ăn",
+      "Không cần uống nước"
+    ],
+    "answer": 3,
+    "explain": "Chuột Kangaroo lấy toàn bộ lượng nước cần thiết từ quá trình chuyển hóa các hạt khô nó ăn và có thận siêu cô đặc nên cả đời không cần uống một giọt nước nào!"
+  },
+  {
+    "id": "1474",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một nhà thám hiểm đi bộ 10 km về phía Nam, rẽ đi 10 km về phía Đông, rồi đi 10 km về phía Bắc thì bất ngờ quay về ĐÚNG điểm xuất phát ban đầu. Điểm xuất phát đó ở đâu?",
+    "options": [
+      "Bắc Cực",
+      "Nam Cực",
+      "Đường Xích đạo",
+      "Đỉnh Everest"
+    ],
+    "answer": 0,
+    "explain": "Từ đúng điểm Bắc Cực, đi hướng nào cũng là Nam -> đi ngang Đông theo vòng vĩ tuyến -> đi ngược lên Bắc 10 km là chạm lại đúng Bắc Cực!"
+  },
+  {
+    "id": "1475",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài chim én lớn (Common Swift) giữ kỷ lục bay không biết mệt đáng kinh ngạc: nó có thể bay liên tục trên không trung (vừa bay vừa ngủ) mà không hạ cánh suốt bao lâu?",
+    "options": [
+      "Khoảng 3 ngày",
+      "Khoảng 10 tháng",
+      "Khoảng 2 tuần",
+      "Khoảng 1 tháng"
+    ],
+    "answer": 1,
+    "explain": "Thiết bị gắn trên chim chứng minh chúng bay liền tù tì suốt 10 tháng không chạm đất, chỉ hạ cánh duy nhất lúc làm tổ đẻ trứng!"
+  },
+  {
+    "id": "1476",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Thứ gì rõ ràng bạn bỏ tiền ra mua về chỉ để phục vụ chuyện ĂN UỐNG hằng ngày, nhưng suốt đời bạn lại KHÔNG BAO GIỜ ăn nó?",
+    "options": [
+      "Hạt tiêu đen",
+      "Lá chuối gói",
+      "Bát đĩa thìa đũa",
+      "Vỏ quả dừa"
+    ],
+    "answer": 2,
+    "explain": "Bát đĩa thìa đũa mua về chỉ để ăn cơm chứ có ai nhai bát nuốt đũa bao giờ đâu!"
+  },
+  {
+    "id": "1477",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Khi bạn hắt xì hơi thật mạnh, luồng không khí kèm giọt bắn phóng ra từ mũi và miệng có thể đạt vận tốc khủng khiếp lên tới khoảng bao nhiêu?",
+    "options": [
+      "Khoảng 15 km/h",
+      "Khoảng 40 km/h",
+      "Khoảng 160 km/h",
+      "Khoảng 500 km/h"
+    ],
+    "answer": 2,
+    "explain": "Một cú hắt xì cực mạnh có thể đẩy giọt bắn lao đi với vận tốc ngang ngửa siêu xe chạy ~160 km/h — nên nhớ che khuỷu tay lại nhé!"
+  },
+  {
+    "id": "1478",
+    "level": "easy",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Loài sóc đất ở vùng hoang mạc châu Phi có chiếc đuôi xù cực kỳ dài và to — giữa trưa nắng gắt, nó tận dụng chiếc đuôi này để làm gì?",
+    "options": [
+      "Đào hố tìm nước",
+      "Quạt mát cho mặt",
+      "Đập đuổi rắn độc",
+      "Làm ô che nắng"
+    ],
+    "answer": 3,
+    "explain": "Sóc đất dựng ngược chiếc đuôi xù lên che thẳng trên đầu như một chiếc ô di động giúp hạ nhiệt độ cơ thể tới vài độ C!"
+  },
+  {
+    "id": "1479",
+    "level": "easy",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một cây cầu gỗ nhỏ yếu chỉ chịu được tối đa sức nặng của ĐÚNG 1 người. Hai người cùng đi tới hai đầu cầu cùng lúc, cuối cùng cả hai đều sang bờ bên kia an toàn. Họ đã làm thế nào?",
+    "options": [
+      "Đi từng người một",
+      "Chạy thật nhanh qua",
+      "Cõng nhau đi qua",
+      "Bò sát xuống mặt cầu"
+    ],
+    "answer": 0,
+    "explain": "Có ai bắt hai ông phải bước lên cầu cùng một lúc đâu — ông này đi qua xong rồi tới lượt ông kia đi thôi!"
+  },
+  {
+    "id": "1480",
+    "level": "easy",
+    "topic": "Tưởng bậy mà thanh",
+    "q": "Câu đố mẹo ngắn gọn: 'Càng kéo lại càng ngắn đi, càng hút càng thấy phê pha, người lớn hay kẹp giữa hai ngón tay'. Là thứ gì?",
+    "options": [
+      "Ống hút trà sữa",
+      "Điếu thuốc lá",
+      "Cây kẹo mút",
+      "Que kem đá"
+    ],
+    "answer": 1,
+    "explain": "Điếu thuốc lá càng kéo (hút) càng cháy ngắn dần lại (nhưng nhớ là không tốt cho sức khỏe đâu nha)!"
+  },
+  {
+    "id": "1481",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trong hầu hết ảnh quảng cáo đồng hồ đeo tay của các hãng lớn, kim giờ và kim phút gần như LUÔN được chỉnh cố định ở mốc 10 giờ 10 phút. Lý do chính đằng sau quy ước ngầm này là gì?",
+    "options": [
+      "Giờ phát minh ra đồng hồ",
+      "Tạo hình mặt cười, rõ logo",
+      "Giúp tiết kiệm pin đồng hồ",
+      "Quy định của hiệp hội Thụy Sĩ"
+    ],
+    "answer": 1,
+    "explain": "Vị trí 10:10 tạo hình chữ V mở giống khuôn mặt đang mỉm cười thân thiện, cân đối hoàn hảo và đóng khung gọn gàng không che mất tên thương hiệu nằm dưới số 12!"
+  },
+  {
+    "id": "1482",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Quốc gia nào trên thế giới mới thực sự giữ kỷ lục sở hữu NHIỀU KIM TỰ THÁP cổ đại nhất hành tinh (với hơn 200 kim tự tháp, bỏ xa cả Ai Cập)?",
+    "options": [
+      "Mexico",
+      "Peru",
+      "Sudan",
+      "Iraq"
+    ],
+    "answer": 2,
+    "explain": "Sudan (vương quốc Kush cổ đại, láng giềng phía Nam của Ai Cập) có hơn 200 kim tự tháp đá dốc đứng — nhiều gần gấp đôi Ai Cập!"
+  },
+  {
+    "id": "1483",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một người đàn ông sống ở tầng 20 của một tòa chung cư cao tầng. Hôm nọ ông mở cửa sổ và nhảy thẳng ra ngoài nhưng hoàn toàn không hề hấn hay xây xát gì. Tại sao?",
+    "options": [
+      "Ông nhảy vào trong phòng",
+      "Ông rơi trúng xe chở rơm",
+      "Ông đeo sẵn dù lượn sau lưng",
+      "Tòa nhà đó chỉ có tầng trệt"
+    ],
+    "answer": 0,
+    "explain": "Đề bảo ông mở cửa sổ nhảy ra, nhưng ông đứng ở ngoài ban công/bệ cửa nhảy VÀO TRONG PHÒNG chứ không nhảy xuống đất!"
+  },
+  {
+    "id": "1484",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trước khi trở thành món đồ chơi bóp nổ 'tách tách' giảm stress toàn cầu, màng xốp hơi (Bubble Wrap) khi mới sáng chế năm 1957 ban đầu được thiết kế để bán làm gì?",
+    "options": [
+      "Áo phao cứu hộ",
+      "Đệm lót giày chạy",
+      "Tấm cách âm phòng thu",
+      "Giấy dán tường 3D"
+    ],
+    "answer": 3,
+    "explain": "Hai kỹ sư Mỹ ép hai tấm rèm tắm nhựa lại định làm giấy dán tường 3D thời thượng nhưng ế chỏng chơ, sau chuyển sang bọc hàng dễ vỡ rồi thành huyền thoại!"
+  },
+  {
+    "id": "1485",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Trong tiếng Nhật có một từ rất nổi tiếng là 'Tsundoku' dùng để mô tả thói quen siêu quen thuộc của vô số người trẻ ngày nay. Đó là thói quen gì?",
+    "options": [
+      "Thức khuya lướt điện thoại",
+      "Mua nhiều sách nhưng không đọc",
+      "Ngủ gật trên tàu điện ngầm",
+      "Ăn mì gói vào lúc nửa đêm"
+    ],
+    "answer": 1,
+    "explain": "Tsundoku chỉ hội mê mua sách về chất đầy kệ cho đẹp nhà nhưng chẳng bao giờ mở ra đọc hết!"
+  },
+  {
+    "id": "1486",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một con tàu đang neo đậu yên ở bến cảng. Chiếc thang dây thả dọc mạn tàu xuống mặt nước có 10 bậc, mỗi bậc cách nhau 30 cm, bậc dưới cùng vừa chạm mặt nước. Khi thủy triều dâng lên thêm 60 cm, nước sẽ ngập tới bậc thứ mấy?",
+    "options": [
+      "Ngập tới bậc thứ 3",
+      "Ngập tới bậc thứ 2",
+      "Vẫn chỉ chạm bậc dưới cùng",
+      "Ngập tới bậc thứ 4"
+    ],
+    "answer": 2,
+    "explain": "Bẫy vật lý cực gọn: nước dâng lên thì cả con tàu cũng nổi dâng lên theo, nên chiếc thang dây gắn trên tàu vẫn giữ nguyên vị trí chạm đúng bậc dưới cùng!"
+  },
+  {
+    "id": "1487",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 2000, hai nhà sáng lập Netflix từng gõ cửa đề nghị bán đứt công ty với giá chỉ 50 triệu USD nhưng bị giám đốc của đế chế cho thuê băng đĩa nào cười nhạo đuổi về (để rồi 10 năm sau đế chế đó phá sản)?",
+    "options": [
+      "Blockbuster",
+      "Kodak",
+      "Nokia",
+      "Sears"
+    ],
+    "answer": 0,
+    "explain": "CEO của Blockbuster lúc đó đã cười vào mặt Netflix vì cho rằng mô hình thuê phim trực tuyến quá viển vông — một trong những pha từ chối đắt giá nhất lịch sử kinh doanh!"
+  },
+  {
+    "id": "1488",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Vị Tổng thống Mỹ lừng danh nào trước khi làm chính trị từng là một đô vật khét tiếng, thắng gần 300 trận đấu vật và được ghi danh vào Đại sảnh Danh vọng Đấu vật Quốc gia?",
+    "options": [
+      "George Washington",
+      "Abraham Lincoln",
+      "Theodore Roosevelt",
+      "Andrew Jackson"
+    ],
+    "answer": 1,
+    "explain": "Abraham Lincoln cao tới 1m93, sải tay dài và cực kỳ khỏe — thời trẻ ông gần như bất bại trên sàn đấu vật tự do!"
+  },
+  {
+    "id": "1489",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Một người phụ nữ bắn chồng mình, sau đó dìm anh ta xuống nước suốt 5 phút, rồi cuối cùng treo anh ta lên dây. Ấy vậy mà 10 phút sau cả hai lại vui vẻ tay trong tay đi ăn tối. Cô ấy làm nghề gì?",
+    "options": [
+      "Diễn viên đóng thế",
+      "Ảo thuật gia sân khấu",
+      "Nhiếp ảnh gia chụp phim",
+      "Huấn luyện viên lặn"
+    ],
+    "answer": 2,
+    "explain": "Cô ấy 'bắn' (chụp ảnh) chồng bằng máy ảnh phim, dìm tấm ảnh vào khay nước rửa phim rồi treo lên dây phơi khô!"
+  },
+  {
+    "id": "1490",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 1967, Thủ tướng Úc Harold Holt đã biến mất bí ẩn không bao giờ tìm thấy dấu vết khi đang đi bơi ngoài biển. Sau đó, người dân Úc đã tưởng niệm ông bằng cách đặt tên ông cho công trình cực kỳ 'cà khịa' nào?",
+    "options": [
+      "Một ngọn hải đăng lớn",
+      "Một con tàu cứu hộ biển",
+      "Một bãi biển du lịch",
+      "Một bể bơi công cộng"
+    ],
+    "answer": 3,
+    "explain": "Bể bơi Tưởng niệm Harold Holt (Harold Holt Memorial Swimming Centre) ở Melbourne có thật 100% — đúng là khiếu hài hước của người Úc không đùa được!"
+  },
+  {
+    "id": "1491",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Sản phẩm điện tử ĐẦU TIÊN mà tập đoàn Sony chế tạo khi mới thành lập năm 1945 (nhưng thất bại thảm hại vì làm cơm lúc sống lúc khét) là thiết bị gia dụng nào?",
+    "options": [
+      "Nồi cơm điện",
+      "Máy nướng bánh mì",
+      "Ấm đun nước điện",
+      "Bàn ủi hơi nước"
+    ],
+    "answer": 0,
+    "explain": "Nồi cơm điện bằng thùng gỗ gắn điện cực nhôm của Sony là sản phẩm đầu tay nhưng nấu cơm cực dở nên chưa từng bán ra thị trường!"
+  },
+  {
+    "id": "1492",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Có 3 chiếc công tắc ở tầng 1 điều khiển 3 bóng đèn sợi đốt ở tầng 2 (cửa đóng kín). Bạn chỉ được đi lên tầng 2 ĐÚNG 1 LẦN. Muốn biết chính xác công tắc nào của bóng nào, ngoài việc nhìn đèn sáng, bạn phải kiểm tra thêm yếu tố nào?",
+    "options": [
+      "Nghe tiếng bóng kêu",
+      "Sờ độ nóng bóng đèn",
+      "Đo chiều dài dây điện",
+      "Xem độ sáng màu bóng"
+    ],
+    "answer": 1,
+    "explain": "Bật công tắc 1 suốt 5 phút rồi tắt đi, bật công tắc 2 rồi chạy lên tầng 2: bóng đang sáng là số 2, bóng tắt nhưng sờ còn NÓNG là số 1, bóng tắt và nguội lạnh là số 3!"
+  },
+  {
+    "id": "1493",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Năm 2011, một người phụ nữ ở Thụy Điển bất ngờ tìm lại được chiếc nhẫn cưới bằng vàng mà bà đã đánh mất suốt 16 năm ở một nơi cực kỳ khó tin. Chiếc nhẫn nằm ở đâu?",
+    "options": [
+      "Trong bụng một con cá",
+      "Trong tổ chim trên mái",
+      "Xuyên qua một củ cà rốt",
+      "Dưới đáy một ấm trà cũ"
+    ],
+    "answer": 2,
+    "explain": "Bà làm rơi nhẫn vào phân bón ngoài vườn năm 1995; 16 năm sau khi nhổ cà rốt trong vườn lên thì thấy một củ cà rốt mọc chui tọt qua giữa chiếc nhẫn cưới!"
+  },
+  {
+    "id": "1494",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Chiếc súng phun nước áp suất mạnh 'Super Soaker' làm mưa làm gió tuổi thơ thập niên 90 được phát minh tình cờ bởi một kỹ sư đang làm việc cho cơ quan siêu ngầu nào?",
+    "options": [
+      "Cơ quan NASA",
+      "Hãng xe Ferrari",
+      "Quân đội Mỹ",
+      "Hãng máy bay Boeing"
+    ],
+    "answer": 0,
+    "explain": "Kỹ sư hạt nhân Lonnie Johnson của NASA đang chế tạo máy bơm nhiệt tại nhà thì vô tình làm tia nước bắn mạnh xuyên phòng tắm, thế là ông chế luôn súng nước tỷ đô!"
+  },
+  {
+    "id": "1495",
+    "level": "medium",
+    "topic": "Hỏi Ngu gắt",
+    "q": "Bạn bước vào phòng ngủ thấy trên chiếc giường lớn đang có 2 con chó, 4 con mèo, 1 con hươu cao cổ, 5 con lợn và 3 con vịt. Hỏi ngay lúc này có tổng cộng bao nhiêu cái chân đang chạm xuống SÀN NHÀ?",
+    "options": [
+      "42 cái chân",
+      "46 cái chân",
+      "2 cái chân",
+      "6 cái chân"
+    ],
+    "answer": 3,
+    "explain": "Đừng ngồi cộng chân chó mèo vịt làm gì cho đau đầu — cả lũ đó đang ở TRÊN GIƯỜNG! Chạm xuống sàn nhà chỉ có 4 chân giường cộng với 2 chân của bạn = đúng 6 cái chân!"
+  },
+  {
+    "id": "1496",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Nhà phát minh Thomas Edison từng cố tình lắp một cánh cửa cổng xoay cực kỳ nặng trước nhà khiến khách đến chơi ai cũng phải gồng sức đẩy. Thực chất mỗi lần khách đẩy cổng là đang làm giúp ông việc gì?",
+    "options": [
+      "Sạc điện cho bình ắc quy",
+      "Bơm nước lên bể trên mái",
+      "Nén khí cho lò rèn sắt",
+      "Lên dây cót đồng hồ nhà"
+    ],
+    "answer": 1,
+    "explain": "Edison nối trục cánh cổng với máy bơm nước — mỗi vị khách tới chơi đẩy cổng là vô tình bơm gọn 30 lít nước lên bể chứa trên mái nhà cho ông!"
+  },
+  {
+    "id": "1497",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Tại thành phố Turin (Ý) có một đạo luật bảo vệ động vật cực kỳ gắt: nếu bạn nuôi một con vật cưng mà lười không dắt nó đi dạo ít nhất 3 lần mỗi ngày thì có thể bị phạt tới 500 Euro. Đó là con gì?",
+    "options": [
+      "Con mèo",
+      "Con thỏ",
+      "Con chó",
+      "Con vẹt"
+    ],
+    "answer": 2,
+    "explain": "Thành phố Turin rất thương thú cưng: ai nuôi chó mà nhốt trong nhà không chịu dắt đi dạo đều đặn là ăn vé phạt tới 500 Euro ngay!"
+  },
+  {
+    "id": "1498",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Mùi hương thơm ngọt dịu đặc trưng của những cuốn sách cũ hàng chục năm tuổi mà giới mọt sách cực mê thực chất sinh ra từ đâu?",
+    "options": [
+      "Giấy và mực phân hủy dần",
+      "Nấm mốc vô hại bám bìa",
+      "Tinh dầu gỗ thông tẩm giấy",
+      "Keo dán gáy sách bay hơi"
+    ],
+    "answer": 0,
+    "explain": "Chất lignin và cellulose trong giấy cùng mực in bị phân hủy chậm theo năm tháng giải phóng hàng trăm hợp chất hữu cơ bay hơi tạo mùi vani, hạnh nhân thoang thoảng!"
+  },
+  {
+    "id": "1499",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Cuốn tiểu thuyết tiếng Anh 'Gadsby' (1939) dài hơn 50.000 từ lập kỷ lục không chứa lấy MỘT chữ cái 'E' nào. Tác giả đã dùng mẹo vật lý cực gắt nào trên máy đánh chữ để không bao giờ gõ nhầm?",
+    "options": [
+      "Tháo bỏ hẳn phím chữ E",
+      "Dán băng dính lên phím E",
+      "Cột cố định phím chữ E lại",
+      "Bôi sơn đen che phím chữ E"
+    ],
+    "answer": 2,
+    "explain": "Tác giả Ernest Vincent Wright lấy dây buộc chặt thanh phím chữ E trên máy đánh chữ cơ lại để tay có quen quán tính bấm xuống cũng không gõ ra được!"
+  },
+  {
+    "id": "1500",
+    "level": "medium",
+    "topic": "Tưởng bịa hóa thật",
+    "q": "Ngoài khứu giác siêu nhạy, loài gấu Bắc Cực có thể đánh hơi thấy mùi một con hải cẩu đang nằm trốn dưới lớp băng dày 1 mét từ khoảng cách xa tới bao nhiêu?",
+    "options": [
+      "Khoảng 50 mét",
+      "Khoảng 1,6 cây số",
+      "Khoảng 200 mét",
+      "Khoảng 10 cây số"
+    ],
+    "answer": 1,
+    "explain": "Khứu giác của gấu Bắc Cực đỉnh đến mức phát hiện được hải cẩu xuyên qua lớp băng dày cả mét từ cách xa tới 1,6 km (và ngửi thấy xác cá voi từ cách 30 km)!"
   }
   ]
+
+
+
+
