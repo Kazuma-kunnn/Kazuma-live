@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ai Là Triệu Phú • Dual Screen V3</title>
+  <title>Ai Là Thánh Phán • Dual Screen V5</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
@@ -17,6 +17,11 @@
       --red: #dc2626;
       --text: #f8fafc;
       --muted: #94a3b8;
+
+      /* Tham số căn khung Live điều khiển trực tiếp từ máy MC */
+      --live-safe-w: 58vw;
+      --live-scale: 1.05;
+      --live-bottom-pad: 8dvh;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -46,11 +51,11 @@
       text-align: center;
     }
     #mode-select h1 { font-size: 1.45rem; color: var(--gold); letter-spacing: 0.8px; }
-    #mode-select p { color: var(--muted); font-size: 0.9rem; max-width: 340px; line-height: 1.45; }
+    #mode-select p { color: var(--muted); font-size: 0.9rem; max-width: 360px; line-height: 1.45; }
 
     .mode-btn {
       width: 100%;
-      max-width: 350px;
+      max-width: 360px;
       padding: 16px 18px;
       border-radius: 14px;
       border: 1.5px solid var(--border);
@@ -66,21 +71,23 @@
     .mode-btn.mc { border-color: var(--gold); }
     .mode-btn small { display: block; margin-top: 4px; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
 
-    /* ================= MÁY CHÍNH (LIVE - DỌC & NGANG LINH HOẠT) ================= */
+    /* ================= MÁY CHÍNH (LIVE - TỐI ƯU TIKTOK NGANG-CẮT-DỌC) ================= */
     #live-view {
       height: 100dvh;
       width: 100%;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      align-items: center;
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 30%, rgba(30, 64, 175, 0.35), transparent 62%),
-        radial-gradient(circle at 50% 50%, #0a1433 0%, #040711 100%);
+        radial-gradient(circle at 50% 35%, rgba(30, 64, 175, 0.38), transparent 58%),
+        radial-gradient(circle at 50% 50%, #0b163a 0%, #040711 100%);
     }
 
-    /* Hào quang ánh đèn trường quay quay chậm */
+    /* Ánh đèn trường quay xoay chậm ở vùng nền ngoài (cắt rìa cũng không mất thông tin) */
     #live-view::before {
       content: "";
       position: absolute;
@@ -88,17 +95,56 @@
       background: conic-gradient(
         from 0deg,
         transparent 0deg 40deg,
-        rgba(56, 189, 248, 0.06) 55deg,
+        rgba(56, 189, 248, 0.065) 55deg,
         transparent 70deg 160deg,
-        rgba(245, 197, 66, 0.06) 175deg,
+        rgba(245, 197, 66, 0.065) 175deg,
         transparent 190deg 300deg,
-        rgba(56, 189, 248, 0.05) 315deg,
+        rgba(56, 189, 248, 0.055) 315deg,
         transparent 330deg 360deg
       );
       animation: rotateRays 28s linear infinite;
       pointer-events: none;
       z-index: 0;
     }
+
+    /* Khung bao an toàn chính giữa */
+    #live-frame {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 500px);
+      height: 100%;
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      transition: width 0.2s ease, padding 0.2s ease;
+    }
+
+    /* Viền đứt căn khung khi bật chế độ căn trên MC */
+    #live-view.show-guide #live-frame {
+      border-left: 2px dashed rgba(245, 197, 66, 0.85);
+      border-right: 2px dashed rgba(245, 197, 66, 0.85);
+      background: rgba(56, 189, 248, 0.05);
+    }
+    #live-guide-tag {
+      display: none;
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(5, 9, 20, 0.88);
+      border: 1px solid var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      z-index: 40;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    #live-view.show-guide #live-guide-tag { display: block; }
 
     #live-lobby, #live-game-stage {
       position: relative;
@@ -112,19 +158,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding: 12dvh 20px 0;
+      justify-content: center;
+      padding: 12px 14px var(--live-bottom-pad);
       text-align: center;
-      gap: 16px;
+      gap: 12px;
     }
 
     .lobby-emblem {
-      width: 136px;
-      height: 136px;
+      width: calc(114px * var(--live-scale));
+      height: calc(114px * var(--live-scale));
+      max-width: 148px;
+      max-height: 148px;
       border-radius: 50%;
       border: 2.5px solid var(--gold);
       background: radial-gradient(circle, #172b66 0%, #0a1330 70%);
-      box-shadow: 0 0 36px rgba(56, 189, 248, 0.28), inset 0 0 24px rgba(245, 197, 66, 0.22);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.3), inset 0 0 24px rgba(245, 197, 66, 0.24);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -135,101 +183,111 @@
     .lobby-emblem::after {
       content: "";
       position: absolute;
-      inset: 8px;
+      inset: 7px;
       border-radius: 50%;
-      border: 1px dashed rgba(245, 197, 66, 0.5);
+      border: 1px dashed rgba(245, 197, 66, 0.55);
     }
     .lobby-emblem span {
-      font-size: 0.7rem;
-      letter-spacing: 2px;
+      font-size: calc(0.64rem * var(--live-scale));
+      letter-spacing: 1.8px;
       color: var(--blue-glow);
-      font-weight: 700;
+      font-weight: 800;
     }
     .lobby-emblem strong {
-      font-size: 1.15rem;
+      font-size: calc(1.02rem * var(--live-scale));
       color: var(--gold);
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       margin-top: 2px;
       line-height: 1.15;
     }
 
     .lobby-title {
-      font-size: clamp(1.35rem, 5vw, 2rem);
+      font-size: calc(clamp(1.25rem, 3.8vw, 1.95rem) * var(--live-scale));
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       background: linear-gradient(180deg, #fff6d1 0%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .lobby-sub {
-      font-size: clamp(0.88rem, 3.2vw, 1.05rem);
-      color: #cbd5e1;
-      background: rgba(15, 24, 51, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      padding: 8px 18px;
+      font-size: calc(clamp(0.84rem, 2.6vw, 1.04rem) * var(--live-scale));
+      color: #e2e8f0;
+      background: rgba(15, 24, 51, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      padding: 7px 16px;
       border-radius: 999px;
-      max-width: 90%;
+      max-width: 96%;
+      font-weight: 600;
     }
 
     .lobby-milestones {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-top: 4px;
     }
     .ms-pill {
-      font-size: 0.76rem;
+      font-size: calc(0.72rem * var(--live-scale));
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(245, 197, 66, 0.12);
-      border: 1px solid rgba(245, 197, 66, 0.45);
+      background: rgba(245, 197, 66, 0.14);
+      border: 1px solid rgba(245, 197, 66, 0.48);
       color: #fde68a;
     }
 
-    /* --- SÂN KHẤU CÂU HỎI (MẶC ĐỊNH DỌC 9:16) --- */
+    /* --- SÂN KHẤU CÂU HỎI --- */
     #live-game-stage {
-      max-width: 500px;
-      margin: 0 auto;
-      padding: 12px 14px 0;
+      padding: 8px 10px var(--live-bottom-pad);
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
     }
 
     .live-safe-zone {
-      height: 70dvh; /* Chừa 30% đáy né khung chat TikTok dọc */
+      width: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      gap: 9px;
+      justify-content: center;
+      gap: 7px;
     }
 
     .live-header-row {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .live-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      background: rgba(15, 24, 51, 0.88);
-      border: 1px solid var(--border);
+      gap: 6px;
+      background: rgba(12, 21, 46, 0.92);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 6px 11px;
     }
-    .live-q-badge { font-size: 0.88rem; font-weight: 700; color: var(--blue-glow); white-space: nowrap; }
-    .live-prize { font-size: 0.92rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
-    .live-timer-pill {
-      min-width: 54px;
-      text-align: center;
-      font-size: 1rem;
+    .live-q-badge {
+      font-size: calc(0.86rem * var(--live-scale));
       font-weight: 800;
-      padding: 4px 10px;
+      color: var(--blue-glow);
+      white-space: nowrap;
+    }
+    .live-prize {
+      font-size: calc(0.92rem * var(--live-scale));
+      font-weight: 900;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .live-timer-pill {
+      min-width: 50px;
+      text-align: center;
+      font-size: calc(0.95rem * var(--live-scale));
+      font-weight: 900;
+      padding: 3px 9px;
       border-radius: 999px;
       background: #1e293b;
       border: 1.5px solid var(--blue-glow);
@@ -237,68 +295,80 @@
     }
     .live-timer-pill.urgent {
       border-color: var(--red);
-      background: rgba(220, 38, 38, 0.3);
-      color: #fca5a5;
-      animation: pulse 0.6s infinite;
+      background: rgba(220, 38, 38, 0.35);
+      color: #fecaca;
+      animation: pulse 0.55s infinite;
     }
 
-    .live-lifelines { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .live-lifelines { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .ll-chip {
       text-align: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 6px 4px;
+      font-size: calc(0.68rem * var(--live-scale));
+      font-weight: 800;
+      padding: 5px 3px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(15, 24, 51, 0.82);
+      background: rgba(15, 24, 51, 0.88);
       color: var(--text);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .ll-chip.used { opacity: 0.24; text-decoration: line-through; }
+    .ll-chip.used { opacity: 0.22; text-decoration: line-through; }
 
     .live-question-box {
-      background: linear-gradient(180deg, rgba(20, 36, 82, 0.95) 0%, rgba(11, 20, 48, 0.96) 100%);
-      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(22, 41, 94, 0.96) 0%, rgba(10, 19, 46, 0.97) 100%);
+      border: 2px solid var(--gold);
       border-radius: 14px;
-      padding: 13px 14px;
-      min-height: 88px;
+      padding: 10px 13px;
+      min-height: 70px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
     }
     .live-topic {
-      font-size: 0.68rem;
+      font-size: calc(0.64rem * var(--live-scale));
       text-transform: uppercase;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       color: var(--gold);
-      margin-bottom: 5px;
-      opacity: 0.92;
+      margin-bottom: 4px;
+      font-weight: 800;
+      opacity: 0.95;
     }
     .live-question-text {
-      font-size: clamp(0.95rem, 3.8vw, 1.12rem);
-      font-weight: 700;
-      line-height: 1.38;
+      font-size: calc(clamp(0.95rem, 3.8vw, 1.16rem) * var(--live-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .live-question-text.audio-only {
+      color: #7dd3fc;
+      letter-spacing: 0.4px;
     }
 
-    .live-options { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .live-options { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .live-options.grid-2x2 { grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+
     .live-opt {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: rgba(15, 24, 51, 0.92);
-      font-size: clamp(0.9rem, 3.5vw, 1.02rem);
-      font-weight: 600;
-      line-height: 1.28;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #3556a8;
+      background: rgba(14, 24, 54, 0.94);
+      font-size: calc(clamp(0.9rem, 3.5vw, 1.05rem) * var(--live-scale));
+      font-weight: 700;
+      line-height: 1.24;
+      color: #f8fafc;
       transition: background 0.2s, border-color 0.2s, opacity 0.25s;
     }
-    .live-opt-key { color: var(--gold); font-weight: 800; min-width: 22px; }
-    .live-opt.eliminated { opacity: 0.14; }
+    .live-opt-key { color: var(--gold); font-weight: 900; min-width: 20px; flex-shrink: 0; }
+    .live-opt.eliminated { opacity: 0.12; }
     .live-opt.locked {
       background: linear-gradient(90deg, #b45309, #d97706);
       border-color: #fde68a;
@@ -317,12 +387,12 @@
     }
 
     .live-banner {
-      background: rgba(11, 18, 38, 0.94);
-      border: 1px solid var(--blue-glow);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.83rem;
-      line-height: 1.35;
+      background: rgba(10, 17, 36, 0.95);
+      border: 1.5px solid var(--blue-glow);
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-size: calc(0.76rem * var(--live-scale));
+      line-height: 1.32;
       color: #e2e8f0;
     }
     .live-banner strong { color: var(--gold); }
@@ -330,82 +400,95 @@
     .poll-bars {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 5px;
+      gap: 6px;
+      margin-top: 4px;
       text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: calc(0.74rem * var(--live-scale));
+      font-weight: 800;
     }
     .poll-item {
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid var(--blue-glow);
-      border-radius: 8px;
-      padding: 5px 4px;
+      border-radius: 7px;
+      padding: 4px 3px;
     }
 
-    /* ================= CHẾ ĐỘ XOAY NGANG (16:9 TV BROADCAST) ================= */
-    @media (orientation: landscape) {
-      #live-lobby {
-        justify-content: center;
-        padding: 12px 24px 10dvh;
-        gap: 10px;
+    /* ===== CÁC CHẾ ĐỘ KHUNG LIVE KHI CẦM DỌC ===== */
+    @media (orientation: portrait) {
+      #live-frame {
+        width: min(100%, 500px);
       }
-      .lobby-emblem {
-        width: 92px;
-        height: 92px;
-      }
-      .lobby-emblem span { font-size: 0.58rem; }
-      .lobby-emblem strong { font-size: 0.86rem; }
-      .lobby-title { font-size: clamp(1.2rem, 3.2vw, 1.8rem); }
-      .lobby-sub { font-size: 0.86rem; padding: 6px 16px; }
-      .ms-pill { font-size: 0.72rem; padding: 4px 10px; }
-
       #live-game-stage {
-        max-width: 960px;
-        padding: 8px 20px 10dvh;
-        justify-content: center;
+        justify-content: flex-start;
+        padding-top: 10px;
       }
-      .live-safe-zone {
-        height: auto;
-        max-height: 88dvh;
-        gap: 8px;
-        justify-content: center;
+      /* Cầm dọc thì luôn xếp 1 cột cho rộng chữ */
+      .live-options.grid-2x2 {
+        grid-template-columns: 1fr;
       }
-      .live-header-row {
+    }
+
+    /* ===== CÁC CHẾ ĐỘ KHUNG LIVE KHI XOAY NGANG (TIKTOK GAMING LIVE) ===== */
+    @media (orientation: landscape) {
+      /* 1. Chế độ Gom Giữa Chống Cắt Rìa (Safe Center) */
+      #live-view.layout-safe #live-frame {
+        width: min(100%, var(--live-safe-w));
+      }
+      #live-view.layout-safe #live-game-stage {
+        padding: 6px 8px var(--live-bottom-pad);
+      }
+      #live-view.layout-safe .lobby-emblem {
+        width: calc(80px * var(--live-scale));
+        height: calc(80px * var(--live-scale));
+      }
+      #live-view.layout-safe #live-lobby { gap: 8px; }
+      #live-view.layout-safe .live-safe-zone { gap: 5px; }
+      #live-view.layout-safe .live-topbar { padding: 5px 10px; }
+      #live-view.layout-safe .ll-chip { padding: 4px 2px; }
+      #live-view.layout-safe .live-question-box { min-height: 56px; padding: 8px 11px; }
+      #live-view.layout-safe .live-question-text {
+        font-size: calc(clamp(0.9rem, 2.15vw, 1.12rem) * var(--live-scale));
+      }
+      #live-view.layout-safe .live-opt {
+        padding: 7px 10px;
+        font-size: calc(clamp(0.84rem, 1.9vw, 1.02rem) * var(--live-scale));
+      }
+
+      /* 2. Chế độ Full Ngang 16:9 Chữ Siêu To */
+      #live-view.layout-wide #live-frame {
+        width: min(96%, 1040px);
+      }
+      #live-view.layout-wide .lobby-emblem {
+        width: calc(88px * var(--live-scale));
+        height: calc(88px * var(--live-scale));
+      }
+      #live-view.layout-wide .live-header-row {
         flex-direction: row;
         align-items: center;
-        gap: 8px;
       }
-      .live-topbar {
-        flex: 1.25;
-        padding: 6px 12px;
+      #live-view.layout-wide .live-topbar { flex: 1.25; }
+      #live-view.layout-wide .live-lifelines { flex: 1; }
+      #live-view.layout-wide .live-question-box { min-height: 66px; padding: 10px 18px; }
+      #live-view.layout-wide .live-question-text {
+        font-size: calc(clamp(1.06rem, 2.5vw, 1.38rem) * var(--live-scale));
       }
-      .live-lifelines {
-        flex: 1;
-        gap: 5px;
+      #live-view.layout-wide .live-opt {
+        padding: 10px 14px;
+        font-size: calc(clamp(0.96rem, 2.15vw, 1.22rem) * var(--live-scale));
       }
-      .ll-chip {
-        font-size: 0.7rem;
-        padding: 7px 4px;
+
+      /* 3. Ép giao diện Dọc 1 cột giữa khung khi xoay ngang */
+      #live-view.layout-portrait #live-frame {
+        width: min(100%, 420px);
       }
-      .live-question-box {
-        min-height: 64px;
-        padding: 10px 18px;
+      #live-view.layout-portrait .live-safe-zone { gap: 4px; }
+      #live-view.layout-portrait .live-question-box { min-height: 52px; padding: 7px 10px; }
+      #live-view.layout-portrait .live-question-text {
+        font-size: calc(clamp(0.84rem, 1.9vw, 1.02rem) * var(--live-scale));
       }
-      .live-question-text {
-        font-size: clamp(0.92rem, 2.2vw, 1.18rem);
-      }
-      .live-options {
-        grid-template-columns: 1fr 1fr; /* Lưới 2x2 chuẩn TV khi xoay ngang */
-        gap: 8px 10px;
-      }
-      .live-opt {
-        padding: 9px 12px;
-        font-size: clamp(0.84rem, 1.9vw, 1rem);
-      }
-      .live-banner {
-        padding: 7px 12px;
-        font-size: 0.78rem;
+      #live-view.layout-portrait .live-opt {
+        padding: 6px 10px;
+        font-size: calc(clamp(0.8rem, 1.75vw, 0.96rem) * var(--live-scale));
       }
     }
 
@@ -448,9 +531,9 @@
 
     /* ================= MÁY PHỤ (BẢNG MC) ================= */
     #mc-view {
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
-      padding: 10px 12px 44px;
+      padding: 10px 12px 48px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -494,7 +577,7 @@
     .status-ok { color: #4ade80; font-weight: 700; }
     .status-err { color: #f87171; font-weight: 700; }
 
-    .audio-row {
+    .audio-row, .slider-row {
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid rgba(42, 69, 138, 0.5);
@@ -503,7 +586,22 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-    .audio-row input[type="range"] { flex: 1; min-width: 90px; accent-color: var(--gold); }
+    .audio-row input[type="range"], .slider-row input[type="range"] {
+      flex: 1;
+      min-width: 90px;
+      accent-color: var(--gold);
+    }
+
+    .slider-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .slider-item label { min-width: 98px; font-weight: 600; }
+    .slider-item span { min-width: 38px; text-align: right; color: var(--gold); font-weight: 700; }
 
     .btn {
       padding: 10px 12px;
@@ -512,7 +610,7 @@
       background: #1e293b;
       color: #fff;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
     .btn:active { transform: scale(0.97); }
@@ -521,7 +619,8 @@
     .btn-gold { background: #b45309; border-color: var(--gold); }
     .btn-green { background: #15803d; border-color: #4ade80; }
     .btn-red { background: #991b1b; border-color: #f87171; }
-    .btn-sm { padding: 7px 9px; font-size: 0.78rem; }
+    .btn-sm { padding: 7px 9px; font-size: 0.77rem; }
+    .btn-xs { padding: 5px 8px; font-size: 0.73rem; border-radius: 8px; }
 
     .mc-secret-box {
       background: rgba(22, 163, 74, 0.14);
@@ -532,19 +631,63 @@
       font-size: 0.87rem;
       line-height: 1.42;
     }
+
+    /* Hộp Cà Khịa đa trạng thái trên máy MC */
     .mc-banter-box {
       background: var(--gold-soft);
-      border: 1px solid var(--gold);
+      border: 1.5px solid var(--gold);
       border-radius: 10px;
       padding: 10px;
       margin-top: 8px;
-      font-size: 0.85rem;
-      line-height: 1.4;
+      font-size: 0.88rem;
+      line-height: 1.44;
       color: #fef3c7;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .mc-banter-box.mood-locked {
+      background: rgba(217, 119, 6, 0.2);
+      border-color: #fbbf24;
+      color: #fef08a;
+    }
+    .mc-banter-box.mood-correct {
+      background: rgba(22, 163, 74, 0.22);
+      border-color: #4ade80;
+      color: #dcfce7;
+    }
+    .mc-banter-box.mood-wrong {
+      background: rgba(220, 38, 38, 0.22);
+      border-color: #f87171;
+      color: #fee2e2;
+    }
+
+    .banter-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .banter-tab {
+      padding: 5px 4px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 9, 20, 0.45);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .banter-tab.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border-color: #fff;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
 
     .mc-opt-btn {
       text-align: left;
@@ -560,6 +703,18 @@
     .mc-opt-btn.is-answer { border-color: #22c55e; }
     .mc-opt-btn.selected { background: #b45309; border-color: #fde68a; }
     .mc-opt-btn.eliminated { opacity: 0.3; text-decoration: line-through; }
+
+    details.mc-collapse summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--blue-glow);
+    }
+    details.mc-collapse summary::-webkit-details-marker { display: none; }
 
     /* Modal kho câu hỏi */
     #json-modal {
@@ -605,6 +760,41 @@
       color: #bae6fd;
     }
 
+    
+    .live-tts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid var(--blue-glow);
+      color: #bae6fd;
+      font-size: calc(0.68rem * var(--live-scale));
+      font-weight: 800;
+      animation: pulse 0.9s infinite;
+    }
+
+    .mc-select {
+      flex: 1;
+      min-width: 120px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #050914;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.06); }
@@ -626,20 +816,20 @@
 
   <!-- 1. MÀN CHỌN VAI TRÒ -->
   <section id="mode-select">
-    <h1>AI LÀ TRIỆU PHÚ • 2 MÀN HÌNH V3</h1>
-    <p>Hỗ trợ xoay dọc 9:16 &amp; xoay ngang 16:9 linh hoạt. Chọn vai trò cho từng máy:</p>
+    <h1>AI LÀ THÁNH PHÁN • 2 MÀN HÌNH V5</h1>
+    <p>Tích hợp Bot tự đọc câu hỏi (tự hạ nhạc nền), chống cắt rìa xem dọc &amp; 144 câu cà khịa theo đúng/sai.</p>
     <button class="mode-btn live" onclick="startLiveMode()">
-      📺 MÁY CHÍNH — MÀN HÌNH LIVE (DỌC / NGANG)
-      <small>Có Sảnh chờ trường quay, tự đổi layout 2×2 khi xoay ngang, âm thanh êm.</small>
+      📺 MÁY CHÍNH — MÀN HÌNH LIVE (BOT ĐỌC + CHỐNG CẮT RÌA)
+      <small>Gom vùng an toàn chính giữa khi xoay ngang, bot giọng Việt đọc đề rõ ràng trên Chrome.</small>
     </button>
     <button class="mode-btn mc" onclick="startMCMode()">
       🎛️ MÁY PHỤ — BẢNG ĐIỀU KHIỂN MC
-      <small>Chuyển Sảnh chờ / Vào câu 1, đồng hồ tự chạy, xem đáp án &amp; nạp kho 900 câu.</small>
+      <small>Bật/tắt Bot đọc đề, đổi tên show tùy thích, cà khịa tự động khi đúng/sai &amp; nút ẩn đề chống AI.</small>
     </button>
   </section>
 
   <!-- 2. MÀN HÌNH LIVE (MÁY CHÍNH) -->
-  <section id="live-view" class="hidden">
+  <section id="live-view" class="hidden layout-safe">
     <div id="live-dot"></div>
 
     <div id="live-setup-overlay">
@@ -649,57 +839,62 @@
       <button id="unlock-audio-btn" class="btn btn-gold" style="padding:13px 20px;font-size:0.94rem;" onclick="unlockLiveAudio()">
         🔊 Bật âm thanh • Giữ sáng • Toàn màn hình
       </button>
-      <p style="font-size:0.76rem;color:var(--muted);max-width:320px;">
-        Kết nối xong sẽ hiện <strong>Sảnh chờ trường quay</strong>. Xoay dọc hay xoay ngang điện thoại đều tự căn đẹp.
+      <p style="font-size:0.76rem;color:var(--muted);max-width:340px;">
+        Mặc định bật sẵn chế độ <strong>Gom giữa chống cắt rìa</strong> cho TikTok xoay ngang. Bạn có thể kéo thanh chỉnh rộng/to/nhỏ trực tiếp ngay trên máy MC!
       </p>
     </div>
 
-    <!-- SẢNH CHỜ KHI MỚI KẾT NỐI / NGHỈ GIỮA VÁN -->
-    <div id="live-lobby">
-      <div class="lobby-emblem">
-        <span>TRỰC TIẾP</span>
-        <strong>TRIỆU<br>PHÚ</strong>
-      </div>
-      <div class="lobby-title">AI LÀ TRIỆU PHÚ</div>
-      <div class="lobby-sub" id="live-lobby-sub">Đang chờ người chơi lên ghế nóng...</div>
-      <div class="lobby-milestones">
-        <span class="ms-pill">Mốc 5 • 2.000.000 đ</span>
-        <span class="ms-pill">Mốc 10 • 22.000.000 đ</span>
-        <span class="ms-pill">Mốc 15 • 150.000.000 đ</span>
-      </div>
-    </div>
+    <div id="live-frame">
+      <div id="live-guide-tag">VÙNG AN TOÀN XEM DỌC</div>
 
-    <!-- SÂN KHẤU CÂU HỎI -->
-    <div id="live-game-stage" class="hidden">
-      <div class="live-safe-zone">
-        <div class="live-header-row">
-          <div class="live-topbar">
-            <div class="live-q-badge" id="live-q-num">Câu 1 / 15</div>
-            <div class="live-prize" id="live-prize">200.000 đ</div>
-            <div class="live-timer-pill" id="live-timer">45s</div>
+      <!-- SẢNH CHỜ KHI MỚI KẾT NỐI / NGHỈ GIỮA VÁN -->
+      <div id="live-lobby">
+        <div class="lobby-emblem">
+          <span>TRỰC TIẾP</span>
+          <strong id="live-emblem-text">THÁNH<br>PHÁN</strong>
+        </div>
+        <div class="lobby-title" id="live-lobby-title">AI LÀ THÁNH PHÁN</div>
+        <div class="lobby-sub" id="live-lobby-sub">Đang tìm Thánh Phán lên ghế nóng...</div>
+        <div class="lobby-milestones">
+          <span class="ms-pill">Mốc 5 • 2 Triệu</span>
+          <span class="ms-pill">Mốc 10 • 22 Triệu</span>
+          <span class="ms-pill">Mốc 15 • 150 Triệu</span>
+        </div>
+      </div>
+
+      <!-- SÂN KHẤU CÂU HỎI -->
+      <div id="live-game-stage" class="hidden">
+        <div class="live-safe-zone">
+          <div class="live-header-row">
+            <div class="live-topbar">
+              <div class="live-q-badge" id="live-q-num">Câu 1 / 15</div>
+              <div class="live-prize" id="live-prize">200.000 đ</div>
+              <div class="live-timer-pill" id="live-timer">35s</div>
+            </div>
+
+            <div class="live-lifelines">
+              <div class="ll-chip" id="live-ll-5050">50 : 50</div>
+              <div class="ll-chip" id="live-ll-audience">Khán giả</div>
+              <div class="ll-chip" id="live-ll-call">Gọi điện</div>
+              <div class="ll-chip" id="live-ll-swap">Đổi câu</div>
+            </div>
           </div>
 
-          <div class="live-lifelines">
-            <div class="ll-chip" id="live-ll-5050">50 : 50</div>
-            <div class="ll-chip" id="live-ll-audience">Khán giả</div>
-            <div class="ll-chip" id="live-ll-call">Gọi điện</div>
-            <div class="ll-chip" id="live-ll-swap">Đổi câu</div>
+          <div class="live-question-box">
+            <div class="live-topic" id="live-topic">Tổng hợp</div>
+            <div class="live-question-text" id="live-question">Đang tải câu hỏi...</div>
+            <div class="live-tts-badge hidden" id="live-tts-badge">🔊 Bot đang đọc câu hỏi...</div>
           </div>
-        </div>
 
-        <div class="live-question-box">
-          <div class="live-topic" id="live-topic">Tổng hợp</div>
-          <div class="live-question-text" id="live-question">Đang tải câu hỏi...</div>
-        </div>
+          <div class="live-options grid-2x2" id="live-options">
+            <div class="live-opt"><span class="live-opt-key">A.</span><span>---</span></div>
+            <div class="live-opt"><span class="live-opt-key">B.</span><span>---</span></div>
+            <div class="live-opt"><span class="live-opt-key">C.</span><span>---</span></div>
+            <div class="live-opt"><span class="live-opt-key">D.</span><span>---</span></div>
+          </div>
 
-        <div class="live-options" id="live-options">
-          <div class="live-opt"><span class="live-opt-key">A.</span><span>---</span></div>
-          <div class="live-opt"><span class="live-opt-key">B.</span><span>---</span></div>
-          <div class="live-opt"><span class="live-opt-key">C.</span><span>---</span></div>
-          <div class="live-opt"><span class="live-opt-key">D.</span><span>---</span></div>
+          <div id="live-banner" class="live-banner hidden"></div>
         </div>
-
-        <div id="live-banner" class="live-banner hidden"></div>
       </div>
     </div>
   </section>
@@ -723,17 +918,85 @@
         <input id="bgm-vol-slider" type="range" min="5" max="100" value="40" oninput="updateBgmVolume(this.value)" />
         <span id="bgm-vol-label" style="font-size:0.75rem;min-width:32px;">40%</span>
       </div>
+      <!-- ĐIỀU KHIỂN BOT ĐỌC CÂU HỎI (CHỈ ĐỌC ĐỀ) -->
+      <div class="audio-row" style="flex-direction:column;align-items:stretch;gap:7px;">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn-xs btn-green" id="btn-tts-toggle" onclick="toggleTts()">🤖 Bot đọc đề: Bật</button>
+          <button class="btn btn-xs btn-primary" onclick="speakCurrentQuestionManual()">🗣️ Đọc lại</button>
+          <button class="btn btn-xs btn-red" onclick="stopTtsOnLive()">⏹ Im</button>
+          <span id="mc-tts-status" style="font-size:0.73rem;color:#bae6fd;margin-left:auto;">Bot: Chờ kết nối</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn-xs btn-green" id="btn-tts-wait" onclick="toggleTtsWaitTimer()">⏱️ Đọc xong chạy giờ: Bật</button>
+          <select id="tts-voice-select" class="mc-select" onchange="updateTtsVoice(this.value)">
+            <option value="">Giọng Việt: Tự động</option>
+          </select>
+        </div>
+        <div class="slider-item">
+          <label>Tốc độ Bot đọc</label>
+          <input id="tts-rate-slider" type="range" min="85" max="135" value="105" oninput="updateTtsRate(this.value)" />
+          <span id="tts-rate-label">1.05x</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CĂN KHUNG MÀN HÌNH LIVE (ĐỒNG BỘ TRỰC TIẾP QUA MÁY CHÍNH) -->
+    <div class="card">
+      <details class="mc-collapse" open>
+        <summary>
+          <span>📐 Căn khung máy Live (Chống cắt rìa / Chỉnh to nhỏ)</span>
+          <span style="font-size:0.72rem;color:var(--muted);">Thu gọn ▾</span>
+        </summary>
+        <div style="margin-top:9px;display:flex;flex-direction:column;gap:8px;">
+          <div class="grid-3">
+            <button class="btn btn-xs" id="btn-layout-safe" onclick="setLiveLayout('safe')">🎯 Gom giữa</button>
+            <button class="btn btn-xs" id="btn-layout-wide" onclick="setLiveLayout('wide')">📺 Full ngang</button>
+            <button class="btn btn-xs" id="btn-layout-portrait" onclick="setLiveLayout('portrait')">📱 1 cột gọn</button>
+          </div>
+          <div class="grid-2">
+            <button class="btn btn-xs" id="btn-opt-cols" onclick="toggleOptCols()">Bố cục đáp án: 2×2</button>
+            <button class="btn btn-xs" id="btn-guide-toggle" onclick="toggleSafeGuide()">🔲 Viền căn khung: Tắt</button>
+          </div>
+          <div class="slider-row" style="flex-direction:column;gap:6px;margin-top:2px;">
+            <div class="slider-item">
+              <label>Rộng khung giữa</label>
+              <input id="live-width-slider" type="range" min="45" max="100" value="58" oninput="updateLiveWidth(this.value)" />
+              <span id="live-width-label">58%</span>
+            </div>
+            <div class="slider-item">
+              <label>Cỡ chữ máy Live</label>
+              <input id="live-scale-slider" type="range" min="80" max="135" value="105" oninput="updateLiveScale(this.value)" />
+              <span id="live-scale-label">105%</span>
+            </div>
+            <div class="slider-item">
+              <label>Đẩy lên (né chat)</label>
+              <input id="live-bottom-slider" type="range" min="0" max="32" value="8" oninput="updateLiveBottom(this.value)" />
+              <span id="live-bottom-label">8%</span>
+            </div>
+          </div>
+        </div>
+      </details>
     </div>
 
     <!-- KHUNG ĐIỀU KHIỂN SẢNH CHỜ (HIỆN KHI ĐANG Ở NỀN CHỜ) -->
     <div class="card" id="mc-lobby-panel">
-      <strong style="color:var(--gold);display:block;margin-bottom:8px;">🏛️ Đang hiển thị Sảnh chờ trường quay trên máy Live</strong>
+      <strong style="color:var(--gold);display:block;margin-bottom:8px;">🏛️ Sảnh chờ trường quay • Đổi tên show tùy thích</strong>
+      <div style="display:flex;gap:6px;margin-bottom:7px;">
+        <input id="mc-show-title-input" class="text-input" type="text" value="AI LÀ THÁNH PHÁN" placeholder="Tên chương trình (VD: AI LÀ THÁNH PHÁN)" />
+        <button class="btn btn-sm btn-gold" onclick="updateShowTitle()">Đổi tên</button>
+      </div>
+      <div class="preset-row">
+        <button class="btn btn-xs" onclick="applyShowPreset('AI LÀ THÁNH PHÁN', 'Đang tìm Thánh Phán lên ghế nóng...')">🔮 AI LÀ THÁNH PHÁN</button>
+        <button class="btn btn-xs" onclick="applyShowPreset('AI LÀ TRÙM CUỐI', 'Ai đủ trình vượt 15 ải làm Trùm Cuối?')">👑 AI LÀ TRÙM CUỐI</button>
+        <button class="btn btn-xs" onclick="applyShowPreset('AI LÀ CHIẾN THẦN', 'Thử não đêm khuya • Cấm hỏi ChatGPT!')">⚡ AI LÀ CHIẾN THẦN</button>
+        <button class="btn btn-xs" onclick="applyShowPreset('AI LÀ TRIỆU PHÚ HỤT', 'Chơi cho vui chứ tiền thưởng toàn... niềm tin!')">💸 AI LÀ TRIỆU PHÚ HỤT</button>
+      </div>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <input id="mc-lobby-sub-input" class="text-input" type="text" value="Đang chờ người chơi lên ghế nóng..." placeholder="Dòng chữ hiện trên sảnh chờ..." />
+        <input id="mc-lobby-sub-input" class="text-input" type="text" value="Đang tìm Thánh Phán lên ghế nóng..." placeholder="Dòng chữ hiện trên sảnh chờ..." />
         <button class="btn btn-sm" onclick="updateLobbySub()">Cập nhật</button>
       </div>
       <button class="btn btn-green" style="width:100%;padding:14px;font-size:1rem;" onclick="startGameFromLobby()">
-        🎬 BẮT ĐẦU CHƠI (VÀO CÂU 1 • GIỜ TỰ CHẠY)
+        🎬 BẮT ĐẦU CHƠI (VÀO CÂU 1)
       </button>
     </div>
 
@@ -752,12 +1015,19 @@
           <div style="margin-top:4px;color:#e2e8f0;" id="mc-explain-text"></div>
         </div>
 
-        <div class="mc-banter-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="color:var(--gold);">🎙️ Gợi ý dẫn thoại / cà khịa:</strong>
-            <button class="btn btn-sm" onclick="rollBanter()">Đổi câu</button>
+        <!-- HỘP CÀ KHỊA TỰ ĐỘNG THEO TRẠNG THÁI (HỎI / KHÓA / ĐÚNG / SAI) -->
+        <div class="mc-banter-box" id="mc-banter-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:6px;">
+            <strong id="mc-banter-title" style="color:var(--gold);font-size:0.84rem;">🎙️ Cà khịa • Đang hỏi:</strong>
+            <button class="btn btn-xs" onclick="rollBanter()">🎲 Đổi câu</button>
           </div>
-          <div id="mc-banter-text"></div>
+          <div id="mc-banter-text" style="font-weight:600;"></div>
+          <div class="banter-tabs">
+            <button class="banter-tab active" id="btab-asking" onclick="setBanterMood('asking')">🤔 Đang hỏi</button>
+            <button class="banter-tab" id="btab-locked" onclick="setBanterMood('locked')">⏳ Đã khóa</button>
+            <button class="banter-tab" id="btab-correct" onclick="setBanterMood('correct')">🎉 Chọn ĐÚNG</button>
+            <button class="banter-tab" id="btab-wrong" onclick="setBanterMood('wrong')">💀 Chọn SAI</button>
+          </div>
         </div>
       </div>
 
@@ -768,9 +1038,10 @@
           <button class="btn btn-gold" onclick="revealAnswer()">🔓 Mở đáp án</button>
           <button class="btn btn-green" onclick="nextQuestion()">➡️ Câu tiếp theo</button>
         </div>
-        <div class="grid-2" style="margin-top:8px;">
-          <button class="btn btn-sm" onclick="toggleExplainOnLive()" id="btn-show-exp">👁️ Giải thích Live: Tắt</button>
-          <button class="btn btn-sm" onclick="goToLobby()">🏠 Về sảnh chờ</button>
+        <div class="grid-3" style="margin-top:8px;">
+          <button class="btn btn-xs" onclick="toggleHideQuestionOnLive()" id="btn-hide-q">🙈 Ẩn đề: Tắt</button>
+          <button class="btn btn-xs" onclick="toggleExplainOnLive()" id="btn-show-exp">👁️ G.thích: Tắt</button>
+          <button class="btn btn-xs" onclick="goToLobby()">🏠 Sảnh chờ</button>
         </div>
         <button class="btn btn-sm btn-red" style="width:100%;margin-top:8px;" onclick="startGameFromLobby()">🔄 Chơi lại từ Câu 1</button>
       </div>
@@ -778,18 +1049,20 @@
       <!-- Đồng hồ đếm ngược -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-          <strong>⏱️ <span id="mc-timer-display" style="color:var(--gold);font-size:1.1rem;">45s</span></strong>
+          <strong>⏱️ <span id="mc-timer-display" style="color:var(--gold);font-size:1.1rem;">35s</span></strong>
           <div style="display:flex;gap:5px;">
             <button class="btn btn-sm btn-primary" id="btn-timer-toggle" onclick="toggleTimer()">⏸ Tạm dừng</button>
             <button class="btn btn-sm" onclick="resetTimer()">↺ Đặt lại</button>
             <button class="btn btn-sm btn-green" id="btn-auto-timer" onclick="toggleAutoTimer()">Tự chạy: Bật</button>
           </div>
         </div>
-        <div class="grid-4">
-          <button class="btn btn-sm" onclick="setDuration(35)">35s</button>
-          <button class="btn btn-sm" onclick="setDuration(45)">45s</button>
-          <button class="btn btn-sm" onclick="setDuration(50)">50s</button>
-          <button class="btn btn-sm" onclick="setDuration(60)">60s</button>
+        <div class="grid-6">
+          <button class="btn btn-xs" onclick="setDuration(20)">20s</button>
+          <button class="btn btn-xs" onclick="setDuration(25)">25s</button>
+          <button class="btn btn-xs" onclick="setDuration(35)">35s</button>
+          <button class="btn btn-xs" onclick="setDuration(45)">45s</button>
+          <button class="btn btn-xs" onclick="setDuration(50)">50s</button>
+          <button class="btn btn-xs" onclick="setDuration(60)">60s</button>
         </div>
       </div>
 
@@ -843,76 +1116,199 @@
     "30.000.000 đ", "40.000.000 đ", "60.000.000 đ", "85.000.000 đ", "150.000.000 đ ★"
   ];
 
-  const MC_BANTERS = [
-    "Câu này nhìn tưởng ngon ăn mà khối ông đi chân lạnh toát rồi đấy, bình tĩnh thôi.",
-    "Khung chat đang chia phe gắt phết, có ai đủ bản lĩnh chốt đơn luôn không?",
-    "Đừng thấy số đông spam theo mà tin vội, trên live này hay có hội bẻ lái lắm.",
-    "Tôi hỏi thật lần cuối: đã chắc chắn chưa hay muốn quay xe phút 89?",
-    "Câu này mà sai thì hơi bị tiếc luôn, hít sâu đọc lại đề một nhịp xem nào.",
-    "Không khí bắt đầu căng rồi đây, còn quyền trợ giúp đấy, định giữ mang về làm kỷ niệm à?",
-    "Nghe tiếng nhịp tim là biết sắp tới khúc cua gắt rồi nha cả nhà.",
-    "Ai đang gõ đáp án rồi xóa đi gõ lại là tôi biết đang run tay rồi đấy.",
-    "Kèo này mà qua được là uy tín tăng vọt, còn trượt là tối nay mất ngủ nha.",
-    "Đọc kỹ từng chữ trong câu hỏi, bẫy thường giấu ở mấy từ tưởng như vô hại nhất.",
-    "Cả phòng live đang nín thở chờ quyết định cuối cùng, chốt phương án nào đây?",
-    "Có mùi tâm lý chiến rồi đấy, các phe đang gáy rất căng.",
-    "Nếu phân vân giữa 2 đáp án, thường trực giác đầu tiên lại hay đúng hơn là nghĩ quá sâu.",
-    "Đồng hồ đang chạy rồi đấy, đừng để tới 10 giây cuối mới cuống tay nha.",
-    "Ai tự tin 100% thả ngay đáp án xuống xem có bị cú lừa không nào.",
-    "Mốc thưởng ngay trước mắt rồi, bước hụt một nhịp là quay về vạch an toàn luôn đấy.",
-    "Tôi chưa nói gì đâu nhé, mặt tôi vẫn đang rất tỉnh, đừng đoán ý MC.",
-    "Nghe đồn câu này từng làm gãy chuỗi thắng của khá nhiều cao thủ rồi đấy.",
-    "Còn 50:50 đấy, đôi khi bỏ đi 2 đáp án sai lại mở ra chân trời mới.",
-    "Đáp án trông dài nhất chưa chắc đã đúng, mà đáp án trông lạ nhất chưa chắc đã sai.",
-    "Chốt đi rồi cùng nghe tiếng nhạc phán xét nào cả nhà ơi.",
-    "Đêm càng khuya não càng tỉnh hay càng dễ dính bẫy đây, để xem câu này thế nào.",
-    "Hội 'chém gió bất chấp' hôm nay hơi im ắng ở câu này rồi đấy.",
-    "Quyết định cuối cùng chưa? Một khi tôi bấm khóa là không có nút quay đầu đâu nha."
-  ];
+  // ================= KHO CÂU CÀ KHỊA 4 TRẠNG THÁI (144 CÂU KHÔNG LẶP) =================
+  const MC_BANTERS = {
+    asking: [
+      "Câu này nhìn tưởng ngon ăn mà khối cao thủ đi chân lạnh toát rồi đấy, đọc kỹ vào nha.",
+      "Khung chat đang chia phe gắt phết, có ai đủ bản lĩnh tự chốt mà không cần nhìn bình luận không?",
+      "Đừng thấy số đông spam theo mà tin vội, phòng live này hội bẻ lái hoạt động công suất 200% đấy.",
+      "Ai đang lén vuốt thoát app sang hỏi ChatGPT là tôi cảm nhận được từ xa đấy nhé, chốt lẹ đi!",
+      "Câu này mà sai thì tối nay trùm chăn suy nghĩ cả đêm luôn, hít sâu đọc lại đề một nhịp nào.",
+      "Không khí bắt đầu căng rồi đây, còn nguyên dàn quyền trợ giúp mà định giữ mang về thờ à?",
+      "Nghe tiếng nhịp tim là biết sắp tới khúc cua gắt rồi nha cả nhà ơi.",
+      "Ai đang gõ đáp án rồi lại xóa đi gõ lại là tôi biết tay bắt đầu run rồi đấy.",
+      "Kèo này qua được là uy tín tăng vọt, còn trượt là phòng chat nó cười cho tới sáng mai nha.",
+      "Đọc kỹ từng chữ trong đề, bẫy của tôi hay giấu ở mấy chữ tưởng vô hại nhất đấy.",
+      "Cả phòng live đang nín thở chờ người cầm cân nảy mực, chốt phương án nào đây?",
+      "Có mùi tâm lý chiến nồng nặc rồi đấy, hội bình luận đang vừa gáy vừa gài hàng nhau.",
+      "Phân vân giữa hai đáp án thì cẩn thận nhé, hay chọn đúng cái mình vừa định gạch đi lắm.",
+      "Đồng hồ đang chạy vù vù rồi đấy, đừng để 5 giây cuối mới bấm đại theo hệ tâm linh nha.",
+      "Ai tự tin 100% thả ngay đáp án xuống xem có bị dính cú lừa không nào.",
+      "Mốc thưởng ngay trước mặt rồi, sảy chân một nhịp là quay về vạch xuất phát luôn đấy.",
+      "Tôi chưa nói gì đâu nhé, mặt tôi đang cực kỳ tỉnh, đừng cố đọc vị biểu cảm MC.",
+      "Nghe đồn câu này từng tiễn khá nhiều chiến thần tra Google ra đảo rồi đấy.",
+      "Đáp án dài nhất chưa chắc đã đúng, mà đáp án ngắn nhất đôi khi lại là cái bẫy ngọt ngào.",
+      "Đêm càng khuya não càng tỉnh hay càng dễ dính cú lừa đây, để xem pha này thế nào.",
+      "Hội 'cái gì cũng biết' trong khung chat tự dưng im ắng lạ thường ở câu này rồi đấy.",
+      "Tôi thấy nửa phòng chat đang gõ một đằng nhưng bụng thì cầu cho người chơi chọn một nẻo nha.",
+      "Đừng nhìn đồng hồ nữa, càng nhìn nó chạy càng nhanh đấy — tập trung vào 4 phương án đi!",
+      "Câu này ai học chắc kiến thức thì 3 giây xong, còn ai đoán mò là mồ hôi bắt đầu rơi.",
+      "Cơ hội chứng minh bản lĩnh trước hàng trăm con mắt đây rồi, hay là xin 50:50 cho lành?",
+      "Khung chat bắt đầu tung hỏa mù rồi kìa, người chốt đơn phải giữ cái đầu thật lạnh nhé!",
+      "Nhiều khi đáp án nghe vô lý nhất lại là đáp án đúng, nhưng lần này thì... hên xui nha.",
+      "Chậm một nhịp là hết giờ, nhanh một nhịp là dễ hớ — chọn thế nào cho vừa vặn đây?",
+      "Tầm này chỉ có hai kiểu người: một là biết chắc chắn, hai là đang niệm thần chú chọn bừa.",
+      "Thấy im lặng lâu quá rồi đấy, đang phân tích chuyên sâu hay đang chờ cứu viện từ vũ trụ thế?",
+      "Câu này dễ... đối với người biết rồi, còn chưa biết thì nhìn 4 đáp án cứ như nhau cả thôi.",
+      "Ai trong chat đang cố tình đẩy người chơi xuống hố là tôi ghi sổ hết rồi nha!",
+      "Nào, tin vào bản thân một lần hay giao phó vận mệnh cho tổ tư vấn thích cà khịa dưới kia?",
+      "Tôi đánh giá cao ai dám đi ngược số đông ở câu này, một là lên đỉnh hai là thành meme luôn.",
+      "Gợi ý nhẹ một câu hoàn toàn vô ích: đáp án đúng chắc chắn nằm trong A, B, C hoặc D nhé!",
+      "Mỗi lần tới câu kiểu này là lại thấy xuất hiện vài giáo sư Google bình luận chậm 10 giây.",
+      "Hít vào bình tĩnh, thở ra chốt đơn — đừng để áp lực thời gian làm rối đội hình.",
+      "Nếu câu này không chắc, dùng quyền đổi câu cũng không ai chê đâu, giữ chuỗi mới quan trọng!"
+    ],
+
+    locked: [
+      "Chốt rồi nha! Một khi tôi bấm khóa là hết vé quay xe, giờ chỉ còn nước cầu nguyện thôi.",
+      "Ơ khoan... bạn chắc chắn với lựa chọn này thật sự 100% luôn đấy à? Nghe hơi rén hộ rồi đấy.",
+      "Phòng chat vừa nổ tung sau pha chốt đơn này, không biết là cổ vũ hay đang cười khẩy đây.",
+      "Tim đập thình thịch chưa? Tôi nhìn đáp án đúng trên máy phụ mà tự dưng thấy hồi hộp thay bạn.",
+      "Quyết định quá nhanh, quá quyết đoán — mà thường mấy pha quyết đoán nhanh hay có hai thái cực lắm.",
+      "Nếu bây giờ tôi cho cơ hội đổi lại một lần cuối... à thôi làm gì có luật đó, chuẩn bị nghe nhạc nhé!",
+      "Khung chat đang có vài người ôm đầu rồi kìa, không biết là ôm đầu khâm phục hay ôm đầu tiếc nuối.",
+      "Chốt đáp án này là đi ngược lại nửa phòng chat rồi đấy, gan to thật sự!",
+      "Để tôi nhìn kỹ lại đáp án trên máy phụ xem... ừm, nét mặt tôi thế này bạn tự đoán đi nha.",
+      "Khóa cứng rồi nhé! Chuẩn bị tinh thần đón hoa giấy hoặc đón... một cú sốc nhẹ.",
+      "Này là tự tin vào kiến thức hay là nhắm mắt đưa tay theo tổ tiên mách bảo thế?",
+      "Tiếng nhịp tim đang đập đều rồi đấy, cảm giác ngồi ghế nóng nó phải thế này mới đã!",
+      "Tôi chỉ muốn nói một câu trước khi mở: mọi sai lầm trong game đều phải trả giá bằng... trận cười của phòng chat.",
+      "Kèo này mà trúng thì cả phòng phải xin lỗi bạn, còn trật thì bạn phải mời cả phòng cốc trà đá.",
+      "Ồ, chọn ngay phương án đó luôn sao? Thú vị đấy, để xem cái kết có bất ngờ không nào.",
+      "Đã bấm khóa! Bây giờ dù có quay ngược thời gian cũng không sửa được nữa đâu.",
+      "Ai vừa xúi người chơi chọn đáp án này chuẩn bị tinh thần chịu trách nhiệm đi nhé!",
+      "Thôi được rồi, không câu giờ nữa — cùng nghe tiếng nhạc phán xét ngay sau đây.",
+      "Một pha chốt đơn đầy táo bạo, giữa ranh giới của thiên tài và... người đi về sớm.",
+      "Nhìn ánh mắt đầy tự tin (hoặc giả vờ tự tin) kìa, để xem lần này có ăn tiền không!",
+      "Cả phòng nín thở 3 giây nào: 3... 2... 1... xem số phận gọi tên đáp án nào đây.",
+      "Nếu câu này đúng thì uy tín hôm nay chạm nóc, còn sai thì... hẹn gặp lại ở vòng gửi xe!",
+      "Tôi rất thích cách bạn bỏ qua lời khuyên của phòng chat để tự đi con đường riêng — dù chưa biết đường nào.",
+      "Khóa chặt không lối thoát! Giờ chỉ còn xem nhân phẩm hôm nay có độ không thôi.",
+      "Vừa chốt xong thấy có mấy ông dưới bình luận bắt đầu đổi đáp án theo bạn rồi kìa, áp lực chưa?",
+      "Xác nhận phương án cuối cùng! Hít một hơi sâu trước khi màn hình đổi màu nha."
+    ],
+
+    correct: [
+      "U là trời, ĐÚNG LUÔN! Này là thực lực thật hay hôm nay nhân phẩm gánh còng lưng thế?",
+      "Chính xác! Định gài nhẹ một cái bẫy mà bạn né mượt như lụa thế này thì chịu rồi.",
+      "Quá đỉnh! Khai thật đi, tự biết hay có trợ lý ảo nào ngồi bên cạnh nhắc bài đấy?",
+      "Chuẩn không cần chỉnh! Hội bẻ lái dưới khung chat hôm nay mất việc toàn tập rồi.",
+      "Ồ, hóa ra không phải dạng vừa đâu! Cả phòng cho một tràng thả tim uy tín nào.",
+      "Đúng rồi nha! Nhưng đừng vội gáy sớm, câu sau mới là bài kiểm tra tim mạch thật sự đấy.",
+      "Nét căng! Chọn phát ăn ngay, nhìn chuyên nghiệp như người từng thi trường quay thật vậy.",
+      "Chúc mừng! Pha này bạn vừa chứng minh câu nói 'đừng tin bọn gáy to trong chat' là hoàn toàn đúng.",
+      "Quá tỉnh táo! May mà không nghe mấy ông tung hỏa mù dưới kia, không là ra đảo sớm rồi.",
+      "Đỉnh nóc kịch trần! Giữ vững phong độ này là 150 triệu không còn xa đâu.",
+      "Ủa đúng thật luôn à? Tôi cứ tưởng pha này bạn định quay xe ở phút 89 chứ!",
+      "Tuyệt vời! Này gọi là kiến thức sâu rộng hay trực giác nhạy bén cấp độ thần thánh đây?",
+      "Ghi điểm quá gọn! Ai vừa cá cược bạn sai câu này thì mau tự giác nhận thua đi nhé.",
+      "Chuẩn xác 100%! Nhìn cách bạn vượt qua câu này mà tôi cũng thấy nể ngang luôn.",
+      "Ăn trọn câu này rồi! Đúng kiểu 'bề ngoài lơ mơ nhưng bên trong toàn kiến thức'.",
+      "Chính xác! Mấy câu bẫy kiểu này xem ra chưa đủ làm khó người chơi hệ thực chiến hôm nay.",
+      "Hay lắm bạn ơi! Tốc độ này mà cứ đều tay là sắp phá đảo bộ đề của tôi mất rồi.",
+      "Đúng rồi! Thở phào nhẹ nhõm được 3 giây nhé, xong chuẩn bị tinh thần đón câu tiếp theo.",
+      "Quá mượt! Pha xử lý 10 điểm không có nhưng, hội cà khịa tạm thời cất mic nha.",
+      "Trúng phóc! Hôm nay chắc bước chân phải ra khỏi nhà nên chọn đâu trúng đó thế này.",
+      "Xuất sắc! Bảo sao lúc khóa đáp án thấy bình tĩnh thế, hóa ra nằm trong lòng bàn tay hết rồi.",
+      "Đúng luôn mới ghê! Tầm này có khi tôi phải đổi sang bộ đề siêu khó mới cản nổi bạn mất.",
+      "Chính xác tuyệt đối! Lời nguyền 'câu dễ chủ quan' hôm nay đã chính thức bị phá giải.",
+      "Chuẩn cơm mẹ nấu! Vừa đúng đáp án vừa giữ nguyên được sự tỉnh táo trước bão bình luận.",
+      "Ngon lành cành đào! Tiền thưởng lại nhích lên thêm một nấc nữa rồi cả nhà ơi.",
+      "Đúng rồi nha! Bạn vừa làm khối người trong chat đang chuẩn bị sẵn câu trêu phải xóa đi viết lại.",
+      "10 điểm tư duy! Câu này bẫy gắt vậy mà vẫn lách qua khe cửa hẹp ngon ơ.",
+      "Chuẩn luôn! Nghe tiếng nhạc chiến thắng nó êm tai hẳn ra đúng không cả nhà?",
+      "Quá ghê gớm! Người chơi hệ này mà ngồi thêm vài câu nữa là MC hết chữ để cà khịa luôn.",
+      "Chính xác! Một pha chốt đơn chứng minh đôi khi tin vào chính mình vẫn là chân ái.",
+      "Đúng không trượt phát nào! Này mà đi thi thật chắc mang bao tải đi đựng tiền thưởng về.",
+      "Tuyệt đỉnh! Cứ giữ cái đầu lạnh thế này thì 15 câu cũng chỉ là chuyện nhỏ thôi.",
+      "Trúng rồi! Tôi thấy có mấy ông lúc nãy gõ đáp án khác giờ đang âm thầm giả vờ như chưa có gì xảy ra.",
+      "Chuẩn xác! Qua ải này đẹp như mơ, giờ tăng tốc lên câu tiếp theo luôn cho nóng!",
+      "Đúng rồi bạn ơi! Đẳng cấp không cần nói nhiều, cứ nhìn màu xanh trên màn hình là hiểu.",
+      "Khét lẹt! Không cần quyền trợ giúp mà vẫn qua câu này nhẹ tựa lông hồng.",
+      "Chính xác! Cảm giác vượt qua một câu tưởng khó nó phê hơn uống cà phê sữa đá nữa.",
+      "Quá uy tín! Nếu câu sau bạn vẫn giữ được phong độ này thì cả phòng gọi bạn bằng sư phụ luôn.",
+      "Đúng chuẩn sách giáo khoa! Ai bảo thức khuya xem live là lú lẫn đâu, não vẫn chạy mượt lắm.",
+      "Chúc mừng bạn đã đi tiếp! Danh hiệu Thánh Phán lại gần thêm một bước dài nữa rồi!"
+    ],
+
+    wrong: [
+      "ÔI DỒI ÔI, TOANG RỒI! Đã dặn bao nhiêu lần là đừng tin hội bẻ lái dưới khung chat rồi mà!",
+      "Đi chân lạnh toát luôn rồi bạn ơi! Pha quay xe đi thẳng xuống ruộng không kịp phanh.",
+      "Đứng hình mất 5 giây chưa? Nhìn màu đỏ nó hiện lên mà đau lòng ngang luôn ấy!",
+      "Gần đúng rồi đấy... chỉ lệch nhẹ sang đúng phương án sai nhất thôi!",
+      "Chúc mừng hội tung hỏa mù trong phòng chat hôm nay đã hoàn thành xuất sắc KPI!",
+      "Ơ kìa, đang đi mượt như cao tốc tự dưng rẽ vào ngõ cụt thế này bạn ơi?",
+      "Sập bẫy ngoạn mục! Câu này tôi đặt mìn từ đầu mà bạn giẫm trúng không lệch một milimet.",
+      "Này chắc hỏi nhầm bản ChatGPT đang buồn ngủ rồi đúng không? Khai thật đi!",
+      "Còn nguyên quyền trợ giúp mà không chịu dùng, định giữ mang về đóng khung treo tường à?",
+      "Tiếc hùi hụi luôn! Chỉ tại phút cuối suy nghĩ hơi sâu quá thành ra tự lừa chính mình.",
+      "Thấy đáp án đó dài nhất nghe uy tín nhất nên chọn đại chứ gì? Dính bẫy độ dài rồi nha!",
+      "Thôi hít sâu lên bạn ơi, thất bại là mẹ thành công — còn bố thành công là ai thì... chịu!",
+      "Hội bình luận vừa gài kèo thành công đang cười sảng khoái lắm rồi kìa, đúng là không thể tin ai trên mạng!",
+      "Mặt trời chân lý chưa kịp chói qua tim thì đèn đỏ trường quay đã chiếu thẳng vào mặt rồi.",
+      "Một pha chốt đơn đi vào lòng đất theo đúng nghĩa đen, nhưng không sao — giải trí là chính!",
+      "Biết ngay mà! Lúc bạn chốt nhanh quá tôi đã thấy có điềm chẳng lành rồi.",
+      "Chắc lúc nãy định chọn đáp án đúng rồi nhưng tay run bấm trượt sang bên cạnh đúng không?",
+      "Thôi coi như hôm nay mình ủng hộ chương trình một pha tấu hài cực mạnh vậy nhé!",
+      "Nghe tiếng nhạc báo sai trầm lắng mà tự dưng thấy đêm nay lạnh hơn hẳn vài độ.",
+      "Cú lừa thế kỷ! Đáp án nhìn tưởng quen thuộc nhất lại là kẻ phản bội đau đớn nhất.",
+      "Rất tiếc nhưng phải nói thật: pha này nhân phẩm tạm thời mất kết nối với vũ trụ rồi.",
+      "Đấy, cứ chủ quan bỏ qua mấy từ khóa nhỏ xíu trong đề là ăn ngay trái đắng liền.",
+      "Cả phòng gửi lời chia buồn sâu sắc và ấn F đồng loạt cho pha xử lý vừa rồi nhé!",
+      "Sai một ly đi cả chục triệu luôn! Thôi lần sau nhớ đọc kỹ đề hai lần trước khi chốt nha.",
+      "Tôi thấy mùi 'còn cái nịt' đâu đây rồi, nhưng mà không sao, làm lại ván mới lấy lại danh dự!",
+      "Đừng buồn bạn ơi, trên live này 10 người tới câu này thì hết 8 người chọn giống bạn rồi!",
+      "Pha này gọi là: kiến thức thì có, tự tin thì thừa, chỉ thiếu đúng một chút... đáp án đúng thôi.",
+      "Ái chà, gãy chuỗi ngay khúc cua tưởng êm ái nhất! Đúng là đời không như là mơ.",
+      "Ai vừa bình luận 'chắc chắn 100% câu này' rồi đẩy người chơi xuống hố mau ra đây xin lỗi đi!",
+      "Hơi đen một chút thôi, chứ thực ra tư duy của bạn... hoàn toàn đi ngược lại với đáp án đúng.",
+      "Thôi đừng tiếc nữa, sai câu này mới nhớ đời — lần sau gặp lại đố ai lừa được bạn nữa!",
+      "Tưởng dễ ăn mà nuốt không trôi rồi! Chương trình cảm ơn bạn đã mang lại tiếng cười cho cả phòng.",
+      "Một bước sảy chân, ngàn năm ôm hận... à nhầm, ôm điện thoại chơi lại từ Câu 1 thôi!",
+      "Màn hình vừa chuyển đỏ là tôi biết ngay khối ông trong chat đang gõ 'biết ngay mà' dù lúc nãy cũng đoán sai.",
+      "Lỡ tay hay lỡ cả một kiếp nạn thứ 82 đây? Thôi cười lên một cái rồi ta sang lượt mới!",
+      "Chốt đơn cực gắt nhưng hàng giao về lại là... một cú sốc nhẹ màu đỏ chót.",
+      "Ôi giời ơi, lệch có đúng một ô thôi đấy! Tiếc thay cho một tài năng đang lên.",
+      "Đúng là không có gì đau bằng việc gạch đúng đáp án đúng từ đầu rồi chọn đáp án sai.",
+      "Hôm nay tổ tiên độ tới câu trước thôi, tới câu này các cụ bận đi uống trà rồi bạn ơi!",
+      "Thất bại tạm thời thôi nha! Đứng dậy phủi bụi, nạp lại năng lượng làm ván mới gắt hơn nào!"
+    ]
+  };
 
   const DEFAULT_QUESTIONS = [
     { id: "d1", level: "easy", topic: "Ca dao, tục ngữ, thành ngữ", q: "Điền từ còn thiếu vào câu tục ngữ: 'Đói cho sạch, rách cho ...'?", options: ["Bền", "Thơm", "Đẹp", "Kín"], answer: 1, explain: "Câu gốc là 'Đói cho sạch, rách cho thơm', khuyên con người giữ phẩm giá ngay cả khi khó khăn." },
     { id: "d2", level: "medium", topic: "Ca dao, tục ngữ, thành ngữ", q: "Trong thành ngữ 'Mật ngọt chết ruồi', hình ảnh 'mật ngọt' dùng để ẩn dụ cho điều gì?", options: ["Thức ăn quá nhiều đường", "Lời nói ngon ngọt, cám dỗ dễ gây hại", "Sự chăm chỉ của loài ong", "Thành quả sau khi vất vả"], answer: 1, explain: "'Mật ngọt' chỉ những lời xu nịnh, cám dỗ ngọt ngào nhưng ẩn chứa cạm bẫy." },
     { id: "d3", level: "hard", topic: "Ca dao, tục ngữ, thành ngữ", q: "(Sáng tác vui) Trong câu chế 'Gần mực thì đen, gần đèn thì...', vế nào hợp logic 'tiết kiệm điện' nhất?", options: ["Rạng", "Sáng", "Tốn tiền điện", "Chói mắt"], answer: 2, explain: "Câu tục ngữ gốc là 'Gần đèn thì rạng', còn bản chế vui hướng tới hóa đơn tiền điện cuối tháng." },
-
     { id: "d4", level: "easy", topic: "Văn học, tiếng Việt", q: "Trong truyện ngắn 'Lão Hạc' của nhà văn Nam Cao, con chó gắn bó với Lão Hạc tên là gì?", options: ["Cậu Vàng", "Con Mực", "Cậu Phèn", "Con Đốm"], answer: 0, explain: "Lão Hạc gọi con chó là 'Cậu Vàng' và xem nó như kỷ vật của người con trai đi đồn điền cao su." },
     { id: "d5", level: "medium", topic: "Văn học, tiếng Việt", q: "Từ nào dưới đây viết ĐÚNG chính tả tiếng Việt?", options: ["Sáp nhập", "Sát nhập", "Xáp nhập", "Xát nhập"], answer: 0, explain: "'Sáp nhập' mới là từ chuẩn trong từ điển tiếng Việt (gộp lại làm một)." },
     { id: "d6", level: "hard", topic: "Văn học, tiếng Việt", q: "Tác phẩm 'Truyện Kiều' của đại thi hào Nguyễn Du gồm chính xác bao nhiêu câu thơ lục bát?", options: ["3.154 câu", "3.254 câu", "3.354 câu", "3.454 câu"], answer: 1, explain: "Truyện Kiều gồm 3.254 câu thơ viết theo thể lục bát truyền thống." },
-
     { id: "d7", level: "easy", topic: "Văn hóa, lịch sử Việt Nam", q: "Giỗ Tổ Hùng Vương hàng năm được tổ chức vào ngày nào theo Âm lịch?", options: ["10 tháng 3", "15 tháng 1", "5 tháng 5", "15 tháng 8"], answer: 0, explain: "'Dù ai đi ngược về xuôi, nhớ ngày Giỗ Tổ mùng Mười tháng Ba'." },
     { id: "d8", level: "medium", topic: "Văn hóa, lịch sử Việt Nam", q: "Vị vua nào đã ban Chiếu dời đô từ Hoa Lư ra Đại La và đổi tên thành Thăng Long năm 1010?", options: ["Đinh Tiên Hoàng", "Lê Đại Hành", "Lý Thái Tổ", "Trần Thái Tông"], answer: 2, explain: "Vua Lý Thái Tổ (Lý Công Uẩn) dời đô năm 1010, mở đầu thời kỳ phát triển rực rỡ của Thăng Long." },
     { id: "d9", level: "hard", topic: "Văn hóa, lịch sử Việt Nam", q: "Chiếu Cần Vương năm 1885 kêu gọi văn thân, sĩ phu đứng lên chống Pháp được ban hành dưới danh nghĩa vị vua nào?", options: ["Vua Tự Đức", "Vua Hàm Nghi", "Vua Duy Tân", "Vua Thành Thái"], answer: 1, explain: "Ngày 13/7/1885, Tôn Thất Thuyết nhân danh vua Hàm Nghi ra Chiếu Cần Vương." },
-
     { id: "d10", level: "easy", topic: "Khoa học, tự nhiên", q: "Loài vật nào dưới đây là động vật có vú chứ KHÔNG phải loài cá?", options: ["Cá mập trắng", "Cá ngựa", "Cá heo", "Cá đuối"], answer: 2, explain: "Cá heo thở bằng phổi, đẻ con và nuôi con bằng sữa nên thuộc lớp Thú." },
     { id: "d11", level: "medium", topic: "Khoa học, tự nhiên", q: "Khí nào chiếm tỷ lệ thể tích lớn nhất trong bầu khí quyển Trái Đất (khoảng 78%)?", options: ["Oxy (O2)", "Nitơ (N2)", "Argon (Ar)", "Carbon dioxide (CO2)"], answer: 1, explain: "Khí quyển Trái Đất gồm khoảng 78% Nitơ, 21% Oxy và 1% các khí khác." },
     { id: "d12", level: "hard", topic: "Khoa học, tự nhiên", q: "Trong cơ thể người trưởng thành, xương nào là xương dài và chắc khỏe nhất?", options: ["Xương chày", "Xương cánh tay", "Xương đùi", "Xương ức"], answer: 2, explain: "Xương đùi (femur) là chiếc xương dài nhất, nặng nhất và chịu lực tốt nhất cơ thể người." },
-
     { id: "d13", level: "easy", topic: "Đời sống, ẩm thực", q: "Món bún bò nổi tiếng với hương vị sả và mắm ruốc đặc trưng gắn liền với địa danh nào?", options: ["Hà Nội", "Huế", "Cần Thơ", "Hải Phòng"], answer: 1, explain: "Bún bò Huế là đặc sản trứ danh của cố đô Huế, nổi bật với mắm ruốc, sả và sa tế." },
     { id: "d14", level: "medium", topic: "Đời sống, ẩm thực", q: "Hoa hồi (đại hồi) — gia vị tạo mùi thơm đặc trưng cho nước dùng phở — thường có bao nhiêu cánh phổ biến nhất?", options: ["4 cánh", "6 cánh", "8 cánh", "12 cánh"], answer: 2, explain: "Hoa hồi thường có 8 cánh đều nhau nên trong Đông y còn gọi là 'bát giác hồi hương'." },
     { id: "d15", level: "hard", topic: "Đời sống, ẩm thực", q: "Loại gia vị nào mệnh danh đắt đỏ bậc nhất thế giới tính theo trọng lượng, lấy từ nhụy hoa nghệ tây?", options: ["Đinh hương", "Saffron", "Thảo quả", "Nhục đậu khấu"], answer: 1, explain: "Saffron phải thu hoạch thủ công từ nhụy hoa nghệ tây; cần hàng chục nghìn bông hoa mới được vài trăm gram." },
-
     { id: "d16", level: "easy", topic: "Âm nhạc, điện ảnh, nghệ thuật", q: "Nhạc cụ nào sau đây có đúng 88 phím ở phiên bản tiêu chuẩn hiện đại?", options: ["Guitar", "Violin", "Piano", "Sáo trúc"], answer: 2, explain: "Một cây đàn Piano tiêu chuẩn gồm 52 phím trắng và 36 phím đen, tổng cộng 88 phím." },
     { id: "d17", level: "medium", topic: "Âm nhạc, điện ảnh, nghệ thuật", q: "Bức tranh nổi tiếng 'Đêm đầy sao' (The Starry Night) là kiệt tác của danh họa nào?", options: ["Leonardo da Vinci", "Pablo Picasso", "Vincent van Gogh", "Claude Monet"], answer: 2, explain: "Vincent van Gogh vẽ 'Đêm đầy sao' vào năm 1889 khi đang điều trị tại Saint-Rémy-de-Provence." },
     { id: "d18", level: "hard", topic: "Âm nhạc, điện ảnh, nghệ thuật", q: "Bộ phim hoạt hình Nhật Bản nào của Studio Ghibli từng giành giải Oscar Phim hoạt hình xuất sắc nhất năm 2003?", options: ["Hàng xóm của tôi là Totoro", "Vùng đất linh hồn (Spirited Away)", "Lâu đài bay của Howl", "Công chúa Mononoke"], answer: 1, explain: "Spirited Away của đạo diễn Hayao Miyazaki là anime đầu tiên giành tượng vàng Oscar hạng mục này." },
-
     { id: "d19", level: "easy", topic: "Thể thao, trò chơi", q: "Trên bàn cờ vua tiêu chuẩn, quân nào chỉ đi theo đường chéo và không giới hạn số ô?", options: ["Quân Xe", "Quân Mã", "Quân Tượng", "Quân Tốt"], answer: 2, explain: "Quân Tượng (Bishop) di chuyển chéo bao nhiêu ô tùy thích nếu không bị cản, và luôn đứng trên cùng một màu ô." },
     { id: "d20", level: "medium", topic: "Thể thao, trò chơi", q: "Trong bóng đá 11 người, thời gian thi đấu chính thức của một trận (chưa tính bù giờ) là bao nhiêu phút?", options: ["60 phút", "80 phút", "90 phút", "100 phút"], answer: 2, explain: "Mỗi trận bóng đá chuyên nghiệp gồm 2 hiệp, mỗi hiệp 45 phút, tổng 90 phút chính thức." },
     { id: "d21", level: "hard", topic: "Thể thao, trò chơi", q: "Trong cờ vua, nước đi đặc biệt 'Nhập thành' (Castling) cho phép di chuyển đồng thời hai quân nào?", options: ["Vua và Hậu", "Vua và Xe", "Hậu và Xe", "Vua và Tượng"], answer: 1, explain: "Nhập thành là nước đi duy nhất trong cờ vua di chuyển cùng lúc cả quân Vua và quân Xe." },
-
     { id: "d22", level: "easy", topic: "Công nghệ, kinh tế", q: "Tổ hợp phím tắt nào trên máy tính Windows dùng để 'Sao chép' (Copy) dữ liệu?", options: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"], answer: 2, explain: "Ctrl + C là Copy, Ctrl + V là Paste (Dán), Ctrl + X là Cut (Cắt) và Ctrl + Z là Undo (Hoàn tác)." },
     { id: "d23", level: "medium", topic: "Công nghệ, kinh tế", q: "Trong kinh tế học, hiện tượng giá cả hàng hóa tăng liên tục làm giảm sức mua của đồng tiền gọi là gì?", options: ["Giảm phát", "Lạm phát", "Thặng dư", "Độc quyền"], answer: 1, explain: "Lạm phát (Inflation) xảy ra khi mức giá chung tăng lên, khiến cùng một số tiền mua được ít hàng hơn." },
     { id: "d24", level: "hard", topic: "Công nghệ, kinh tế", q: "Trong tin học, đơn vị '1 Byte' tiêu chuẩn tương đương với bao nhiêu 'Bit'?", options: ["4 bit", "8 bit", "16 bit", "1024 bit"], answer: 1, explain: "Theo chuẩn quốc tế hiện đại, 1 Byte = 8 bit (biểu diễn được 256 giá trị khác nhau)." },
-
     { id: "d25", level: "easy", topic: "Địa lý, lịch sử thế giới", q: "Quốc gia nào có diện tích lãnh thổ lớn nhất thế giới?", options: ["Trung Quốc", "Hoa Kỳ", "Nga", "Canada"], answer: 2, explain: "Liên bang Nga rộng hơn 17 triệu km², trải dài qua cả châu Âu và châu Á." },
     { id: "d26", level: "medium", topic: "Địa lý, lịch sử thế giới", q: "Kênh đào Suez (Ai Cập) nối liền Biển Đỏ với vùng biển nào sau đây?", options: ["Biển Đen", "Địa Trung Hải", "Biển Caspi", "Biển Ả Rập"], answer: 1, explain: "Kênh đào Suez nối Địa Trung Hải với Biển Đỏ, giúp tàu biển đi từ châu Âu sang châu Á không phải vòng qua châu Phi." },
     { id: "d27", level: "hard", topic: "Địa lý, lịch sử thế giới", q: "Thánh địa cổ trên núi Machu Picchu (Peru ngày nay) là công trình nổi tiếng của nền văn minh nào?", options: ["Maya", "Aztec", "Inca", "Ai Cập cổ đại"], answer: 2, explain: "Machu Picchu được đế chế Inca xây dựng vào thế kỷ 15 trên dãy núi Andes." },
-
     { id: "d28", level: "easy", topic: "Logic, mẹo vui, kiến thức lạ", q: "Một năm dương lịch bình thường có bao nhiêu tháng có ít nhất 28 ngày?", options: ["1 tháng", "6 tháng", "11 tháng", "Cả 12 tháng"], answer: 3, explain: "Cú lừa kinh điển: tháng nào trong năm cũng có ngày 28 cả!" },
     { id: "d29", level: "medium", topic: "Logic, mẹo vui, kiến thức lạ", q: "Trong một cuộc chạy đua, bạn vừa vượt qua người đang đứng vị trí thứ 2. Lúc này bạn đang đứng thứ mấy?", options: ["Thứ 1", "Thứ 2", "Thứ 3", "Đồng hạng nhất"], answer: 1, explain: "Bạn vượt qua người thứ 2 thì bạn chiếm đúng vị trí thứ 2 của họ, phía trước vẫn còn người thứ 1." },
     { id: "d30", level: "hard", topic: "Logic, mẹo vui, kiến thức lạ", q: "Một con ốc sên bò lên tường cao 10m. Ban ngày bò lên 3m, ban đêm tụt xuống 2m. Ngày thứ mấy ốc sên chạm đỉnh?", options: ["Ngày thứ 7", "Ngày thứ 8", "Ngày thứ 9", "Ngày thứ 10"], answer: 1, explain: "Hết 7 ngày đêm ốc sên lên được 7m. Sang ban ngày thứ 8 nó bò thêm 3m là chạm đúng 10m đỉnh tường rồi!" }
   ];
 
-  // ================= HỆ THỐNG ÂM THANH V3 (ÊM TAI • KHÔNG RÈ • CHUẨN TRƯỜNG QUAY) =================
+  // ================= HỆ THỐNG ÂM THANH V4 (ÊM TAI • KHÔNG RÈ) =================
   let audioCtx = null;
 
   function ensureAudio() {
@@ -923,7 +1319,6 @@
     if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
   }
 
-  // Nốt âm mềm có attack/release chống nổ "tách"
   function softNote(freq, dur, type = "sine", vol = 0.14, delay = 0, cutoff = 1400) {
     if (!audioCtx) return;
     const now = audioCtx.currentTime + delay;
@@ -953,29 +1348,24 @@
     ensureAudio();
     if (!audioCtx) return;
     if (name === "start") {
-      // Âm hiệu mở màn vào câu 1 êm sâu
       softNote(146.83, 0.7, "triangle", 0.16, 0, 600);
       softNote(220.0, 0.7, "sine", 0.14, 0.08, 900);
       softNote(293.66, 0.85, "sine", 0.14, 0.16, 1200);
       softNote(440.0, 0.9, "sine", 0.1, 0.25, 1600);
     } else if (name === "select") {
-      // Tiếng khóa đáp án trầm ấm
       softNote(196.0, 0.35, "triangle", 0.16, 0, 700);
       softNote(293.66, 0.45, "sine", 0.15, 0.09, 1000);
       softNote(392.0, 0.55, "sine", 0.11, 0.18, 1200);
     } else if (name === "correct") {
-      // Hợp âm thắng êm mượt như đàn chuông
       softNote(523.25, 0.28, "sine", 0.15, 0, 1800);
       softNote(659.25, 0.32, "sine", 0.15, 0.1, 2000);
       softNote(783.99, 0.55, "triangle", 0.15, 0.2, 1600);
       softNote(1046.5, 0.65, "sine", 0.1, 0.28, 2000);
     } else if (name === "milestone") {
-      // Qua mốc thưởng lớn
       [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
         softNote(f, 0.55, i % 2 === 0 ? "sine" : "triangle", 0.14, i * 0.09, 2000);
       });
     } else if (name === "wrong") {
-      // Báo sai trầm lắng, không rè chói
       softNote(220.0, 0.4, "triangle", 0.16, 0, 480);
       softNote(174.61, 0.55, "triangle", 0.17, 0.18, 420);
       softNote(130.81, 0.8, "sine", 0.18, 0.36, 360);
@@ -986,11 +1376,11 @@
     }
   }
 
-  // Nhạc nền trường quay êm ấm: Pad sâu + Nhịp tim trầm + Tích tắc gỗ dịu
   const BgmEngine = {
     mode: "idle",
     enabled: false,
     volume: 0.4,
+    ducking: false,
     masterGain: null,
     padFilter: null,
     padOsc1: null,
@@ -1013,7 +1403,6 @@
       this.padFilter.Q.value = 0.7;
       this.padFilter.connect(this.masterGain);
 
-      // 3 dao động sóng mềm (Sine + Triangle) tạo âm nền dày êm, tuyệt đối không rè
       this.padOsc1 = audioCtx.createOscillator();
       this.padOsc2 = audioCtx.createOscillator();
       this.padOsc3 = audioCtx.createOscillator();
@@ -1021,9 +1410,9 @@
       this.padOsc2.type = "triangle";
       this.padOsc3.type = "sine";
 
-      this.padOsc1.frequency.value = 73.42;  // D2
-      this.padOsc2.frequency.value = 110.0;  // A2
-      this.padOsc3.frequency.value = 146.83; // D3
+      this.padOsc1.frequency.value = 73.42;
+      this.padOsc2.frequency.value = 110.0;
+      this.padOsc3.frequency.value = 146.83;
 
       const padGain = audioCtx.createGain();
       padGain.gain.value = 0.24;
@@ -1037,7 +1426,6 @@
       this.padOsc3.start();
     },
 
-    // Tiếng nhịp tim trầm kiểu trống trường quay
     heartbeat(startFreq = 84, endFreq = 40, amp = 0.48, dur = 0.2) {
       if (!audioCtx || !this.masterGain) return;
       const now = audioCtx.currentTime;
@@ -1057,7 +1445,6 @@
       osc.stop(now + dur + 0.02);
     },
 
-    // Tiếng nốt mềm/tích tắc nhẹ (dùng sóng Sine êm tai)
     softPing(freq, dur = 0.16, amp = 0.14) {
       if (!audioCtx || !this.masterGain) return;
       const now = audioCtx.currentTime;
@@ -1093,9 +1480,9 @@
         return;
       }
 
-      // Ở sảnh chờ thì tự hạ nhẹ volume nền xuống cho MC nói chuyện thoải mái
-      const targetVol = mode === "lobby" ? this.volume * 0.55 : this.volume;
-      this.masterGain.gain.setTargetAtTime(targetVol, now, 0.2);
+      const baseVol = mode === "lobby" ? this.volume * 0.55 : this.volume;
+      const targetVol = this.ducking ? Math.max(0.015, baseVol * 0.22) : baseVol;
+      this.masterGain.gain.setTargetAtTime(targetVol, now, 0.16);
 
       if (this.mode === mode && this.enabled) return;
       this.mode = mode;
@@ -1135,13 +1522,11 @@
           this.heartbeat(88, 38, s % 2 === 0 ? 0.48 : 0.28, 0.17);
           this.softPing(notes[s % 4], 0.16, 0.13);
         } else if (this.mode === "locked") {
-          // Nhịp tim đôi "thình... thịch" chờ MC mở đáp án
           this.heartbeat(86, 38, 0.56, 0.18);
           setTimeout(() => {
             if (this.mode === "locked") this.heartbeat(72, 35, 0.38, 0.15);
           }, 220);
         } else if (this.mode === "urgent") {
-          // 10 giây cuối: nhịp tim nhanh + tích tắc đồng hồ êm (không chói tai)
           if (s % 2 === 0) {
             this.heartbeat(92, 42, 0.48, 0.15);
             this.softPing(659.25, 0.06, 0.14);
@@ -1150,6 +1535,174 @@
           }
         }
       }, cfg.ms);
+    },
+
+    setDucking(isDucking) {
+      this.ducking = Boolean(isDucking);
+      if (!audioCtx || !this.masterGain || !this.enabled || this.mode === "idle") return;
+      const now = audioCtx.currentTime;
+      const baseVol = this.mode === "lobby" ? this.volume * 0.55 : this.volume;
+      const targetVol = this.ducking ? Math.max(0.015, baseVol * 0.22) : baseVol;
+      this.masterGain.gain.setTargetAtTime(targetVol, now, 0.14);
+    }
+  };
+
+  // ================= HỆ THỐNG BOT ĐỌC CÂU HỎI (WEB SPEECH API • CHỈ ĐỌC ĐỀ) =================
+  const TtsEngine = {
+    supported: typeof window !== "undefined" && "speechSynthesis" in window,
+    voices: [],
+    currentToken: 0,
+    speakTimer: null,
+    watchdogTimer: null,
+
+    init() {
+      if (!this.supported) return;
+      const load = () => {
+        try {
+          this.voices = window.speechSynthesis.getVoices() || [];
+          this.reportVoicesToMC();
+        } catch (e) {}
+      };
+      load();
+      if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = load;
+      }
+    },
+
+    getVietnameseVoices() {
+      if (!this.voices.length && this.supported) {
+        try { this.voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+      }
+      return this.voices.filter(v =>
+        /^vi/i.test(v.lang || "") || /viet|việt/i.test(v.name || "")
+      );
+    },
+
+    reportVoicesToMC() {
+      if (!liveConn || !liveConn.open) return;
+      const viVoices = this.getVietnameseVoices().map(v => ({
+        name: v.name,
+        lang: v.lang
+      }));
+      liveConn.send({
+        type: "TTS_VOICES",
+        supported: this.supported,
+        voices: viVoices
+      });
+    },
+
+    prime() {
+      if (!this.supported) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(" ");
+        u.lang = "vi-VN";
+        u.volume = 0.01;
+        u.rate = 1.5;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    },
+
+    cleanQuestionText(rawQ, qNum) {
+      let s = String(rawQ || "").trim();
+      // Làm sạch ký tự để bot đọc tiếng Việt tự nhiên, giữ nguyên nghĩa câu hỏi
+      s = s.replace(/\.{3,}|…/g, ", chấm chấm, ");
+      s = s.replace(/[—–]/g, ", ");
+      s = s.replace(/["'“”‘’]/g, "");
+      s = s.replace(/\(([^)]+)\)/g, "$1, ");
+      s = s.replace(/\s+/g, " ").trim();
+      const prefix = qNum ? `Câu ${qNum}. ` : "";
+      return prefix + s;
+    },
+
+    setSpeakingUI(isSpeaking) {
+      const badge = document.getElementById("live-tts-badge");
+      if (badge) badge.classList.toggle("hidden", !isSpeaking);
+      BgmEngine.setDucking(isSpeaking);
+    },
+
+    stop(notifyToken = false) {
+      clearTimeout(this.speakTimer);
+      clearTimeout(this.watchdogTimer);
+      const prevToken = this.currentToken;
+      this.currentToken++;
+      if (this.supported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      this.setSpeakingUI(false);
+      if (notifyToken && prevToken && liveConn && liveConn.open) {
+        liveConn.send({ type: "TTS_DONE", token: prevToken, stopped: true });
+      }
+    },
+
+    speak(payload) {
+      const token = payload && payload.token ? payload.token : Date.now();
+      clearTimeout(this.speakTimer);
+      clearTimeout(this.watchdogTimer);
+      this.currentToken = token;
+
+      if (!this.supported || !payload || !payload.text) {
+        this.setSpeakingUI(false);
+        if (liveConn && liveConn.open) liveConn.send({ type: "TTS_DONE", token, unsupported: !this.supported });
+        return;
+      }
+
+      const spokenText = this.cleanQuestionText(payload.text, payload.qNum);
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+
+      // Đợi 60ms sau cancel() để tránh lỗi kẹt tiếng trên Chrome Android
+      this.speakTimer = setTimeout(() => {
+        if (this.currentToken !== token) return;
+        try {
+          const utter = new SpeechSynthesisUtterance(spokenText);
+          utter.lang = "vi-VN";
+          utter.rate = Math.max(0.75, Math.min(1.5, Number(payload.rate) || 1.05));
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+
+          const viList = this.getVietnameseVoices();
+          let picked = null;
+          if (payload.voiceName) {
+            picked = viList.find(v => v.name === payload.voiceName) || this.voices.find(v => v.name === payload.voiceName);
+          }
+          if (!picked && viList.length) {
+            // Ưu tiên giọng Google tiếng Việt nếu có
+            picked = viList.find(v => /google/i.test(v.name)) || viList[0];
+          }
+          if (picked) utter.voice = picked;
+
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            clearTimeout(this.watchdogTimer);
+            if (this.currentToken === token) {
+              this.setSpeakingUI(false);
+              if (liveConn && liveConn.open) {
+                liveConn.send({ type: "TTS_DONE", token });
+              }
+            }
+          };
+
+          utter.onstart = () => {
+            if (this.currentToken !== token) return;
+            this.setSpeakingUI(true);
+            if (liveConn && liveConn.open) liveConn.send({ type: "TTS_START", token });
+          };
+          utter.onend = finish;
+          utter.onerror = finish;
+
+          // Dự phòng tối đa 22s để không bao giờ kẹt ducking hay kẹt đồng hồ
+          const maxMs = Math.min(22000, Math.max(6000, spokenText.length * 145));
+          this.watchdogTimer = setTimeout(finish, maxMs);
+
+          this.setSpeakingUI(true);
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          this.setSpeakingUI(false);
+          if (liveConn && liveConn.open) liveConn.send({ type: "TTS_DONE", token });
+        }
+      }, 65);
     }
   };
 
@@ -1162,6 +1715,7 @@
   function startLiveMode() {
     document.getElementById("mode-select").classList.add("hidden");
     document.getElementById("live-view").classList.remove("hidden");
+    TtsEngine.init();
     initLivePeer();
   }
 
@@ -1182,9 +1736,10 @@
   async function unlockLiveAudio() {
     ensureAudio();
     BgmEngine.initNodes();
+    TtsEngine.init();
+    TtsEngine.prime();
     playSfx("lifeline");
 
-    // Xin bật toàn màn hình để ẩn thanh địa chỉ khi xoay dọc/ngang
     try {
       const el = document.documentElement;
       if (el.requestFullscreen) await el.requestFullscreen();
@@ -1230,32 +1785,64 @@
       conn.on("open", () => {
         document.getElementById("live-setup-overlay").classList.add("hidden");
         document.getElementById("live-dot").classList.add("connected");
+        TtsEngine.reportVoicesToMC();
       });
 
       conn.on("data", (msg) => {
         if (!msg || !msg.type) return;
         if (msg.type === "STATE") renderLiveState(msg.payload);
         if (msg.type === "SFX" && msg.enabled) playSfx(msg.sound);
+        if (msg.type === "TTS_SPEAK") TtsEngine.speak(msg.payload);
+        if (msg.type === "TTS_STOP") TtsEngine.stop(false);
         if (msg.type === "PING") conn.send({ type: "PONG" });
       });
 
       conn.on("close", () => {
         document.getElementById("live-dot").classList.remove("connected");
+        TtsEngine.stop(false);
         BgmEngine.sync("idle", false, 0.4);
       });
     });
   }
 
+  function applyLiveLayoutStyle(cfg) {
+    const view = document.getElementById("live-view");
+    const optsWrap = document.getElementById("live-options");
+    if (!view || !cfg) return;
+
+    view.classList.remove("layout-safe", "layout-wide", "layout-portrait");
+    view.classList.add("layout-" + (cfg.mode || "safe"));
+    view.classList.toggle("show-guide", Boolean(cfg.showGuide));
+
+    const root = document.documentElement;
+    root.style.setProperty("--live-safe-w", (cfg.widthPct || 58) + "vw");
+    root.style.setProperty("--live-scale", String((cfg.scalePct || 105) / 100));
+    root.style.setProperty("--live-bottom-pad", (cfg.bottomPct !== undefined ? cfg.bottomPct : 8) + "dvh");
+
+    if (optsWrap) {
+      const use2x2 = cfg.mode !== "portrait" && cfg.optCols === 2;
+      optsWrap.classList.toggle("grid-2x2", use2x2);
+    }
+  }
+
   function renderLiveState(s) {
     lastLiveState = s;
+    applyLiveLayoutStyle(s.liveLayout);
 
     const lobbyEl = document.getElementById("live-lobby");
     const stageEl = document.getElementById("live-game-stage");
 
+    const showTitle = (s.showTitle || "AI LÀ THÁNH PHÁN").toUpperCase();
+    const titleEl = document.getElementById("live-lobby-title");
+    const emblemEl = document.getElementById("live-emblem-text");
+    if (titleEl) titleEl.textContent = showTitle;
+    if (emblemEl) emblemEl.innerHTML = formatEmblemHtml(showTitle);
+
     if (s.phase === "lobby") {
+      TtsEngine.stop(false);
       lobbyEl.classList.remove("hidden");
       stageEl.classList.add("hidden");
-      document.getElementById("live-lobby-sub").textContent = s.lobbySub || "Đang chờ người chơi lên ghế nóng...";
+      document.getElementById("live-lobby-sub").textContent = s.lobbySub || "Đang tìm Thánh Phán lên ghế nóng...";
       BgmEngine.sync(s.bgmMode, s.bgmEnabled, s.bgmVolume);
       return;
     }
@@ -1277,7 +1864,17 @@
 
     if (s.question) {
       document.getElementById("live-topic").textContent = s.question.topic || "Tổng hợp";
-      document.getElementById("live-question").textContent = s.question.q;
+      const qEl = document.getElementById("live-question");
+      const shouldHideText = Boolean(s.hideQuestionOnLive) && s.phase !== "revealed";
+      if (shouldHideText) {
+        qEl.textContent = s.ttsEnabled
+          ? "🔊 NGHE BOT ĐỌC CÂU HỎI • CHỐT NHANH!"
+          : "🎙️ LẮNG NGHE MC ĐỌC CÂU HỎI • CHỐT NHANH!";
+        qEl.classList.add("audio-only");
+      } else {
+        qEl.textContent = s.question.q;
+        qEl.classList.remove("audio-only");
+      }
 
       const optsWrap = document.getElementById("live-options");
       optsWrap.innerHTML = s.question.options.map((text, idx) => {
@@ -1312,33 +1909,352 @@
   let questionPool = [];
   let usedQuestionIds = new Set();
   let recentTopics = [];
-  let banterBag = [];
+
+  // Túi trộn riêng cho 4 tâm trạng cà khịa (chống lặp tới khi hết sạch kho)
+  const banterBags = { asking: [], locked: [], correct: [], wrong: [] };
+  let currentBanterMood = "asking";
+
+  const DEFAULT_LIVE_LAYOUT = {
+    mode: "safe",     // safe (gom giữa chống cắt) | wide (full 16:9) | portrait (1 cột gọn)
+    optCols: 2,       // 2 (2x2) hoặc 1 (1 cột)
+    widthPct: 58,     // % chiều rộng vùng an toàn chính giữa khi xoay ngang
+    scalePct: 105,    // % cỡ chữ máy Live
+    bottomPct: 8,     // % đẩy lên tránh khung chat đáy
+    showGuide: false  // bật viền nét đứt để test khung cắt
+  };
+
+  let ttsTokenCounter = 0;
+  let activeTtsToken = 0;
+  let ttsFallbackTimer = null;
 
   let gameState = {
     qIndex: 0,
     question: null,
     selected: null,
-    phase: "lobby", // lobby | asking | locked | revealed
-    lobbySub: "Đang chờ người chơi lên ghế nóng...",
+    phase: "lobby",
+    showTitle: "AI LÀ THÁNH PHÁN",
+    lobbySub: "Đang tìm Thánh Phán lên ghế nóng...",
     eliminated: [],
-    duration: 45,
-    timeLeft: 45,
+    duration: 35,
+    timeLeft: 35,
     timerRunning: false,
     autoStartTimer: true,
     sfxEnabled: true,
     bgmEnabled: true,
     bgmVolume: 0.4,
+    ttsEnabled: true,
+    ttsWaitTimer: true,
+    ttsRate: 1.05,
+    ttsVoiceName: "",
     showExplainOnLive: false,
+    hideQuestionOnLive: false,
     bannerHtml: "",
+    liveLayout: { ...DEFAULT_LIVE_LAYOUT },
     lifelines: { fifty: false, audience: false, call: false, swap: false }
   };
 
   async function startMCMode() {
     document.getElementById("mode-select").classList.add("hidden");
     document.getElementById("mc-view").classList.remove("hidden");
+    loadSavedLayoutSettings();
+    loadSavedBrandAndTtsSettings();
+    renderLayoutControls();
+    renderBrandAndTtsControls();
     await loadQuestionPool();
     mcPeer = new Peer();
     goToLobby();
+  }
+
+  // --- LƯU & ĐIỀU KHIỂN KHUNG LIVE TỪ MÁY MC ---
+  function loadSavedLayoutSettings() {
+    try {
+      const saved = localStorage.getItem("altp_live_layout_v4");
+      if (saved) {
+        gameState.liveLayout = { ...DEFAULT_LIVE_LAYOUT, ...JSON.parse(saved) };
+      }
+    } catch (e) {}
+  }
+
+  function saveLayoutSettings() {
+    try {
+      localStorage.setItem("altp_live_layout_v4", JSON.stringify(gameState.liveLayout));
+    } catch (e) {}
+  }
+
+  function renderLayoutControls() {
+    const l = gameState.liveLayout;
+    ["safe", "wide", "portrait"].forEach(m => {
+      const b = document.getElementById("btn-layout-" + m);
+      if (b) b.classList.toggle("btn-primary", l.mode === m);
+    });
+    const colBtn = document.getElementById("btn-opt-cols");
+    if (colBtn) colBtn.textContent = "Bố cục đáp án: " + (l.optCols === 2 ? "2×2" : "1 cột");
+
+    const gBtn = document.getElementById("btn-guide-toggle");
+    if (gBtn) {
+      gBtn.textContent = "🔲 Viền căn khung: " + (l.showGuide ? "Bật" : "Tắt");
+      gBtn.classList.toggle("btn-gold", l.showGuide);
+    }
+
+    document.getElementById("live-width-slider").value = l.widthPct;
+    document.getElementById("live-width-label").textContent = l.widthPct + "%";
+    document.getElementById("live-scale-slider").value = l.scalePct;
+    document.getElementById("live-scale-label").textContent = l.scalePct + "%";
+    document.getElementById("live-bottom-slider").value = l.bottomPct;
+    document.getElementById("live-bottom-label").textContent = l.bottomPct + "%";
+  }
+
+  function setLiveLayout(mode) {
+    gameState.liveLayout.mode = mode;
+    if (mode === "safe") {
+      gameState.liveLayout.widthPct = 58;
+      gameState.liveLayout.bottomPct = 8;
+      gameState.liveLayout.optCols = 2;
+    } else if (mode === "wide") {
+      gameState.liveLayout.widthPct = 96;
+      gameState.liveLayout.bottomPct = 6;
+      gameState.liveLayout.optCols = 2;
+    } else if (mode === "portrait") {
+      gameState.liveLayout.widthPct = 52;
+      gameState.liveLayout.bottomPct = 8;
+      gameState.liveLayout.optCols = 1;
+    }
+    saveLayoutSettings();
+    renderLayoutControls();
+    syncToLive();
+  }
+
+  function toggleOptCols() {
+    gameState.liveLayout.optCols = gameState.liveLayout.optCols === 2 ? 1 : 2;
+    saveLayoutSettings();
+    renderLayoutControls();
+    syncToLive();
+  }
+
+  function toggleSafeGuide() {
+    gameState.liveLayout.showGuide = !gameState.liveLayout.showGuide;
+    saveLayoutSettings();
+    renderLayoutControls();
+    syncToLive();
+  }
+
+  function updateLiveWidth(val) {
+    gameState.liveLayout.widthPct = Number(val);
+    document.getElementById("live-width-label").textContent = val + "%";
+    saveLayoutSettings();
+    syncToLive();
+  }
+
+  function updateLiveScale(val) {
+    gameState.liveLayout.scalePct = Number(val);
+    document.getElementById("live-scale-label").textContent = val + "%";
+    saveLayoutSettings();
+    syncToLive();
+  }
+
+  function updateLiveBottom(val) {
+    gameState.liveLayout.bottomPct = Number(val);
+    document.getElementById("live-bottom-label").textContent = val + "%";
+    saveLayoutSettings();
+    syncToLive();
+  }
+
+  // --- LƯU & ĐIỀU KHIỂN TÊN SHOW + BOT ĐỌC ĐỀ ---
+  function loadSavedBrandAndTtsSettings() {
+    try {
+      const saved = localStorage.getItem("altp_brand_tts_v5");
+      if (saved) {
+        const d = JSON.parse(saved);
+        if (d.showTitle) gameState.showTitle = d.showTitle;
+        if (d.lobbySub) gameState.lobbySub = d.lobbySub;
+        if (typeof d.ttsEnabled === "boolean") gameState.ttsEnabled = d.ttsEnabled;
+        if (typeof d.ttsWaitTimer === "boolean") gameState.ttsWaitTimer = d.ttsWaitTimer;
+        if (d.ttsRate) gameState.ttsRate = Number(d.ttsRate) || 1.05;
+        if (typeof d.ttsVoiceName === "string") gameState.ttsVoiceName = d.ttsVoiceName;
+      }
+    } catch (e) {}
+  }
+
+  function saveBrandAndTtsSettings() {
+    try {
+      localStorage.setItem("altp_brand_tts_v5", JSON.stringify({
+        showTitle: gameState.showTitle,
+        lobbySub: gameState.lobbySub,
+        ttsEnabled: gameState.ttsEnabled,
+        ttsWaitTimer: gameState.ttsWaitTimer,
+        ttsRate: gameState.ttsRate,
+        ttsVoiceName: gameState.ttsVoiceName
+      }));
+    } catch (e) {}
+  }
+
+  function renderBrandAndTtsControls() {
+    const tIn = document.getElementById("mc-show-title-input");
+    const sIn = document.getElementById("mc-lobby-sub-input");
+    if (tIn) tIn.value = gameState.showTitle;
+    if (sIn) sIn.value = gameState.lobbySub;
+
+    const btnTts = document.getElementById("btn-tts-toggle");
+    if (btnTts) {
+      btnTts.textContent = gameState.ttsEnabled ? "🤖 Bot đọc đề: Bật" : "🔇 Bot đọc đề: Tắt";
+      btnTts.classList.toggle("btn-green", gameState.ttsEnabled);
+    }
+
+    const btnWait = document.getElementById("btn-tts-wait");
+    if (btnWait) {
+      btnWait.textContent = "⏱️ Đọc xong chạy giờ: " + (gameState.ttsWaitTimer ? "Bật" : "Tắt");
+      btnWait.classList.toggle("btn-green", gameState.ttsWaitTimer);
+    }
+
+    const rateSlider = document.getElementById("tts-rate-slider");
+    const rateLabel = document.getElementById("tts-rate-label");
+    if (rateSlider) rateSlider.value = Math.round(gameState.ttsRate * 100);
+    if (rateLabel) rateLabel.textContent = gameState.ttsRate.toFixed(2) + "x";
+  }
+
+  function updateShowTitle() {
+    const val = document.getElementById("mc-show-title-input").value.trim();
+    gameState.showTitle = (val || "AI LÀ THÁNH PHÁN").toUpperCase();
+    document.getElementById("mc-show-title-input").value = gameState.showTitle;
+    saveBrandAndTtsSettings();
+    syncToLive();
+  }
+
+  function applyShowPreset(title, sub) {
+    gameState.showTitle = title.toUpperCase();
+    gameState.lobbySub = sub;
+    document.getElementById("mc-show-title-input").value = gameState.showTitle;
+    document.getElementById("mc-lobby-sub-input").value = gameState.lobbySub;
+    saveBrandAndTtsSettings();
+    syncToLive();
+  }
+
+  function setMcTtsStatus(text, color = "#bae6fd") {
+    const el = document.getElementById("mc-tts-status");
+    if (el) {
+      el.textContent = text;
+      el.style.color = color;
+    }
+  }
+
+  function populateVoiceSelect(supported, voices) {
+    const sel = document.getElementById("tts-voice-select");
+    if (!sel) return;
+    if (!supported) {
+      sel.innerHTML = `<option value="">Máy Live không hỗ trợ đọc</option>`;
+      setMcTtsStatus("Bot: Máy Live không hỗ trợ", "#f87171");
+      return;
+    }
+    const list = Array.isArray(voices) ? voices : [];
+    const opts = [`<option value="">Giọng Việt: Tự động (${list.length})</option>`];
+    list.forEach(v => {
+      const selected = v.name === gameState.ttsVoiceName ? " selected" : "";
+      opts.push(`<option value="${escapeHtml(v.name)}"${selected}>${escapeHtml(v.name)}</option>`);
+    });
+    sel.innerHTML = opts.join("");
+    setMcTtsStatus(list.length ? `Bot: Sẵn sàng (${list.length} giọng Việt)` : "Bot: Sẵn sàng (mặc định)", "#4ade80");
+  }
+
+  function toggleTts() {
+    gameState.ttsEnabled = !gameState.ttsEnabled;
+    if (!gameState.ttsEnabled) stopTtsOnLive();
+    saveBrandAndTtsSettings();
+    renderBrandAndTtsControls();
+    syncToLive();
+  }
+
+  function toggleTtsWaitTimer() {
+    gameState.ttsWaitTimer = !gameState.ttsWaitTimer;
+    saveBrandAndTtsSettings();
+    renderBrandAndTtsControls();
+  }
+
+  function updateTtsRate(val) {
+    gameState.ttsRate = Number(val) / 100;
+    document.getElementById("tts-rate-label").textContent = gameState.ttsRate.toFixed(2) + "x";
+    saveBrandAndTtsSettings();
+  }
+
+  function updateTtsVoice(val) {
+    gameState.ttsVoiceName = String(val || "");
+    saveBrandAndTtsSettings();
+  }
+
+  function speakCurrentQuestionOnLive(waitForTimerAfter = false) {
+    clearTimeout(ttsFallbackTimer);
+    if (!gameState.question || !mcConn || !mcConn.open) {
+      if (waitForTimerAfter && gameState.autoStartTimer && gameState.phase === "asking") {
+        startTimer();
+      }
+      return;
+    }
+
+    ttsTokenCounter++;
+    const token = ttsTokenCounter;
+    activeTtsToken = token;
+
+    mcConn.send({
+      type: "TTS_SPEAK",
+      payload: {
+        token,
+        qNum: gameState.qIndex + 1,
+        text: gameState.question.q,
+        rate: gameState.ttsRate,
+        voiceName: gameState.ttsVoiceName
+      }
+    });
+    setMcTtsStatus("Bot: 🔊 Đang đọc câu hỏi...", "#f5c542");
+
+    if (waitForTimerAfter) {
+      // An toàn tuyệt đối: nếu máy Live không gửi TTS_DONE thì tự chạy giờ sau thời gian ước tính
+      const estMs = Math.min(18000, Math.max(4500, Math.round((gameState.question.q.length * 95) / gameState.ttsRate) + 1800));
+      ttsFallbackTimer = setTimeout(() => {
+        if (activeTtsToken === token && gameState.phase === "asking" && !gameState.timerRunning && gameState.autoStartTimer) {
+          setMcTtsStatus("Bot: Đọc xong • Đang đếm giờ", "#4ade80");
+          startTimer();
+        }
+      }, estMs);
+    }
+  }
+
+  function speakCurrentQuestionManual() {
+    if (!gameState.question) return;
+    if (!mcConn || !mcConn.open) {
+      alert("Chưa kết nối tới máy Live.");
+      return;
+    }
+    speakCurrentQuestionOnLive(false);
+  }
+
+  function stopTtsOnLive() {
+    clearTimeout(ttsFallbackTimer);
+    activeTtsToken = 0;
+    if (mcConn && mcConn.open) {
+      mcConn.send({ type: "TTS_STOP" });
+    }
+    setMcTtsStatus("Bot: Đã dừng", "#94a3b8");
+  }
+
+  // --- QUẢN LÝ & XÁO TRỘN CÂU HỎI ---
+  function shuffleQuestionOptionsCopy(q) {
+    if (!q || !Array.isArray(q.options) || q.options.length !== 4) return q;
+    const copy = { ...q, options: [...q.options] };
+    const keepOrder = copy.options.some(opt =>
+      /(cả a|cả b|cả 2|cả hai|cả ba|cả 3|tất cả đều|tất cả các đáp án|đáp án trên|không có đáp án nào)/i.test(String(opt))
+    );
+    if (keepOrder) return copy;
+
+    const items = copy.options.map((text, idx) => ({ text, ok: idx === Number(copy.answer) }));
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    const newAns = items.findIndex(x => x.ok);
+    if (newAns !== -1) {
+      copy.options = items.map(x => x.text);
+      copy.answer = newAns;
+    }
+    return copy;
   }
 
   function normalizeQuestion(raw, idx) {
@@ -1442,11 +2358,29 @@
 
     mcConn.on("open", () => {
       setMcStatus("● Đã kết nối máy Live (" + code + ")", true);
+      setMcTtsStatus("Bot: Đã kết nối máy Live", "#4ade80");
       syncToLive();
       clearInterval(pingInterval);
       pingInterval = setInterval(() => {
         if (mcConn && mcConn.open) mcConn.send({ type: "PING" });
       }, 5000);
+    });
+
+    mcConn.on("data", (msg) => {
+      if (!msg || !msg.type) return;
+      if (msg.type === "TTS_VOICES") {
+        populateVoiceSelect(msg.supported, msg.voices);
+      } else if (msg.type === "TTS_START") {
+        setMcTtsStatus("Bot: 🔊 Đang đọc câu hỏi...", "#f5c542");
+      } else if (msg.type === "TTS_DONE") {
+        if (msg.token && msg.token === activeTtsToken) {
+          clearTimeout(ttsFallbackTimer);
+          setMcTtsStatus("Bot: Sẵn sàng", "#4ade80");
+          if (gameState.phase === "asking" && gameState.autoStartTimer && gameState.ttsWaitTimer && !gameState.timerRunning) {
+            startTimer();
+          }
+        }
+      }
     });
 
     mcConn.on("close", () => {
@@ -1492,7 +2426,9 @@
 
     const safePayload = {
       phase: gameState.phase,
+      showTitle: gameState.showTitle,
       lobbySub: gameState.lobbySub,
+      ttsEnabled: gameState.ttsEnabled,
       qIndex: gameState.qIndex,
       question: gameState.question ? {
         q: gameState.question.q,
@@ -1505,6 +2441,8 @@
       timeLeft: gameState.timeLeft,
       lifelines: gameState.lifelines,
       bannerHtml: gameState.bannerHtml,
+      hideQuestionOnLive: gameState.hideQuestionOnLive,
+      liveLayout: gameState.liveLayout,
       bgmMode,
       bgmEnabled: gameState.bgmEnabled,
       bgmVolume: gameState.bgmVolume
@@ -1537,12 +2475,13 @@
     usedQuestionIds.add(chosen.id);
     recentTopics.push(chosen.topic);
     if (recentTopics.length > 5) recentTopics.shift();
-    return chosen;
+    return shuffleQuestionOptionsCopy(chosen);
   }
 
   // --- CHUYỂN ĐỔI SẢNH CHỜ & VÀO GAME ---
   function goToLobby() {
     stopTimer();
+    stopTtsOnLive();
     gameState.phase = "lobby";
     gameState.bannerHtml = "";
     document.getElementById("mc-lobby-panel").classList.remove("hidden");
@@ -1551,7 +2490,8 @@
   }
 
   function updateLobbySub() {
-    gameState.lobbySub = document.getElementById("mc-lobby-sub-input").value.trim() || "Đang chờ người chơi lên ghế nóng...";
+    gameState.lobbySub = document.getElementById("mc-lobby-sub-input").value.trim() || "Đang tìm Thánh Phán lên ghế nóng...";
+    saveBrandAndTtsSettings();
     syncToLive();
   }
 
@@ -1568,6 +2508,7 @@
 
   function loadQuestionForIndex(index, excludeTopic = null) {
     stopTimer();
+    stopTtsOnLive();
     gameState.qIndex = index;
     gameState.question = pickQuestion(index, excludeTopic);
     gameState.selected = null;
@@ -1575,14 +2516,17 @@
     gameState.eliminated = [];
     gameState.timeLeft = gameState.duration;
     gameState.bannerHtml = "";
-    rollBanter();
+    setBanterMood("asking");
     renderMC();
 
-    // Tự động đếm ngược ngay khi vào câu
-    if (gameState.autoStartTimer) {
-      startTimer();
-    } else {
+    const canBotRead = gameState.ttsEnabled && mcConn && mcConn.open;
+    if (canBotRead && gameState.ttsWaitTimer && gameState.autoStartTimer) {
       syncToLive();
+      speakCurrentQuestionOnLive(true);
+    } else {
+      if (gameState.autoStartTimer) startTimer();
+      else syncToLive();
+      if (canBotRead) speakCurrentQuestionOnLive(false);
     }
   }
 
@@ -1591,7 +2535,9 @@
     gameState.selected = idx;
     gameState.phase = "locked";
     stopTimer();
+    stopTtsOnLive();
     sendSfx("select");
+    setBanterMood("locked");
     renderMC();
     syncToLive();
   }
@@ -1599,11 +2545,18 @@
   function revealAnswer() {
     if (!gameState.question) return;
     stopTimer();
+    stopTtsOnLive();
     gameState.phase = "revealed";
     const isCorrect = gameState.selected === gameState.question.answer;
     const isMilestone = [4, 9, 14].includes(gameState.qIndex);
-    if (isCorrect) sendSfx(isMilestone ? "milestone" : "correct");
-    else sendSfx("wrong");
+
+    if (isCorrect) {
+      sendSfx(isMilestone ? "milestone" : "correct");
+      setBanterMood("correct");
+    } else {
+      sendSfx("wrong");
+      setBanterMood("wrong");
+    }
 
     if (gameState.showExplainOnLive) {
       gameState.bannerHtml = `<strong>Giải thích:</strong> ${escapeHtml(gameState.question.explain)}`;
@@ -1614,7 +2567,7 @@
 
   function nextQuestion() {
     if (gameState.qIndex >= 14) {
-      alert("Đã chinh phục đủ 15 câu! Bấm 'Về sảnh chờ' hoặc 'Chơi lại từ Câu 1'.");
+      alert("Đã chinh phục đủ 15 câu! Bấm 'Sảnh chờ' hoặc 'Chơi lại từ Câu 1'.");
       return;
     }
     loadQuestionForIndex(gameState.qIndex + 1);
@@ -1647,6 +2600,7 @@
       } else {
         stopTimer();
         sendSfx("wrong");
+        setBanterMood("wrong");
         syncToLive();
       }
     }, 1000);
@@ -1732,7 +2686,7 @@
     loadQuestionForIndex(gameState.qIndex, gameState.question ? gameState.question.topic : null);
   }
 
-  // ================= ĐIỀU KHIỂN ÂM THANH & LỜI BÌNH =================
+  // ================= ĐIỀU KHIỂN ÂM THANH, CHỐNG CHEAT & CÀ KHỊA =================
   function toggleBgm() {
     gameState.bgmEnabled = !gameState.bgmEnabled;
     const btn = document.getElementById("btn-bgm-toggle");
@@ -1754,16 +2708,62 @@
 
   function toggleExplainOnLive() {
     gameState.showExplainOnLive = !gameState.showExplainOnLive;
-    document.getElementById("btn-show-exp").textContent = "👁️ Giải thích Live: " + (gameState.showExplainOnLive ? "Bật" : "Tắt");
+    const btn = document.getElementById("btn-show-exp");
+    btn.textContent = "👁️ G.thích: " + (gameState.showExplainOnLive ? "Bật" : "Tắt");
+    btn.classList.toggle("btn-primary", gameState.showExplainOnLive);
     if (gameState.phase === "revealed") {
       gameState.bannerHtml = gameState.showExplainOnLive ? `<strong>Giải thích:</strong> ${escapeHtml(gameState.question.explain)}` : "";
       syncToLive();
     }
   }
 
+  function toggleHideQuestionOnLive() {
+    gameState.hideQuestionOnLive = !gameState.hideQuestionOnLive;
+    const btn = document.getElementById("btn-hide-q");
+    btn.textContent = "🙈 Ẩn đề: " + (gameState.hideQuestionOnLive ? "Bật" : "Tắt");
+    btn.classList.toggle("btn-gold", gameState.hideQuestionOnLive);
+    syncToLive();
+  }
+
+  function setBanterMood(mood) {
+    if (!MC_BANTERS[mood]) mood = "asking";
+    currentBanterMood = mood;
+
+    const box = document.getElementById("mc-banter-box");
+    const title = document.getElementById("mc-banter-title");
+    if (box) {
+      box.classList.remove("mood-asking", "mood-locked", "mood-correct", "mood-wrong");
+      box.classList.add("mood-" + mood);
+    }
+
+    const meta = {
+      asking:  { text: "🎙️ Cà khịa • Đang hỏi:", color: "#f5c542" },
+      locked:  { text: "⏳ Cà khịa • Đã khóa đáp án:", color: "#fbbf24" },
+      correct: { text: "🎉 Cà khịa • Người chơi chọn ĐÚNG!", color: "#4ade80" },
+      wrong:   { text: "💀 Cà khịa • Người chơi chọn SAI!", color: "#f87171" }
+    }[mood];
+
+    if (title) {
+      title.textContent = meta.text;
+      title.style.color = meta.color;
+    }
+
+    ["asking", "locked", "correct", "wrong"].forEach(m => {
+      const tab = document.getElementById("btab-" + m);
+      if (tab) tab.classList.toggle("active", m === mood);
+    });
+
+    rollBanter();
+  }
+
   function rollBanter() {
-    if (!banterBag.length) banterBag = [...MC_BANTERS].sort(() => Math.random() - 0.5);
-    document.getElementById("mc-banter-text").textContent = banterBag.pop();
+    const mood = currentBanterMood || "asking";
+    const pool = MC_BANTERS[mood] || MC_BANTERS.asking;
+    if (!banterBags[mood] || !banterBags[mood].length) {
+      banterBags[mood] = [...pool].sort(() => Math.random() - 0.5);
+    }
+    const el = document.getElementById("mc-banter-text");
+    if (el) el.textContent = banterBags[mood].pop();
   }
 
   function renderMC() {
@@ -1894,50 +2894,15 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
-const _shuffledSet = new WeakSet();
-function shuffleQuestionOptions(q) {
-  if (!q || _shuffledSet.has(q) || !Array.isArray(q.options) || q.options.length !== 4) return q;
-  _shuffledSet.add(q);
-  const keepOrder = q.options.some(opt =>
-    /(cả a|cả b|cả 2|cả hai|cả ba|cả 3|tất cả đều|tất cả các đáp án|đáp án trên|không có đáp án nào)/i.test(String(opt))
-  );
-  if (keepOrder) return q;
-  const items = q.options.map((text, idx) => ({ text, ok: idx === Number(q.answer) }));
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [items[i], items[j]] = [items[j], items[i]];
-  }
-  const newAns = items.findIndex(x => x.ok);
-  if (newAns !== -1) {
-    q.options = items.map(x => x.text);
-    q.answer = newAns;
-  }
-  return q;
-}
-function shuffleAllPool() {
-  if (typeof questionPool !== "undefined" && Array.isArray(questionPool)) {
-    questionPool.forEach(shuffleQuestionOptions);
-  }
-}
-try {
-  if (typeof dedupeQuestions === "function") {
-    const _origDedupe = dedupeQuestions;
-    dedupeQuestions = function(...args) {
-      const res = _origDedupe.apply(this, args);
-      if (Array.isArray(res)) res.forEach(shuffleQuestionOptions);
-      return res;
-    };
-  }
-  if (typeof updatePoolStatsUI === "function") {
-    const _origUpdateStats = updatePoolStatsUI;
-    updatePoolStatsUI = function(...args) {
-      shuffleAllPool();
-      return _origUpdateStats.apply(this, args);
-    };
-  }
-} catch (e) {}
-shuffleAllPool();
 
+  function formatEmblemHtml(title) {
+    const clean = String(title || "AI LÀ THÁNH PHÁN").trim().toUpperCase();
+    const shortPart = clean.replace(/^AI\s+LÀ\s+/i, "").trim() || clean;
+    const words = shortPart.split(/\s+/);
+    if (words.length <= 1) return escapeHtml(shortPart);
+    const mid = Math.ceil(words.length / 2);
+    return escapeHtml(words.slice(0, mid).join(" ")) + "<br>" + escapeHtml(words.slice(mid).join(" "));
+  }
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("mode") === "live") startLiveMode();
