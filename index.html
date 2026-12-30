@@ -1352,18 +1352,40 @@
     { id: "d30", level: "hard", topic: "Logic, mẹo vui, kiến thức lạ", q: "Một con ốc sên bò lên tường cao 10m. Ban ngày bò lên 3m, ban đêm tụt xuống 2m. Ngày thứ mấy ốc sên chạm đỉnh?", options: ["Ngày thứ 7", "Ngày thứ 8", "Ngày thứ 9", "Ngày thứ 10"], answer: 1, explain: "Hết 7 ngày đêm ốc sên lên được 7m. Sang ban ngày thứ 8 nó bò thêm 3m là chạm đúng 10m đỉnh tường rồi!" }
   ];
 
-  // ================= HỆ THỐNG ÂM THANH V4 (ÊM TAI • KHÔNG RÈ) =================
+   // ================= HỆ THỐNG ÂM THANH V8 (AI LÀ TRIỆU PHÚ x TẤU HÀI • CHỐNG RÈ) =================
   let audioCtx = null;
+  let sfxBus = null;
+  let sharedNoiseBuf = null;
 
   function ensureAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
     }
-    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    if (!audioCtx) return;
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    if (!sfxBus) {
+      const comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -14;
+      comp.knee.value = 18;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.12;
+      comp.connect(audioCtx.destination);
+      sfxBus = comp;
+    }
+
+    if (!sharedNoiseBuf) {
+      const len = Math.floor(audioCtx.sampleRate * 0.5);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      sharedNoiseBuf = buf;
+    }
   }
 
-  function softNote(freq, dur, type = "sine", vol = 0.14, delay = 0, cutoff = 1400) {
+  function softNote(freq, dur, type = "sine", vol = 0.15, delay = 0, cutoff = 1800, dest = null) {
     if (!audioCtx) return;
     const now = audioCtx.currentTime + delay;
     const osc = audioCtx.createOscillator();
@@ -1377,46 +1399,187 @@
     filter.frequency.setValueAtTime(cutoff, now);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(vol, now + Math.min(0.025, dur * 0.2));
+    gain.gain.linearRampToValueAtTime(vol, now + Math.min(0.018, dur * 0.2));
     gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
     osc.connect(filter);
     filter.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(dest || sfxBus || audioCtx.destination);
 
     osc.start(now);
+    osc.stop(now + dur + 0.04);
+  }
+
+  function playNoiseHit(dur = 0.06, vol = 0.12, delay = 0, freq = 2200, filterType = "bandpass", dest = null) {
+    if (!audioCtx || !sharedNoiseBuf) return;
+    const now = audioCtx.currentTime + delay;
+    const src = audioCtx.createBufferSource();
+    src.buffer = sharedNoiseBuf;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = filterType;
+    filter.frequency.setValueAtTime(freq, now);
+    filter.Q.value = filterType === "bandpass" ? 2.2 : 0.8;
+
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(dest || sfxBus || audioCtx.destination);
+
+    src.start(now);
+    src.stop(now + dur + 0.02);
+  }
+
+  function playBassBoom(startFreq = 115, endFreq = 38, dur = 0.45, vol = 0.34, delay = 0, dest = null) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(startFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(24, endFreq), now + dur);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    osc.connect(gain);
+    gain.connect(dest || sfxBus || audioCtx.destination);
+    osc.start(now);
     osc.stop(now + dur + 0.03);
+  }
+
+  function playBrassWah(freq, endFreq, dur, delay = 0, vol = 0.17, wobble = false) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq && endFreq !== freq) {
+      osc.frequency.linearRampToValueAtTime(endFreq, now + dur);
+    }
+
+    if (wobble) {
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.frequency.setValueAtTime(6.2, now);
+      lfoGain.gain.setValueAtTime(6.5, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+      lfo.start(now);
+      lfo.stop(now + dur + 0.05);
+    }
+
+    filter.type = "lowpass";
+    filter.Q.value = 3.2;
+    filter.frequency.setValueAtTime(420, now);
+    filter.frequency.linearRampToValueAtTime(1450, now + 0.08);
+    filter.frequency.exponentialRampToValueAtTime(360, now + dur);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.035);
+    gain.gain.setValueAtTime(vol * 0.85, now + Math.max(0.05, dur * 0.72));
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(sfxBus || audioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now + dur + 0.05);
+  }
+
+  function playBoing(delay = 0, vol = 0.2) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(175, now);
+    osc.frequency.exponentialRampToValueAtTime(470, now + 0.09);
+    osc.frequency.exponentialRampToValueAtTime(250, now + 0.16);
+    osc.frequency.exponentialRampToValueAtTime(560, now + 0.25);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+
+    osc.connect(gain);
+    gain.connect(sfxBus || audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.38);
   }
 
   function playSfx(name) {
     ensureAudio();
     if (!audioCtx) return;
+
     if (name === "start") {
-      softNote(146.83, 0.7, "triangle", 0.16, 0, 600);
-      softNote(220.0, 0.7, "sine", 0.14, 0.08, 900);
-      softNote(293.66, 0.85, "sine", 0.14, 0.16, 1200);
-      softNote(440.0, 0.9, "sine", 0.1, 0.25, 1600);
+      // Nhạc hiệu mở màn ghế nóng ALTP + nháy chuông vui
+      playBassBoom(120, 38, 0.55, 0.35, 0);
+      playNoiseHit(0.18, 0.09, 0.02, 1200, "lowpass");
+      softNote(146.83, 0.75, "sawtooth", 0.11, 0.04, 850);
+      softNote(220.0, 0.7, "triangle", 0.14, 0.14, 1200);
+      softNote(293.66, 0.75, "sawtooth", 0.11, 0.24, 1400);
+      softNote(440.0, 0.85, "triangle", 0.15, 0.34, 1800);
+      softNote(587.33, 0.6, "sine", 0.14, 0.44, 2400);
+      softNote(880.0, 0.45, "sine", 0.1, 0.52, 2800);
     } else if (name === "select") {
-      softNote(196.0, 0.35, "triangle", 0.16, 0, 700);
-      softNote(293.66, 0.45, "sine", 0.15, 0.09, 1000);
-      softNote(392.0, 0.55, "sine", 0.11, 0.18, 1200);
+      // Khóa đáp án: Cú BÙM chuẩn ALTP + 2 nhịp kịch tính
+      playBassBoom(130, 36, 0.52, 0.38, 0);
+      playNoiseHit(0.09, 0.11, 0, 900, "bandpass");
+      softNote(146.83, 0.45, "sawtooth", 0.12, 0.03, 720);
+      softNote(220.0, 0.55, "triangle", 0.15, 0.12, 1000);
+      softNote(293.66, 0.65, "sine", 0.13, 0.2, 1300);
     } else if (name === "correct") {
-      softNote(523.25, 0.28, "sine", 0.15, 0, 1800);
-      softNote(659.25, 0.32, "sine", 0.15, 0.1, 2000);
-      softNote(783.99, 0.55, "triangle", 0.15, 0.2, 1600);
-      softNote(1046.5, 0.65, "sine", 0.1, 0.28, 2000);
+      // Chọn ĐÚNG: Ăn xu giòn tan + hợp âm chiến thắng tươi sáng
+      playBassBoom(110, 52, 0.28, 0.22, 0);
+      softNote(987.77, 0.11, "square", 0.09, 0, 2400);      // B5 (tiếng xu)
+      softNote(1318.51, 0.36, "square", 0.1, 0.085, 2600);  // E6 (tiếng xu)
+      softNote(523.25, 0.48, "triangle", 0.16, 0.12, 1900); // C5
+      softNote(659.25, 0.52, "triangle", 0.15, 0.18, 2100); // E5
+      softNote(783.99, 0.62, "sawtooth", 0.1, 0.24, 1700);  // G5
+      softNote(1046.5, 0.72, "sine", 0.14, 0.28, 2600);     // C6
     } else if (name === "milestone") {
-      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
-        softNote(f, 0.55, i % 2 === 0 ? "sine" : "triangle", 0.14, i * 0.09, 2000);
+      // Vượt mốc 5 / 10 / 15: Trống dồn + Kèn đồng fanfare hoành tráng
+      [0, 0.07, 0.14, 0.21].forEach((d, idx) => {
+        playNoiseHit(0.055, 0.1 + idx * 0.02, d, 1900, "bandpass");
       });
+      playBassBoom(125, 40, 0.6, 0.36, 0.28);
+      const fanfare = [
+        [523.25, 0.14, 0.28],
+        [659.25, 0.14, 0.40],
+        [783.99, 0.16, 0.52],
+        [1046.5, 0.78, 0.66]
+      ];
+      fanfare.forEach(([f, dur, d]) => {
+        softNote(f, dur, "sawtooth", 0.12, d, 1800);
+        softNote(f * 0.5, dur, "triangle", 0.12, d, 1200);
+      });
+      softNote(1318.51, 0.72, "sine", 0.11, 0.74, 2800);
+      softNote(1567.98, 0.75, "sine", 0.09, 0.82, 3000);
     } else if (name === "wrong") {
-      softNote(220.0, 0.4, "triangle", 0.16, 0, 480);
-      softNote(174.61, 0.55, "triangle", 0.17, 0.18, 420);
-      softNote(130.81, 0.8, "sine", 0.18, 0.36, 360);
+      // Chọn SAI: Kèn Sad Trombone "Oà - oà - oà - oàaaaa..." lầy lội cà khịa!
+      playBassBoom(95, 42, 0.32, 0.22, 0);
+      playBrassWah(311.13, 302.0, 0.27, 0.02, 0.17, false); // Eb4
+      playBrassWah(293.66, 285.0, 0.27, 0.32, 0.17, false); // D4
+      playBrassWah(277.18, 268.0, 0.27, 0.62, 0.18, false); // C#4
+      playBrassWah(261.63, 228.0, 0.96, 0.92, 0.20, true);  // C4 trượt tụt mood + rung
     } else if (name === "lifeline") {
-      softNote(440, 0.22, "sine", 0.13, 0, 1600);
-      softNote(587.33, 0.26, "sine", 0.13, 0.09, 1800);
-      softNote(880, 0.42, "sine", 0.12, 0.18, 2000);
+      // Dùng trợ giúp: Tiếng lò xo "Boing!" hài + lấp lánh phép thuật
+      playBoing(0, 0.2);
+      [659.25, 830.61, 987.77, 1318.51].forEach((f, i) => {
+        softNote(f, 0.26, "sine", 0.11, 0.16 + i * 0.06, 2800);
+      });
     }
   }
 
@@ -1426,6 +1589,7 @@
     volume: 0.4,
     ducking: false,
     masterGain: null,
+    padGain: null,
     padFilter: null,
     padOsc1: null,
     padOsc2: null,
@@ -1439,18 +1603,18 @@
 
       this.masterGain = audioCtx.createGain();
       this.masterGain.gain.value = 0.0001;
-      this.masterGain.connect(audioCtx.destination);
+      this.masterGain.connect(sfxBus || audioCtx.destination);
 
       this.padFilter = audioCtx.createBiquadFilter();
       this.padFilter.type = "lowpass";
-      this.padFilter.frequency.value = 260;
-      this.padFilter.Q.value = 0.7;
+      this.padFilter.frequency.value = 280;
+      this.padFilter.Q.value = 0.9;
       this.padFilter.connect(this.masterGain);
 
       this.padOsc1 = audioCtx.createOscillator();
       this.padOsc2 = audioCtx.createOscillator();
       this.padOsc3 = audioCtx.createOscillator();
-      this.padOsc1.type = "sine";
+      this.padOsc1.type = "sawtooth";
       this.padOsc2.type = "triangle";
       this.padOsc3.type = "sine";
 
@@ -1458,53 +1622,31 @@
       this.padOsc2.frequency.value = 110.0;
       this.padOsc3.frequency.value = 146.83;
 
-      const padGain = audioCtx.createGain();
-      padGain.gain.value = 0.24;
-      this.padOsc1.connect(padGain);
-      this.padOsc2.connect(padGain);
-      this.padOsc3.connect(padGain);
-      padGain.connect(this.padFilter);
+      this.padGain = audioCtx.createGain();
+      this.padGain.gain.value = 0.18;
+      this.padOsc1.connect(this.padGain);
+      this.padOsc2.connect(this.padGain);
+      this.padOsc3.connect(this.padGain);
+      this.padGain.connect(this.padFilter);
 
       this.padOsc1.start();
       this.padOsc2.start();
       this.padOsc3.start();
     },
 
-    heartbeat(startFreq = 84, endFreq = 40, amp = 0.48, dur = 0.2) {
+    pluck(freq, dur = 0.16, amp = 0.16, type = "triangle", cutoff = 1600) {
       if (!audioCtx || !this.masterGain) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(startFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
-
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(amp, now + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-      osc.connect(g);
-      g.connect(this.masterGain);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
+      softNote(freq, dur, type, amp, 0, cutoff, this.masterGain);
     },
 
-    softPing(freq, dur = 0.16, amp = 0.14) {
+    woodClick(amp = 0.1, freq = 1500) {
       if (!audioCtx || !this.masterGain) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
+      playNoiseHit(0.032, amp, 0, freq, "bandpass", this.masterGain);
+    },
 
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(amp, now + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-      osc.connect(g);
-      g.connect(this.masterGain);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
+    heartbeat(startFreq = 90, endFreq = 38, amp = 0.45, dur = 0.19) {
+      if (!audioCtx || !this.masterGain) return;
+      playBassBoom(startFreq, endFreq, dur, amp, 0, this.masterGain);
     },
 
     sync(mode, enabled, volume) {
@@ -1520,13 +1662,13 @@
         this.enabled = false;
         clearInterval(this.stepTimer);
         this.stepTimer = null;
-        this.masterGain.gain.setTargetAtTime(0.0001, now, 0.18);
+        this.masterGain.gain.setTargetAtTime(0.0001, now, 0.16);
         return;
       }
 
-      const baseVol = mode === "lobby" ? this.volume * 0.55 : this.volume;
-      const targetVol = this.ducking ? Math.max(0.015, baseVol * 0.22) : baseVol;
-      this.masterGain.gain.setTargetAtTime(targetVol, now, 0.16);
+      const baseVol = mode === "lobby" ? this.volume * 0.52 : this.volume;
+      const targetVol = this.ducking ? Math.max(0.015, baseVol * 0.2) : baseVol;
+      this.masterGain.gain.setTargetAtTime(targetVol, now, 0.15);
 
       if (this.mode === mode && this.enabled) return;
       this.mode = mode;
@@ -1535,47 +1677,71 @@
       clearInterval(this.stepTimer);
 
       const cfg = {
-        lobby:  { f1: 73.42, f2: 110.0,  f3: 174.61, cut: 220, ms: 1200 },
-        easy:   { f1: 73.42, f2: 110.0,  f3: 146.83, cut: 250, ms: 700  },
-        medium: { f1: 65.41, f2: 98.0,   f3: 155.56, cut: 300, ms: 540  },
-        hard:   { f1: 61.74, f2: 92.5,   f3: 146.83, cut: 350, ms: 440  },
-        locked: { f1: 55.0,  f2: 82.41,  f3: 130.81, cut: 210, ms: 820  },
-        urgent: { f1: 69.3,  f2: 103.83, f3: 155.56, cut: 380, ms: 320  }
-      }[mode] || { f1: 73.42, f2: 110, f3: 146.83, cut: 250, ms: 700 };
+        lobby:  { f1: 73.42, f2: 110.0,  f3: 174.61, cut: 230, pad: 0.16, ms: 560 },
+        easy:   { f1: 73.42, f2: 110.0,  f3: 146.83, cut: 210, pad: 0.08, ms: 270 },
+        medium: { f1: 73.42, f2: 110.0,  f3: 155.56, cut: 300, pad: 0.20, ms: 255 },
+        hard:   { f1: 65.41, f2: 98.0,   f3: 155.56, cut: 380, pad: 0.24, ms: 215 },
+        locked: { f1: 55.0,  f2: 82.41,  f3: 130.81, cut: 220, pad: 0.24, ms: 860 },
+        urgent: { f1: 69.3,  f2: 103.83, f3: 155.56, cut: 420, pad: 0.20, ms: 245 }
+      }[mode] || { f1: 73.42, f2: 110, f3: 146.83, cut: 250, pad: 0.16, ms: 270 };
 
-      this.padOsc1.frequency.setTargetAtTime(cfg.f1, now, 0.35);
-      this.padOsc2.frequency.setTargetAtTime(cfg.f2, now, 0.35);
-      this.padOsc3.frequency.setTargetAtTime(cfg.f3, now, 0.35);
-      this.padFilter.frequency.setTargetAtTime(cfg.cut, now, 0.35);
+      this.padOsc1.frequency.setTargetAtTime(cfg.f1, now, 0.3);
+      this.padOsc2.frequency.setTargetAtTime(cfg.f2, now, 0.3);
+      this.padOsc3.frequency.setTargetAtTime(cfg.f3, now, 0.3);
+      this.padFilter.frequency.setTargetAtTime(cfg.cut, now, 0.3);
+      this.padGain.gain.setTargetAtTime(cfg.pad, now, 0.25);
 
       this.stepTimer = setInterval(() => {
         const s = this.stepCount++;
+
         if (this.mode === "lobby") {
-          const notes = [293.66, 349.23, 440.0, 329.63];
-          this.softPing(notes[s % 4], 0.75, 0.08);
+          // Sảnh chờ: Ấm áp, sang trọng kiểu trường quay chờ lên sóng
+          const notes = [293.66, 349.23, 440.0, 523.25, 440.0, 349.23];
+          this.pluck(notes[s % notes.length], 0.45, 0.11, "sine", 1400);
+          if (s % 4 === 0) this.heartbeat(72, 38, 0.22, 0.18);
+
         } else if (this.mode === "easy") {
-          const notes = [220, 261.63, 293.66, 261.63];
-          if (s % 2 === 0) this.heartbeat(76, 40, 0.34, 0.18);
-          this.softPing(notes[s % 4], 0.25, 0.1);
+          // Câu Dễ: Tưng tửng, lầy lội pha hoạt hình (vibe đố vui giữ chân người xem)
+          const bassLine = [146.83, 0, 220.0, 146.83, 174.61, 0, 220.0, 196.0];
+          const quirkyTop = [587.33, 659.25, 698.46, 0, 587.33, 523.25, 554.37, 0];
+          const b = bassLine[s % 8];
+          const t = quirkyTop[s % 8];
+          if (b) this.pluck(b, 0.13, 0.22, "triangle", 900);
+          if (t && s % 2 === 1) this.pluck(t, 0.11, 0.11, "sine", 2400);
+          if (s % 2 === 0) this.woodClick(0.08, s % 4 === 0 ? 1150 : 1850);
+
         } else if (this.mode === "medium") {
-          const notes = [196, 233.08, 293.66, 233.08];
-          this.heartbeat(82, 38, s % 2 === 0 ? 0.42 : 0.24, 0.18);
-          this.softPing(notes[s % 4], 0.2, 0.12);
+          // Câu Trung bình: Chuẩn nhịp hồi hộp đặc trưng "Ai Là Triệu Phú"
+          const pulse = [293.66, 440.0, 349.23, 440.0, 293.66, 440.0, 392.0, 466.16];
+          this.pluck(pulse[s % 8], 0.18, s % 2 === 0 ? 0.15 : 0.11, "triangle", 1300);
+          if (s % 4 === 0) this.heartbeat(84, 38, 0.42, 0.19);
+          else if (s % 4 === 2) this.heartbeat(74, 36, 0.24, 0.15);
+          this.woodClick(s % 2 === 0 ? 0.08 : 0.04, 2400);
+
         } else if (this.mode === "hard") {
-          const notes = [185, 220, 277.18, 220];
-          this.heartbeat(88, 38, s % 2 === 0 ? 0.48 : 0.28, 0.17);
-          this.softPing(notes[s % 4], 0.16, 0.13);
+          // Câu Khó: Kịch tính dồn dập, âm tối căng não
+          const darkSeq = [261.63, 392.0, 311.13, 392.0, 277.18, 392.0, 311.13, 369.99];
+          this.pluck(darkSeq[s % 8], 0.14, 0.15, "sawtooth", 980);
+          if (s % 2 === 0) this.heartbeat(92, 36, s % 4 === 0 ? 0.50 : 0.30, 0.17);
+          this.woodClick(0.09, s % 2 === 0 ? 2800 : 1900);
+          if (s % 8 === 0) this.pluck(783.99, 0.45, 0.08, "sine", 2200);
+
         } else if (this.mode === "locked") {
-          this.heartbeat(86, 38, 0.56, 0.18);
+          // Đã khóa đáp án: Tim đập thình thịch nín thở chờ mở màu
+          this.heartbeat(92, 36, 0.58, 0.2);
           setTimeout(() => {
-            if (this.mode === "locked") this.heartbeat(72, 35, 0.38, 0.15);
+            if (this.mode === "locked") this.heartbeat(74, 34, 0.38, 0.16);
           }, 220);
+          if (s % 2 === 0) this.pluck(440.0, 0.6, 0.07, "sine", 1100);
+
         } else if (this.mode === "urgent") {
+          // 10 giây cuối: Tích tắc gấp rút + tiếng giục cuống quýt
+          this.woodClick(0.14, s % 2 === 0 ? 2600 : 1700);
           if (s % 2 === 0) {
-            this.heartbeat(92, 42, 0.48, 0.15);
-            this.softPing(659.25, 0.06, 0.14);
+            this.heartbeat(96, 40, 0.48, 0.14);
+            this.pluck(880.0, 0.07, 0.14, "triangle", 2600);
           } else {
-            this.softPing(523.25, 0.05, 0.1);
+            this.pluck(659.25, 0.06, 0.11, "sine", 2200);
           }
         }
       }, cfg.ms);
@@ -1585,11 +1751,12 @@
       this.ducking = Boolean(isDucking);
       if (!audioCtx || !this.masterGain || !this.enabled || this.mode === "idle") return;
       const now = audioCtx.currentTime;
-      const baseVol = this.mode === "lobby" ? this.volume * 0.55 : this.volume;
-      const targetVol = this.ducking ? Math.max(0.015, baseVol * 0.22) : baseVol;
+      const baseVol = this.mode === "lobby" ? this.volume * 0.52 : this.volume;
+      const targetVol = this.ducking ? Math.max(0.015, baseVol * 0.2) : baseVol;
       this.masterGain.gain.setTargetAtTime(targetVol, now, 0.14);
     }
   };
+
 
   // ================= HỆ THỐNG BOT ĐỌC CÂU HỎI V6 (ONLINE CHỊ GOOGLE + DỰ PHÒNG GIỌNG MÁY) =================
   const SILENT_WAV_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
